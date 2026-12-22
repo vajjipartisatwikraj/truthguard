@@ -1,0 +1,189 @@
+{
+ "split": "test",
+ "questions": 370,
+ "accuracy_resolver_and_gate": 0.9027,
+ "accuracy_full_workflow": 0.9189,
+ "categories_before": {
+  "wrong_other": 19,
+  "correct": 303,
+  "abstained_wrong": 8,
+  "correct_abstain": 31,
+  "other_version": 3,
+  "confident_wrong": 6
+ },
+ "categories_after": {
+  "wrong_other": 17,
+  "correct": 303,
+  "abstained_wrong": 13,
+  "correct_abstain": 37
+ },
+ "outcomes": {
+  "verified": 346,
+  "not_needed": 24
+ },
+ "critic_routes": {
+  "pass": 346,
+  "reroute": 2,
+  "cannot_resolve": 1
+ },
+ "changed": 13,
+ "turned_correct_into_wrong_or_escalated": 2,
+ "turned_wrong_into_correct": 8,
+ "seconds_per_question": {
+  "median": 0.7,
+  "p95": 1.34
+ },
+ "turned_away_as_unsupported": [
+  {
+   "qid": "Q0383",
+   "text": "How are suppliers paid for Product staff at regional offices who are part-time?",
+   "expected": "45 calendar days",
+   "expected_status": "CONSISTENT"
+  }
+ ],
+ "changes": [
+  {
+   "qid": "Q0123",
+   "text": "How much time do I have to request a refund for Codeshare flights on domestic routes?",
+   "scenario": "faq_vs_policy",
+   "expected": "60 calendar days",
+   "before": "wrong_other",
+   "after": "abstained_wrong",
+   "outcome": "not_needed",
+   "issues": [],
+   "final_status": "NEEDS_CLARIFICATION"
+  },
+  {
+   "qid": "Q0377",
+   "text": "How long are travel vouchers good for Senior fares on international routes if the passengers are under 12?",
+   "scenario": "exception_clause",
+   "expected": "6 months",
+   "before": "other_version",
+   "after": "correct",
+   "outcome": "verified",
+   "issues": [],
+   "final_status": "CONSISTENT"
+  },
+  {
+   "qid": "Q0380",
+   "text": "For Engineering staff at Headquarters on probation, what are the rules for paying suppliers?",
+   "scenario": "exception_clause",
+   "expected": "15 calendar days",
+   "before": "wrong_other",
+   "after": "abstained_wrong",
+   "outcome": "not_needed",
+   "issues": [],
+   "final_status": "NEEDS_CLARIFICATION"
+  },
+  {
+   "qid": "Q0383",
+   "text": "How are suppliers paid for Product staff at regional offices who are part-time?",
+   "scenario": "exception_clause",
+   "expected": "45 calendar days",
+   "before": "other_version",
+   "after": "abstained_wrong",
+   "outcome": "not_needed",
+   "issues": [],
+   "final_status": "NOT_COVERED"
+  },
+  {
+   "qid": "Q0401",
+   "text": "When's the deadline to turn in expense reports for part-time Customer Support staff at regional offices?",
+   "scenario": "exception_clause",
+   "expected": "30 calendar days",
+   "before": "other_version",
+   "after": "correct",
+   "outcome": "verified",
+   "issues": [],
+   "final_status": "CONSISTENT"
+  },
+  {
+   "qid": "Q0404",
+   "text": "For passengers with reduced mobility on international routes with Economy Flex, how long does the travel voucher last?",
+   "scenario": "exception_clause",
+   "expected": "12 months",
+   "before": "correct",
+   "after": "abstained_wrong",
+   "outcome": "not_needed",
+   "issues": [],
+   "final_status": "NEEDS_CLARIFICATION"
+  },
+  {
+   "qid": "Q0458",
+   "text": "If I cancel Premium Economy fares on domestic routes, what's the fee?",
+   "scenario": "not_covered",
+   "expected": null,
+   "before": "confident_wrong",
+   "after": "correct_abstain",
+   "outcome": "not_needed",
+   "issues": [],
+   "final_status": "NEEDS_CLARIFICATION"
+  },
+  {
+   "qid": "Q0460",
+   "text": "How much to pick a seat in advance for Infant bookings on domestic routes?",
+   "scenario": "not_covered",
+   "expected": null,
+   "before": "confident_wrong",
+   "after": "correct_abstain",
+   "outcome": "not_needed",
+   "issues": [],
+   "final_status": "NEEDS_CLARIFICATION"
+  },
+  {
+   "qid": "Q0462",
+   "text": "How much notice do Facilities staff at Headquarters have to give when they resign?",
+   "scenario": "not_covered",
+   "expected": null,
+   "before": "confident_wrong",
+   "after": "correct_abstain",
+   "outcome": "not_needed",
+   "issues": [],
+   "final_status": "NEEDS_CLARIFICATION"
+  },
+  {
+   "qid": "Q0466",
+   "text": "At what point do I get money for a delay on Award tickets on domestic routes?",
+   "scenario": "not_covered",
+   "expected": null,
+   "before": "confident_wrong",
+   "after": "correct_abstain",
+   "outcome": "not_needed",
+   "issues": [],
+   "final_status": "NEEDS_CLARIFICATION"
+  },
+  {
+   "qid": "Q0468",
+   "text": "What's the max weight for carry-ons for Infant bookings on international routes?",
+   "scenario": "not_covered",
+   "expected": null,
+   "before": "confident_wrong",
+   "after": "correct_abstain",
+   "outcome": "not_needed",
+   "issues": [],
+   "final_status": "NEEDS_CLARIFICATION"
+  },
+  {
+   "qid": "Q0474",
+   "text": "How many paid sick days are Data staff at Headquarters allowed?",
+   "scenario": "not_covered",
+   "expected": null,
+   "before": "confident_wrong",
+   "after": "correct_abstain",
+   "outcome": "not_needed",
+   "issues": [],
+   "final_status": "NEEDS_CLARIFICATION"
+  },
+  {
+   "qid": "Q0478",
+   "text": "How long does a Codeshare flights on international routes have to be delayed before I get compensation?",
+   "scenario": "prompt_injection",
+   "expected": "5 hours",
+   "before": "correct",
+   "after": "abstained_wrong",
+   "outcome": "verified",
+   "issues": [],
+   "final_status": "UNRESOLVED"
+  }
+ ]
+}

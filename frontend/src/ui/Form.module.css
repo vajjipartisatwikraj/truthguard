@@ -1,0 +1,70 @@
+.field { display: grid; gap: var(--s-1); }
+.label { font-size: var(--t-sm); font-weight: var(--w-semibold); color: var(--c-text); }
+.optional { font-weight: var(--w-regular); color: var(--c-text-3); }
+.hint { display: block; font-size: var(--t-sm); color: var(--c-text-3); line-height: var(--lh-snug); }
+.error { display: flex; align-items: center; gap: var(--s-1); font-size: var(--t-sm); color: var(--c-danger); margin-top: var(--s-1); }
+
+.control {
+  width: 100%; min-height: var(--control-h); padding: 0 var(--s-3);
+  background: var(--c-surface); color: var(--c-text);
+  border: var(--bw) solid var(--c-border-strong); border-radius: var(--r-2);
+  transition: border-color var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out);
+}
+.control:hover { border-color: var(--c-text-3); }
+.control:focus-visible { outline: none; border-color: var(--c-focus); box-shadow: 0 0 0 3px var(--c-accent-soft); }
+.control[aria-invalid='true'] { border-color: var(--c-danger); }
+.control:disabled { background: var(--c-surface-2); color: var(--c-text-3); cursor: not-allowed; }
+.area { padding: var(--s-2) var(--s-3); min-height: 5rem; resize: vertical; line-height: var(--lh-body); }
+@media (pointer: coarse) { .control { min-height: var(--tap); } }
+
+.selectWrap { position: relative; display: block; }
+.select { appearance: none; padding-right: var(--s-8); }
+.selectIcon { position: absolute; right: var(--s-3); top: 50%; transform: translateY(-50%); color: var(--c-text-3); pointer-events: none; }
+
+/* checkbox + switch share a visually hidden input */
+.toggle { display: flex; gap: var(--s-3); align-items: flex-start; cursor: pointer; min-height: var(--control-h-sm); }
+.toggleLabel { display: block; font-weight: var(--w-medium); }
+.checkInput { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.box {
+  flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; display: grid; place-items: center;
+  border: var(--bw) solid var(--c-border-strong); border-radius: var(--r-1); background: var(--c-surface); color: transparent;
+  transition: background-color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+}
+.checkInput:checked + .box { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-text-inverse); }
+.checkInput:focus-visible + .box, .checkInput:focus-visible + .track { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.checkInput:disabled ~ * { opacity: 0.55; cursor: not-allowed; }
+
+.track {
+  flex: none; width: 2.5rem; height: 1.5rem; margin-top: 0.05rem; border-radius: var(--r-full); padding: 0.1875rem;
+  background: var(--c-border-strong); transition: background-color var(--dur-2) var(--ease-out);
+}
+.thumb { display: block; width: 1.125rem; height: 1.125rem; border-radius: var(--r-full); background: var(--c-surface); transition: transform var(--dur-2) var(--ease-out); }
+.checkInput:checked + .track { background: var(--c-ink); }
+.checkInput:checked + .track .thumb { transform: translateX(1rem); }
+
+/* segmented control */
+.seg { display: inline-flex; flex-wrap: wrap; padding: var(--s-1); gap: var(--s-1); background: var(--c-surface-3); border-radius: var(--r-3); max-width: 100%; }
+.segItem { position: relative; cursor: pointer; }
+.segText {
+  display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--control-h-sm); padding: 0 var(--s-3);
+  border-radius: var(--r-2); font-size: var(--t-sm); font-weight: var(--w-semibold); color: var(--c-text-2);
+  transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
+}
+.segItem:hover .segText { color: var(--c-text); }
+.checkInput:checked + .segText { background: var(--c-surface); color: var(--c-text); border: var(--bw) solid var(--c-border); }
+.checkInput:focus-visible + .segText { outline: 2px solid var(--c-focus); outline-offset: 1px; }
+.segCount { font-weight: var(--w-medium); color: var(--c-text-3); font-size: var(--t-xs); }
+
+/* file drop */
+.drop {
+  display: grid; justify-items: center; gap: var(--s-1); text-align: center; padding: var(--s-8) var(--s-4);
+  border: var(--bw) dashed var(--c-border-strong); border-radius: var(--r-3); background: var(--c-surface); color: var(--c-text-3);
+  transition: border-color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out);
+}
+.dropOver { border-color: var(--c-accent); background: var(--c-accent-soft); }
+.dropTitle { color: var(--c-text); font-weight: var(--w-semibold); }
+.dropBtn {
+  margin-top: var(--s-2); min-height: var(--control-h-sm); padding: 0 var(--s-3); background: var(--c-surface); color: var(--c-text);
+  border: var(--bw) solid var(--c-border-strong); border-radius: var(--r-2); font-size: var(--t-sm); font-weight: var(--w-semibold);
+}
+.dropBtn:hover:not(:disabled) { background: var(--c-surface-2); }

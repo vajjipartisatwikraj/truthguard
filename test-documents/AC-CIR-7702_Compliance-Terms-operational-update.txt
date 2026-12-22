@@ -1,0 +1,19 @@
+Circular: Compliance Terms - operational update
+Management of Acme Industrial Group issues this circular regarding Compliance Terms.
+Document ID: AC-CIR-7702
+Type: Circular
+Version: 1.0
+Authority: Management circular
+Status: APPROVED
+Issue date: 2023-02-20
+Effective date: 2023-03-01
+Expiry date: none
+Issued by: Daniel Okoye
+Document control
+This circular takes effect on 2023-03-01.
+Provisions
+2.1 The conference travel budget per trip for Compliance staff at Headquarters is USD 2,500.
+Terms defined elsewhere in the governance framework have the same meaning here.
+Printed copies are uncontrolled; refer to the document register for the current copy.
+Contact
+For questions contact Daniel Okoye, daniel.okoye@acme-group.example, +1 555 0172.

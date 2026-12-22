@@ -1,0 +1,11 @@
+{
+ "split": "test",
+ "threshold": 0.8,
+ "pairs": 400,
+ "different_value_pairs": 227,
+ "same_value_pairs": 173,
+ "contradiction_found_when_values_differ": 0.9604,
+ "contradiction_found_when_values_equal": 0.0,
+ "entailment_found_when_values_equal": 1.0,
+ "note": "premise = one clause of a rule, hypothesis = another clause of the same rule"
+}

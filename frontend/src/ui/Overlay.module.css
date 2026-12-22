@@ -1,0 +1,22 @@
+.scrim { position: fixed; inset: 0; z-index: var(--z-overlay); background: var(--c-overlay); display: grid; animation: fade var(--dur-2) var(--ease-out); }
+@keyframes fade { from { opacity: 0; } }
+
+.dialog, .drawer { background: var(--c-surface); display: flex; flex-direction: column; max-height: 100%; box-shadow: var(--sh-float); }
+.dialog { margin: auto; width: min(34rem, calc(100vw - var(--s-8))); max-height: calc(100dvh - var(--s-8)); border-radius: var(--r-3); animation: pop var(--dur-3) var(--ease-out); }
+@keyframes pop { from { opacity: 0; transform: translateY(0.5rem); } }
+
+.drawer { height: 100dvh; width: min(26rem, 100vw); }
+.right { margin-left: auto; animation: from-right var(--dur-3) var(--ease-out); }
+.left { margin-right: auto; width: min(18rem, 86vw); animation: from-left var(--dur-3) var(--ease-out); }
+@keyframes from-right { from { transform: translateX(2rem); opacity: 0; } }
+@keyframes from-left { from { transform: translateX(-2rem); opacity: 0; } }
+
+@media (max-width: 40rem) {
+  .right { margin: auto 0 0; width: 100%; height: auto; max-height: 86dvh; border-radius: var(--r-3) var(--r-3) 0 0; animation: from-bottom var(--dur-3) var(--ease-out); }
+}
+@keyframes from-bottom { from { transform: translateY(2rem); opacity: 0; } }
+
+.head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-4) var(--s-5); border-bottom: var(--bw) solid var(--c-border); }
+.title { font-size: var(--t-md); }
+.body { padding: var(--s-5); overflow: auto; flex: 1; }
+.foot { display: flex; justify-content: flex-end; gap: var(--s-2); padding: var(--s-3) var(--s-5); border-top: var(--bw) solid var(--c-border); background: var(--c-surface-2); }

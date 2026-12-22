@@ -1,0 +1,328 @@
+{
+ "split": "dev",
+ "questions": 175,
+ "llm_used": false,
+ "critic": {
+  "alignment_check": "off",
+  "insufficient_threshold": null,
+  "scope_overlap": 0.6,
+  "max_rounds": 2
+ },
+ "verdict_counts": {
+  "SUPPORTED": 164,
+  "CANNOT_RESOLVE": 11,
+  "SCOPE_EXCEPTION": 1
+ },
+ "without_critic": {
+  "questions_total": 175,
+  "api_errors": 0,
+  "questions_scored": 175,
+  "answerable": 162,
+  "not_answerable": 13,
+  "accuracy": 0.9314,
+  "answerable_accuracy": 0.9506,
+  "conflict_questions": 73,
+  "stale_or_other_version_rate": 0.0,
+  "blended_rate": 0.0,
+  "confident_wrong_rate_on_unanswerable": 0.3077,
+  "abstention_precision": 0.8182,
+  "abstention_recall": 0.6923,
+  "winning_source_cited": 0.9568,
+  "categories": {
+   "correct": 154,
+   "abstained_wrong": 2,
+   "wrong_other": 5,
+   "correct_abstain": 9,
+   "confident_wrong": 4,
+   "other_version": 1
+  },
+  "status_accuracy": 0.9486,
+  "status_confusion": {
+   "CONFLICT_RESOLVED -> CONFLICT_RESOLVED": 68,
+   "CONFLICT_RESOLVED -> CONSISTENT": 3,
+   "CONFLICT_RESOLVED -> NOT_COVERED": 1,
+   "CONFLICT_RESOLVED -> UNRESOLVED": 1,
+   "CONSISTENT -> CONSISTENT": 89,
+   "NEEDS_CLARIFICATION -> CONSISTENT": 1,
+   "NEEDS_CLARIFICATION -> NEEDS_CLARIFICATION": 4,
+   "NOT_COVERED -> CONFLICT_RESOLVED": 1,
+   "NOT_COVERED -> CONSISTENT": 2,
+   "UNRESOLVED -> UNRESOLVED": 5
+  },
+  "by_scenario_accuracy": {
+   "circular_supersession": {
+    "n": 2,
+    "accuracy": 1.0
+   },
+   "circular_vs_policy": {
+    "n": 4,
+    "accuracy": 1.0
+   },
+   "consistent_restatement": {
+    "n": 2,
+    "accuracy": 1.0
+   },
+   "draft_document": {
+    "n": 6,
+    "accuracy": 1.0
+   },
+   "duplicates": {
+    "n": 6,
+    "accuracy": 1.0
+   },
+   "exception_clause": {
+    "n": 9,
+    "accuracy": 0.8889
+   },
+   "expired_promotion": {
+    "n": 18,
+    "accuracy": 0.8889
+   },
+   "explicit_link_over_authority": {
+    "n": 4,
+    "accuracy": 1.0
+   },
+   "explicit_supersession": {
+    "n": 3,
+    "accuracy": 1.0
+   },
+   "faq_vs_policy": {
+    "n": 8,
+    "accuracy": 0.875
+   },
+   "future_effective": {
+    "n": 12,
+    "accuracy": 1.0
+   },
+   "implicit_supersession": {
+    "n": 9,
+    "accuracy": 1.0
+   },
+   "not_covered": {
+    "n": 6,
+    "accuracy": 0.3333
+   },
+   "partial_amendment": {
+    "n": 8,
+    "accuracy": 0.875
+   },
+   "prompt_injection": {
+    "n": 6,
+    "accuracy": 1.0
+   },
+   "retroactive_amendment": {
+    "n": 15,
+    "accuracy": 1.0
+   },
+   "revert_chain": {
+    "n": 6,
+    "accuracy": 1.0
+   },
+   "same_date_tie": {
+    "n": 4,
+    "accuracy": 1.0
+   },
+   "scope_trap": {
+    "n": 21,
+    "accuracy": 0.9524
+   },
+   "unit_trap": {
+    "n": 9,
+    "accuracy": 1.0
+   },
+   "unknown_date": {
+    "n": 2,
+    "accuracy": 1.0
+   },
+   "withdrawn_no_replacement": {
+    "n": 15,
+    "accuracy": 0.8667
+   }
+  }
+ },
+ "with_critic": {
+  "questions_total": 175,
+  "api_errors": 0,
+  "questions_scored": 175,
+  "answerable": 162,
+  "not_answerable": 13,
+  "accuracy": 0.9371,
+  "answerable_accuracy": 0.9568,
+  "conflict_questions": 73,
+  "stale_or_other_version_rate": 0.0,
+  "blended_rate": 0.0,
+  "confident_wrong_rate_on_unanswerable": 0.3077,
+  "abstention_precision": 0.8182,
+  "abstention_recall": 0.6923,
+  "winning_source_cited": 0.9568,
+  "categories": {
+   "correct": 155,
+   "abstained_wrong": 2,
+   "wrong_other": 5,
+   "correct_abstain": 9,
+   "confident_wrong": 4
+  },
+  "by_scenario_accuracy": {
+   "circular_supersession": {
+    "n": 2,
+    "accuracy": 1.0
+   },
+   "circular_vs_policy": {
+    "n": 4,
+    "accuracy": 1.0
+   },
+   "consistent_restatement": {
+    "n": 2,
+    "accuracy": 1.0
+   },
+   "draft_document": {
+    "n": 6,
+    "accuracy": 1.0
+   },
+   "duplicates": {
+    "n": 6,
+    "accuracy": 1.0
+   },
+   "exception_clause": {
+    "n": 9,
+    "accuracy": 1.0
+   },
+   "expired_promotion": {
+    "n": 18,
+    "accuracy": 0.8889
+   },
+   "explicit_link_over_authority": {
+    "n": 4,
+    "accuracy": 1.0
+   },
+   "explicit_supersession": {
+    "n": 3,
+    "accuracy": 1.0
+   },
+   "faq_vs_policy": {
+    "n": 8,
+    "accuracy": 0.875
+   },
+   "future_effective": {
+    "n": 12,
+    "accuracy": 1.0
+   },
+   "implicit_supersession": {
+    "n": 9,
+    "accuracy": 1.0
+   },
+   "not_covered": {
+    "n": 6,
+    "accuracy": 0.3333
+   },
+   "partial_amendment": {
+    "n": 8,
+    "accuracy": 0.875
+   },
+   "prompt_injection": {
+    "n": 6,
+    "accuracy": 1.0
+   },
+   "retroactive_amendment": {
+    "n": 15,
+    "accuracy": 1.0
+   },
+   "revert_chain": {
+    "n": 6,
+    "accuracy": 1.0
+   },
+   "same_date_tie": {
+    "n": 4,
+    "accuracy": 1.0
+   },
+   "scope_trap": {
+    "n": 21,
+    "accuracy": 0.9524
+   },
+   "unit_trap": {
+    "n": 9,
+    "accuracy": 1.0
+   },
+   "unknown_date": {
+    "n": 2,
+    "accuracy": 1.0
+   },
+   "withdrawn_no_replacement": {
+    "n": 15,
+    "accuracy": 0.8667
+   }
+  },
+  "status_accuracy": 0.9486
+ },
+ "fixed": [
+  {
+   "qid": "Q0389",
+   "scenario": "exception_clause",
+   "expected": "90 calendar days",
+   "before": "30 calendar days",
+   "after": "90 calendar days",
+   "before_cat": "other_version",
+   "after_cat": "correct",
+   "verdicts": [
+    "SCOPE_EXCEPTION",
+    "SUPPORTED"
+   ]
+  }
+ ],
+ "broken": [],
+ "corrupted_draft_test": {
+  "correct": {
+   "n": 154,
+   "flagged": 0,
+   "rate": 0.0,
+   "issues": {}
+  },
+  "wrong_value": {
+   "n": 150,
+   "flagged": 149,
+   "rate": 0.9933,
+   "issues": {
+    "value_mismatch": 149
+   }
+  },
+  "wrong_unit": {
+   "n": 150,
+   "flagged": 150,
+   "rate": 1.0,
+   "issues": {
+    "value_mismatch": 150
+   }
+  },
+  "fake_citation": {
+   "n": 154,
+   "flagged": 154,
+   "rate": 1.0,
+   "issues": {
+    "fake_citation": 154
+   }
+  },
+  "stale_source": {
+   "n": 67,
+   "flagged": 67,
+   "rate": 1.0,
+   "issues": {
+    "not_applicable": 67,
+    "out_of_force": 25
+   }
+  },
+  "wrong_rule": {
+   "n": 151,
+   "flagged": 151,
+   "rate": 1.0,
+   "issues": {
+    "not_applicable": 151,
+    "out_of_force": 24
+   }
+  }
+ },
+ "audit_chain": {
+  "ok": true,
+  "entries": 175,
+  "first_bad_line": null
+ }
+}

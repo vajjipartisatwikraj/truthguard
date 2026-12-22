@@ -1,0 +1,4072 @@
+[
+ {
+  "qid": "Q0001",
+  "text": "How long do we have to pay our suppliers for the Security staff at Headquarters?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "overtime pay rate|security staff at headquarters|",
+  "topic": "overtime pay rate",
+  "topic_cosine": 0.6341872594739408,
+  "lexical": 0.3333333333333333,
+  "ce": 0.6581026911735535
+ },
+ {
+  "qid": "Q0002",
+  "text": "On 29 October 2019, what were the payment terms for Security staff vendors at Headquarters?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "vendor payment terms|security staff at headquarters|",
+  "topic": "vendor payment terms",
+  "topic_cosine": 0.8191919522571742,
+  "lexical": 1.0,
+  "ce": 6.645043849945068
+ },
+ {
+  "qid": "Q0003",
+  "text": "How much extra pay do Sales staff at regional offices get for working overtime?",
+  "expected": "CONSISTENT",
+  "top_rule": "overtime pay rate|sales staff at regional offices|",
+  "topic": "overtime pay rate",
+  "topic_cosine": 0.8773681269835673,
+  "lexical": 0.6666666666666666,
+  "ce": 2.8808019161224365
+ },
+ {
+  "qid": "Q0004",
+  "text": "How much time do I have to fix a name on Corporate-contract fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "name correction window|corporate-contract fares on domestic routes|",
+  "topic": "name correction window",
+  "topic_cosine": 0.7278671025699788,
+  "lexical": 0.3333333333333333,
+  "ce": 0.8851901292800903
+ },
+ {
+  "qid": "Q0005",
+  "text": "On 21 June 2019, what was the time limit for fixing names on Corporate-contract fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "delay compensation threshold|corporate-contract fares on domestic routes|",
+  "topic": "delay compensation threshold",
+  "topic_cosine": 0.5997536951401048,
+  "lexical": 0.0,
+  "ce": 1.4730784893035889
+ },
+ {
+  "qid": "Q0006",
+  "text": "How long does it take to get a reply to a complaint about Business Class fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "complaint response time|business class fares on domestic routes|",
+  "topic": "complaint response time",
+  "topic_cosine": 0.9249157364278233,
+  "lexical": 0.3333333333333333,
+  "ce": 3.1907639503479004
+ },
+ {
+  "qid": "Q0007",
+  "text": "How long does a flight have to be delayed before I can get money back on Seasonal promotional fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "delay compensation threshold|seasonal promotional fares on international routes|",
+  "topic": "delay compensation threshold",
+  "topic_cosine": 0.608091699083998,
+  "lexical": 0.3333333333333333,
+  "ce": 1.2413239479064941
+ },
+ {
+  "qid": "Q0008",
+  "text": "On 18 April 2022, what was the minimum delay required to get compensation for Seasonal promotional fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "delay compensation threshold|seasonal promotional fares on international routes|",
+  "topic": "delay compensation threshold",
+  "topic_cosine": 0.7946438422210516,
+  "lexical": 0.6666666666666666,
+  "ce": 5.7848286628723145
+ },
+ {
+  "qid": "Q0009",
+  "text": "How much do they pay if they overbook Premium Economy fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "overbooking compensation rate|premium economy fares on international routes|",
+  "topic": "overbooking compensation rate",
+  "topic_cosine": 0.8680341697878955,
+  "lexical": 0.3333333333333333,
+  "ce": 3.169234275817871
+ },
+ {
+  "qid": "Q0013",
+  "text": "How long do the loyalty miles last for Seasonal promotional fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "loyalty miles expiry period|seasonal promotional fares on international routes|",
+  "topic": "loyalty miles expiry period",
+  "topic_cosine": 0.9233908377280431,
+  "lexical": 0.5,
+  "ce": 5.101396083831787
+ },
+ {
+  "qid": "Q0014",
+  "text": "On 10 November 2021, how long did you have to use your loyalty miles for Seasonal promotional fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "loyalty miles expiry period|seasonal promotional fares on international routes|",
+  "topic": "loyalty miles expiry period",
+  "topic_cosine": 0.86836854029923,
+  "lexical": 0.5,
+  "ce": 4.045402526855469
+ },
+ {
+  "qid": "Q0015",
+  "text": "How long does it take to get my money back for Codeshare flights on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "refund processing time|codeshare flights on international routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.8407416926738673,
+  "lexical": 0.0,
+  "ce": 1.8026418685913086
+ },
+ {
+  "qid": "Q0016",
+  "text": "How much does it cost to bring extra bags on Premium Economy fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "excess baggage fee|premium economy fares on domestic routes|",
+  "topic": "excess baggage fee",
+  "topic_cosine": 0.8060600886011351,
+  "lexical": 0.0,
+  "ce": 2.8158657550811768
+ },
+ {
+  "qid": "Q0017",
+  "text": "On 13 February 2022, what was the charge for extra baggage on Premium Economy fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "excess baggage fee|premium economy fares on domestic routes|",
+  "topic": "excess baggage fee",
+  "topic_cosine": 0.8655349339937595,
+  "lexical": 0.3333333333333333,
+  "ce": 5.8515400886535645
+ },
+ {
+  "qid": "Q0018",
+  "text": "How long is the wait for a refund on Senior fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "refund processing time|senior fares on domestic routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.8766723224657748,
+  "lexical": 0.3333333333333333,
+  "ce": 3.989645481109619
+ },
+ {
+  "qid": "Q0019",
+  "text": "How much money do Procurement staff at regional offices get for moving?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "relocation allowance|procurement staff at regional offices|",
+  "topic": "relocation allowance",
+  "topic_cosine": 0.7814827312391968,
+  "lexical": 0.0,
+  "ce": 2.1851630210876465
+ },
+ {
+  "qid": "Q0020",
+  "text": "On 14 January 2020, what was the moving allowance for Procurement staff at regional offices?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "relocation allowance|procurement staff at regional offices|",
+  "topic": "relocation allowance",
+  "topic_cosine": 0.8472979324654952,
+  "lexical": 0.5,
+  "ce": 6.751984596252441
+ },
+ {
+  "qid": "Q0021",
+  "text": "What's the most Procurement staff at regional offices can get for their yearly bonus?",
+  "expected": "CONSISTENT",
+  "top_rule": "annual bonus cap|procurement staff at regional offices|",
+  "topic": "annual bonus cap",
+  "topic_cosine": 0.7987487241715527,
+  "lexical": 0.3333333333333333,
+  "ce": 4.198784828186035
+ },
+ {
+  "qid": "Q0022",
+  "text": "What's the deadline to check in online for Infant bookings on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "upgrade request deadline|infant bookings on international routes|",
+  "topic": "upgrade request deadline",
+  "topic_cosine": 0.7631607003535243,
+  "lexical": 0.3333333333333333,
+  "ce": 5.519862174987793
+ },
+ {
+  "qid": "Q0023",
+  "text": "On 5 September 2022, when was the latest I could check in online for Infant bookings on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "online check-in cutoff|infant bookings on international routes|",
+  "topic": "online check-in cutoff",
+  "topic_cosine": 0.7507122176643731,
+  "lexical": 0.6666666666666666,
+  "ce": 3.0873923301696777
+ },
+ {
+  "qid": "Q0024",
+  "text": "When is the cutoff for checking in online for Economy Saver fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "online check-in cutoff|economy saver fares on international routes|",
+  "topic": "online check-in cutoff",
+  "topic_cosine": 0.9200933030303597,
+  "lexical": 1.0,
+  "ce": 5.533893585205078
+ },
+ {
+  "qid": "Q0025",
+  "text": "When is the deadline to turn in expense reports for Data staff at Headquarters?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "expense report submission deadline|data staff at headquarters|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.9085742918943686,
+  "lexical": 0.75,
+  "ce": 5.509465217590332
+ },
+ {
+  "qid": "Q0026",
+  "text": "On 2 May 2022, when were the expense reports due for Data staff at Headquarters?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "expense report submission deadline|data staff at headquarters|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.8336254983568738,
+  "lexical": 0.5,
+  "ce": 3.7528300285339355
+ },
+ {
+  "qid": "Q0027",
+  "text": "How much is the yearly training budget for Legal staff at Headquarters?",
+  "expected": "CONSISTENT",
+  "top_rule": "annual training budget|legal staff at headquarters|",
+  "topic": "annual training budget",
+  "topic_cosine": 0.9472880058177933,
+  "lexical": 0.6666666666666666,
+  "ce": 3.5689806938171387
+ },
+ {
+  "qid": "Q0028",
+  "text": "How long do I have to change a name on Economy Flex fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "name correction window|economy flex fares on domestic routes|",
+  "topic": "name correction window",
+  "topic_cosine": 0.6728816612460478,
+  "lexical": 0.3333333333333333,
+  "ce": 1.3152364492416382
+ },
+ {
+  "qid": "Q0029",
+  "text": "On 7 January 2021, how much time was allowed to fix names on Economy Flex fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "name correction window|economy flex fares on domestic routes|",
+  "topic": "name correction window",
+  "topic_cosine": 0.7120841358479779,
+  "lexical": 0.0,
+  "ce": 0.8745501041412354
+ },
+ {
+  "qid": "Q0030",
+  "text": "How much is the extra bag fee for Award tickets on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "excess baggage fee|award tickets on domestic routes|",
+  "topic": "excess baggage fee",
+  "topic_cosine": 0.829203973780105,
+  "lexical": 0.3333333333333333,
+  "ce": 3.8995723724365234
+ },
+ {
+  "qid": "Q0031",
+  "text": "How long do I have to ask for my money back on Corporate-contract fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "refund request window|corporate-contract fares on domestic routes|",
+  "topic": "refund request window",
+  "topic_cosine": 0.7427821737453041,
+  "lexical": 0.0,
+  "ce": 0.5163159370422363
+ },
+ {
+  "qid": "Q0032",
+  "text": "On 2 April 2021, what was the window for requesting a refund on Corporate-contract fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "refund request window|corporate-contract fares on domestic routes|",
+  "topic": "refund request window",
+  "topic_cosine": 0.9326889875411701,
+  "lexical": 1.0,
+  "ce": 7.59612512588501
+ },
+ {
+  "qid": "Q0033",
+  "text": "How long does a flight need to be late to get compensation for Award tickets on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "delay compensation threshold|award tickets on international routes|",
+  "topic": "delay compensation threshold",
+  "topic_cosine": 0.6674419352525464,
+  "lexical": 0.3333333333333333,
+  "ce": 3.483865261077881
+ },
+ {
+  "qid": "Q0034",
+  "text": "How much is the deposit needed to hold a group booking for Corporate-contract fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "group booking deposit|corporate-contract fares on international routes|",
+  "topic": "group booking deposit",
+  "topic_cosine": 0.9283635906272655,
+  "lexical": 1.0,
+  "ce": 2.996293783187866
+ },
+ {
+  "qid": "Q0035",
+  "text": "On 29 December 2022, how much was the deposit for group bookings on Corporate-contract fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "group booking deposit|corporate-contract fares on international routes|",
+  "topic": "group booking deposit",
+  "topic_cosine": 0.9321929140901217,
+  "lexical": 0.6666666666666666,
+  "ce": 3.750655174255371
+ },
+ {
+  "qid": "Q0036",
+  "text": "How long does it take to hear back about a complaint for Group bookings on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "complaint response time|group bookings on domestic routes|",
+  "topic": "complaint response time",
+  "topic_cosine": 0.9103377981484726,
+  "lexical": 0.3333333333333333,
+  "ce": 2.8264448642730713
+ },
+ {
+  "qid": "Q0037",
+  "text": "How much time do I have to request a refund for Award tickets on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "refund request window|award tickets on international routes|",
+  "topic": "refund request window",
+  "topic_cosine": 0.8195788751198609,
+  "lexical": 0.6666666666666666,
+  "ce": 2.827571392059326
+ },
+ {
+  "qid": "Q0038",
+  "text": "On 1 September 2020, how long was the period to ask for a refund on Award tickets on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "travel voucher validity period|award tickets on international routes|",
+  "topic": "travel voucher validity period",
+  "topic_cosine": 0.6569263035302346,
+  "lexical": 0.25,
+  "ce": 2.092525005340576
+ },
+ {
+  "qid": "Q0039",
+  "text": "How much do they pay you if you get bumped from a flight on Student fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "cancellation fee|student fares on domestic routes|",
+  "topic": "cancellation fee",
+  "topic_cosine": 0.6565116869407462,
+  "lexical": 0.0,
+  "ce": 0.09399519860744476
+ },
+ {
+  "qid": "Q0043",
+  "text": "When is the cutoff for Facilities staff at Headquarters to turn in their expense reports?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "expense report submission deadline|facilities staff at headquarters|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.7960240692258229,
+  "lexical": 0.5,
+  "ce": 2.4865927696228027
+ },
+ {
+  "qid": "Q0044",
+  "text": "On 22 November 2019, what was the last day for Facilities staff at Headquarters to submit their expenses?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "expense report submission deadline|facilities staff at headquarters|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.8073912044590361,
+  "lexical": 0.0,
+  "ce": 3.676997184753418
+ },
+ {
+  "qid": "Q0045",
+  "text": "What's the current spending limit for Operations staff at regional offices before they need to get approval?",
+  "expected": "CONSISTENT",
+  "top_rule": "purchase approval threshold|operations staff at regional offices|",
+  "topic": "purchase approval threshold",
+  "topic_cosine": 0.7435532798646005,
+  "lexical": 0.3333333333333333,
+  "ce": 1.9859787225723267
+ },
+ {
+  "qid": "Q0046",
+  "text": "How long does a flight have to be delayed before I can get money back for Basic fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "delay compensation threshold|basic fares on international routes|",
+  "topic": "delay compensation threshold",
+  "topic_cosine": 0.607732576053956,
+  "lexical": 0.3333333333333333,
+  "ce": 0.7342545390129089
+ },
+ {
+  "qid": "Q0047",
+  "text": "On 29 November 2022, what was the minimum delay required to get compensation for Basic fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "delay compensation threshold|basic fares on international routes|",
+  "topic": "delay compensation threshold",
+  "topic_cosine": 0.7946438422210516,
+  "lexical": 0.6666666666666666,
+  "ce": 5.658388137817383
+ },
+ {
+  "qid": "Q0048",
+  "text": "How much does it cost to pick a seat in advance for Child fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "advance seat selection fee|child fares on international routes|",
+  "topic": "advance seat selection fee",
+  "topic_cosine": 0.900880567018921,
+  "lexical": 0.5,
+  "ce": 3.4100935459136963
+ },
+ {
+  "qid": "Q0052",
+  "text": "How long do I have to ask for a refund on Child fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "refund processing time|child fares on domestic routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.8338024521370959,
+  "lexical": 0.3333333333333333,
+  "ce": 3.051313877105713
+ },
+ {
+  "qid": "Q0053",
+  "text": "On 12 September 2022, what was the timeframe to request a refund for Child fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "refund processing time|child fares on domestic routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.8761578901844762,
+  "lexical": 0.3333333333333333,
+  "ce": 4.675232410430908
+ },
+ {
+  "qid": "Q0054",
+  "text": "How much is the fee to choose a seat early for Premium Economy fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "advance seat selection fee|premium economy fares on international routes|",
+  "topic": "advance seat selection fee",
+  "topic_cosine": 0.8944264642180332,
+  "lexical": 0.5,
+  "ce": 3.312662363052368
+ },
+ {
+  "qid": "Q0055",
+  "text": "What is the weight limit for hand luggage for Corporate-contract fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "carry-on weight limit|corporate-contract fares on domestic routes|",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.8500027638537738,
+  "lexical": 0.6666666666666666,
+  "ce": 4.601691246032715
+ },
+ {
+  "qid": "Q0056",
+  "text": "On 8 November 2019, how heavy could carry-on bags be for Corporate-contract fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "carry-on weight limit|corporate-contract fares on domestic routes|",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.8769525462081547,
+  "lexical": 0.3333333333333333,
+  "ce": 4.003658294677734
+ },
+ {
+  "qid": "Q0057",
+  "text": "How much do I have to pay for extra bags with Basic fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "excess baggage fee|basic fares on domestic routes|",
+  "topic": "excess baggage fee",
+  "topic_cosine": 0.7969332531264238,
+  "lexical": 0.0,
+  "ce": 2.779573917388916
+ },
+ {
+  "qid": "Q0063",
+  "text": "For Group bookings on domestic routes, how long must a delay be to get a payout?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "delay compensation threshold|group bookings on domestic routes|",
+  "topic": "delay compensation threshold",
+  "topic_cosine": 0.6927239036511921,
+  "lexical": 0.3333333333333333,
+  "ce": 3.314457893371582
+ },
+ {
+  "qid": "Q0064",
+  "text": "How long do the miles last on Award tickets on international routes before they expire?",
+  "expected": "CONSISTENT",
+  "top_rule": "loyalty miles expiry period|award tickets on international routes|",
+  "topic": "loyalty miles expiry period",
+  "topic_cosine": 0.8583397365029235,
+  "lexical": 0.25,
+  "ce": 4.170532703399658
+ },
+ {
+  "qid": "Q0065",
+  "text": "How many vacation days do HR staff at regional offices get?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "annual leave entitlement|hr staff at regional offices|",
+  "topic": "annual leave entitlement",
+  "topic_cosine": 0.5858575133838085,
+  "lexical": 0.0,
+  "ce": 1.3758801221847534
+ },
+ {
+  "qid": "Q0066",
+  "text": "What's the maximum yearly bonus for Legal staff at regional offices right now?",
+  "expected": "CONSISTENT",
+  "top_rule": "annual bonus cap|legal staff at regional offices|",
+  "topic": "annual bonus cap",
+  "topic_cosine": 0.8213900666090277,
+  "lexical": 0.3333333333333333,
+  "ce": 4.097251892089844
+ },
+ {
+  "qid": "Q0071",
+  "text": "When do Engineering staff at Headquarters need to turn in their expense reports by?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "expense report submission deadline|engineering staff at headquarters|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.7889366864099684,
+  "lexical": 0.5,
+  "ce": 4.200647830963135
+ },
+ {
+  "qid": "Q0072",
+  "text": "What's the daily money for meals for Design staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "daily meal allowance|design staff at regional offices|",
+  "topic": "daily meal allowance",
+  "topic_cosine": 0.8785547706650949,
+  "lexical": 0.6666666666666666,
+  "ce": 5.5695600509643555
+ },
+ {
+  "qid": "Q0073",
+  "text": "How much yearly vacation time do Finance staff at Headquarters have currently?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "annual leave entitlement|finance staff at headquarters|",
+  "topic": "annual leave entitlement",
+  "topic_cosine": 0.6790011606789057,
+  "lexical": 0.0,
+  "ce": 1.1165295839309692
+ },
+ {
+  "qid": "Q0074",
+  "text": "What is the current spending limit for Procurement staff at regional offices before needing manager approval?",
+  "expected": "CONSISTENT",
+  "top_rule": "contract signing authority limit|procurement staff at regional offices|",
+  "topic": "contract signing authority limit",
+  "topic_cosine": 0.6738960023776968,
+  "lexical": 0.25,
+  "ce": 1.5264753103256226
+ },
+ {
+  "qid": "Q0075",
+  "text": "How much weight can I carry on in the cabin for Economy Flex fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "carry-on weight limit|economy flex fares on international routes|",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.8098684791608344,
+  "lexical": 0.6666666666666666,
+  "ce": 4.188576698303223
+ },
+ {
+  "qid": "Q0076",
+  "text": "How much does it cost to cancel Award tickets on international routes right now?",
+  "expected": "CONSISTENT",
+  "top_rule": "cancellation fee|award tickets on international routes|",
+  "topic": "cancellation fee",
+  "topic_cosine": 0.8707126892621726,
+  "lexical": 0.0,
+  "ce": 3.26613187789917
+ },
+ {
+  "qid": "Q0077",
+  "text": "What is the max yearly bonus for Research staff at regional offices?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "annual bonus cap|research staff at regional offices|",
+  "topic": "annual bonus cap",
+  "topic_cosine": 0.8435847667336582,
+  "lexical": 0.3333333333333333,
+  "ce": 5.026477813720703
+ },
+ {
+  "qid": "Q0078",
+  "text": "What is the current limit on yearly bonuses for Facilities staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "annual bonus cap|facilities staff at regional offices|",
+  "topic": "annual bonus cap",
+  "topic_cosine": 0.8556181666620764,
+  "lexical": 0.0,
+  "ce": 3.9938344955444336
+ },
+ {
+  "qid": "Q0081",
+  "text": "How long does it take to get a reply to a complaint for Codeshare flights on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "complaint response time|codeshare flights on international routes|",
+  "topic": "complaint response time",
+  "topic_cosine": 0.9256548401582999,
+  "lexical": 0.3333333333333333,
+  "ce": 3.1705806255340576
+ },
+ {
+  "qid": "Q0082",
+  "text": "What was the turnaround time for complaints regarding Codeshare flights on international routes on 14 July 2020?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "complaint response time|codeshare flights on international routes|",
+  "topic": "complaint response time",
+  "topic_cosine": 0.8445371869083352,
+  "lexical": 0.6666666666666666,
+  "ce": 4.31418514251709
+ },
+ {
+  "qid": "Q0083",
+  "text": "How long does it take to get my money back for First Class fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "refund processing time|first class fares on international routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.8407416926738673,
+  "lexical": 0.0,
+  "ce": 1.5788500308990479
+ },
+ {
+  "qid": "Q0084",
+  "text": "How much time do I have to ask for a refund for Child fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "refund processing time|child fares on international routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.8496503301676843,
+  "lexical": 0.6666666666666666,
+  "ce": 3.051100254058838
+ },
+ {
+  "qid": "Q0085",
+  "text": "On 27 November 2019, what was the time limit to request a refund for Child fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "refund processing time|child fares on international routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.846076424313178,
+  "lexical": 0.6666666666666666,
+  "ce": 4.19614315032959
+ },
+ {
+  "qid": "Q0086",
+  "text": "How long does a flight need to be delayed before I'm eligible for compensation on Senior fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "delay compensation threshold|senior fares on domestic routes|",
+  "topic": "delay compensation threshold",
+  "topic_cosine": 0.7013939612275801,
+  "lexical": 0.6666666666666666,
+  "ce": 2.937105894088745
+ },
+ {
+  "qid": "Q0093",
+  "text": "How long does it take to process a refund for Senior fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "refund processing time|senior fares on international routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.9226484787295682,
+  "lexical": 0.3333333333333333,
+  "ce": 4.194236755371094
+ },
+ {
+  "qid": "Q0094",
+  "text": "On 3 May 2020, how long did it take to get a refund for Senior fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "refund processing time|senior fares on international routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.86213519186792,
+  "lexical": 0.3333333333333333,
+  "ce": 3.324209451675415
+ },
+ {
+  "qid": "Q0095",
+  "text": "What is the latest time I can check in online for Group bookings on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "online check-in cutoff|group bookings on international routes|",
+  "topic": "online check-in cutoff",
+  "topic_cosine": 0.7671705375366245,
+  "lexical": 0.6666666666666666,
+  "ce": 2.439966917037964
+ },
+ {
+  "qid": "Q0096",
+  "text": "How long do I have to ask for a refund for Corporate-contract fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "refund request window|corporate-contract fares on international routes|",
+  "topic": "refund request window",
+  "topic_cosine": 0.8043011815874794,
+  "lexical": 0.3333333333333333,
+  "ce": 2.5332958698272705
+ },
+ {
+  "qid": "Q0097",
+  "text": "On 17 August 2022, what was the timeframe to request a refund for Corporate-contract fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "refund request window|corporate-contract fares on international routes|",
+  "topic": "refund request window",
+  "topic_cosine": 0.831007283456273,
+  "lexical": 0.6666666666666666,
+  "ce": 4.548166275024414
+ },
+ {
+  "qid": "Q0098",
+  "text": "How long does it take to get an answer to a complaint for Child fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "complaint response time|child fares on international routes|",
+  "topic": "complaint response time",
+  "topic_cosine": 0.916852884527743,
+  "lexical": 0.3333333333333333,
+  "ce": 2.4147655963897705
+ },
+ {
+  "qid": "Q0099",
+  "text": "How much notice do Logistics staff at regional offices need to give when they quit?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "resignation notice period|logistics staff at regional offices|",
+  "topic": "resignation notice period",
+  "topic_cosine": 0.8151821534427008,
+  "lexical": 0.3333333333333333,
+  "ce": 3.308638572692871
+ },
+ {
+  "qid": "Q0100",
+  "text": "On 29 April 2022, what was the notice period for Logistics staff at regional offices if they resigned?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "resignation notice period|logistics staff at regional offices|",
+  "topic": "resignation notice period",
+  "topic_cosine": 0.9163828505829269,
+  "lexical": 0.6666666666666666,
+  "ce": 7.237007141113281
+ },
+ {
+  "qid": "Q0101",
+  "text": "How often do Sales staff at regional offices get new laptops?",
+  "expected": "CONSISTENT",
+  "top_rule": "laptop refresh cycle|sales staff at regional offices|",
+  "topic": "laptop refresh cycle",
+  "topic_cosine": 0.7502341163907291,
+  "lexical": 0.3333333333333333,
+  "ce": 2.986032724380493
+ },
+ {
+  "qid": "Q0111",
+  "text": "How long are Legal staff at Headquarters required to keep their files?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "records retention period|legal staff at headquarters|",
+  "topic": "records retention period",
+  "topic_cosine": 0.7848541556413425,
+  "lexical": 0.0,
+  "ce": 2.5600228309631348
+ },
+ {
+  "qid": "Q0112",
+  "text": "How much parental leave is available for Sales staff at Headquarters?",
+  "expected": "CONSISTENT",
+  "top_rule": "parental leave entitlement|sales staff at headquarters|",
+  "topic": "parental leave entitlement",
+  "topic_cosine": 0.8320183854009565,
+  "lexical": 0.6666666666666666,
+  "ce": 3.716411828994751
+ },
+ {
+  "qid": "Q0115",
+  "text": "How long does a flight have to be delayed before I get compensation on Student fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "delay compensation threshold|student fares on domestic routes|",
+  "topic": "delay compensation threshold",
+  "topic_cosine": 0.694835335281633,
+  "lexical": 0.6666666666666666,
+  "ce": 3.1193723678588867
+ },
+ {
+  "qid": "Q0116",
+  "text": "When does online check-in close for Codeshare flights on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "online check-in cutoff|codeshare flights on international routes|",
+  "topic": "online check-in cutoff",
+  "topic_cosine": 0.848888205957401,
+  "lexical": 0.6666666666666666,
+  "ce": 5.361196994781494
+ },
+ {
+  "qid": "Q0117",
+  "text": "What is the deadline for Marketing staff at Headquarters to report a security incident?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "security incident reporting deadline|marketing staff at headquarters|",
+  "topic": "security incident reporting deadline",
+  "topic_cosine": 0.9658035393598532,
+  "lexical": 1.0,
+  "ce": 7.298958778381348
+ },
+ {
+  "qid": "Q0118",
+  "text": "What is the maximum amount we can spend per night on hotels for Finance staff at Headquarters?",
+  "expected": "CONSISTENT",
+  "top_rule": "hotel expense cap per night|finance staff at headquarters|",
+  "topic": "hotel expense cap per night",
+  "topic_cosine": 0.8673051278911156,
+  "lexical": 0.6,
+  "ce": 3.7315807342529297
+ },
+ {
+  "qid": "Q0119",
+  "text": "When are expense reports due for Operations staff at Headquarters?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "expense report submission deadline|operations staff at headquarters|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.8842317650912964,
+  "lexical": 0.5,
+  "ce": 5.724018573760986
+ },
+ {
+  "qid": "Q0120",
+  "text": "How long is the trial period for Logistics staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "probation period|logistics staff at regional offices|",
+  "topic": "probation period",
+  "topic_cosine": 0.6957808576098345,
+  "lexical": 0.5,
+  "ce": 3.5126590728759766
+ },
+ {
+  "qid": "Q0123",
+  "text": "How much time do I have to request a refund for Codeshare flights on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "refund processing time|codeshare flights on international routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.8631243697430006,
+  "lexical": 0.6666666666666666,
+  "ce": 2.531580686569214
+ },
+ {
+  "qid": "Q0124",
+  "text": "How much do they pay if a flight is overbooked for Business Class fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "overbooking compensation rate|business class fares on international routes|",
+  "topic": "overbooking compensation rate",
+  "topic_cosine": 0.8269756572526692,
+  "lexical": 0.3333333333333333,
+  "ce": 3.109882116317749
+ },
+ {
+  "qid": "Q0125",
+  "text": "What's the charge for changing a Group booking on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "change fee|group bookings on domestic routes|",
+  "topic": "change fee",
+  "topic_cosine": 0.7947316582916665,
+  "lexical": 0.0,
+  "ce": 5.219417572021484
+ },
+ {
+  "qid": "Q0126",
+  "text": "What is the weight limit for carry-on bags with Business Class fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "carry-on weight limit|business class fares on domestic routes|",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.9275133809501257,
+  "lexical": 1.0,
+  "ce": 5.4781880378723145
+ },
+ {
+  "qid": "Q0133",
+  "text": "What is the deadline for requesting a refund for Charter flights on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "refund processing time|charter flights on international routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.8650057303835557,
+  "lexical": 0.3333333333333333,
+  "ce": 4.947666168212891
+ },
+ {
+  "qid": "Q0134",
+  "text": "What's the payout for overbooked flights on Corporate-contract fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "overbooking compensation rate|corporate-contract fares on domestic routes|",
+  "topic": "overbooking compensation rate",
+  "topic_cosine": 0.8435369594668846,
+  "lexical": 0.3333333333333333,
+  "ce": 5.251748561859131
+ },
+ {
+  "qid": "Q0135",
+  "text": "How much notice do Engineering staff at regional offices have to give before they leave?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "resignation notice period|engineering staff at regional offices|",
+  "topic": "resignation notice period",
+  "topic_cosine": 0.7594852296057624,
+  "lexical": 0.3333333333333333,
+  "ce": 3.297207832336426
+ },
+ {
+  "qid": "Q0136",
+  "text": "How often do Engineering staff at regional offices get new laptops?",
+  "expected": "CONSISTENT",
+  "top_rule": "laptop refresh cycle|engineering staff at regional offices|",
+  "topic": "laptop refresh cycle",
+  "topic_cosine": 0.7502341163907291,
+  "lexical": 0.3333333333333333,
+  "ce": 2.9543662071228027
+ },
+ {
+  "qid": "Q0137",
+  "text": "How long does it take to get a refund for Charter flights on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "refund processing time|charter flights on domestic routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.8812661360395099,
+  "lexical": 0.3333333333333333,
+  "ce": 3.7900965213775635
+ },
+ {
+  "qid": "Q0138",
+  "text": "What's the extra baggage charge for Economy Saver fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "excess baggage fee|economy saver fares on international routes|",
+  "topic": "excess baggage fee",
+  "topic_cosine": 0.86819336619339,
+  "lexical": 0.3333333333333333,
+  "ce": 5.823559761047363
+ },
+ {
+  "qid": "Q0141",
+  "text": "How long do my miles last for Premium Economy fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "loyalty miles expiry period|premium economy fares on international routes|",
+  "topic": "loyalty miles expiry period",
+  "topic_cosine": 0.8104398508940904,
+  "lexical": 0.25,
+  "ce": 3.7249674797058105
+ },
+ {
+  "qid": "Q0142",
+  "text": "How much do I get if I'm bumped from a flight on Basic fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "change fee|basic fares on international routes|",
+  "topic": "change fee",
+  "topic_cosine": 0.6409685558769701,
+  "lexical": 0.0,
+  "ce": -0.9576764106750488
+ },
+ {
+  "qid": "Q0143",
+  "text": "How heavy can my carry-on be for Premium Economy fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "carry-on weight limit|premium economy fares on domestic routes|",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.9121191746815959,
+  "lexical": 0.3333333333333333,
+  "ce": 4.896708965301514
+ },
+ {
+  "qid": "Q0144",
+  "text": "What's the fee for cancelling Corporate-contract fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "cancellation fee|corporate-contract fares on international routes|",
+  "topic": "cancellation fee",
+  "topic_cosine": 0.938702316398127,
+  "lexical": 0.5,
+  "ce": 6.848952293395996
+ },
+ {
+  "qid": "Q0145",
+  "text": "How much checked luggage is allowed for Premium Economy fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "checked baggage allowance|premium economy fares on domestic routes|",
+  "topic": "checked baggage allowance",
+  "topic_cosine": 0.8612679098746907,
+  "lexical": 0.3333333333333333,
+  "ce": 4.542992115020752
+ },
+ {
+  "qid": "Q0146",
+  "text": "How long does it take to get a response about a complaint for Infant bookings on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "complaint response time|infant bookings on international routes|",
+  "topic": "complaint response time",
+  "topic_cosine": 0.9349409665202961,
+  "lexical": 0.6666666666666666,
+  "ce": 4.0200395584106445
+ },
+ {
+  "qid": "Q0147",
+  "text": "What's the cutoff for asking for an upgrade for Business Class fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "upgrade request deadline|business class fares on international routes|",
+  "topic": "upgrade request deadline",
+  "topic_cosine": 0.8264976074936488,
+  "lexical": 0.3333333333333333,
+  "ce": 4.117101192474365
+ },
+ {
+  "qid": "Q0148",
+  "text": "How long do I have to fix a name mistake on Senior fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "name correction window|senior fares on domestic routes|",
+  "topic": "name correction window",
+  "topic_cosine": 0.761524690370663,
+  "lexical": 0.3333333333333333,
+  "ce": 1.171489953994751
+ },
+ {
+  "qid": "Q0149",
+  "text": "How many checked bags are allowed for Group bookings on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "checked baggage allowance|group bookings on domestic routes|",
+  "topic": "checked baggage allowance",
+  "topic_cosine": 0.8130023124714266,
+  "lexical": 0.3333333333333333,
+  "ce": 4.7712297439575195
+ },
+ {
+  "qid": "Q0150",
+  "text": "What is the cost to cancel Business Class fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "cancellation fee|business class fares on domestic routes|",
+  "topic": "cancellation fee",
+  "topic_cosine": 0.9261819048924268,
+  "lexical": 0.0,
+  "ce": 5.7130045890808105
+ },
+ {
+  "qid": "Q0151",
+  "text": "How long is a travel voucher valid for for Corporate-contract fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "travel voucher validity period|corporate-contract fares on international routes|",
+  "topic": "travel voucher validity period",
+  "topic_cosine": 0.9240074368939489,
+  "lexical": 0.5,
+  "ce": 4.727747917175293
+ },
+ {
+  "qid": "Q0152",
+  "text": "How much does it cost to cancel First Class fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "cancellation fee|first class fares on domestic routes|",
+  "topic": "cancellation fee",
+  "topic_cosine": 0.9110055329984672,
+  "lexical": 0.0,
+  "ce": 3.9619479179382324
+ },
+ {
+  "qid": "Q0153",
+  "text": "How many days a week is the remote work allowance for Operations staff at regional offices?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "remote work allowance per week|operations staff at regional offices|",
+  "topic": "remote work allowance per week",
+  "topic_cosine": 0.9540137442035668,
+  "lexical": 0.8,
+  "ce": 7.346491813659668
+ },
+ {
+  "qid": "Q0154",
+  "text": "What's the pay rate for overtime for Data staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "overtime pay rate|data staff at regional offices|",
+  "topic": "overtime pay rate",
+  "topic_cosine": 0.9621943975456113,
+  "lexical": 1.0,
+  "ce": 5.930899143218994
+ },
+ {
+  "qid": "Q0157",
+  "text": "How many paid sick days do Sales staff at regional offices get?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "paid sick leave allowance|sales staff at regional offices|",
+  "topic": "paid sick leave allowance",
+  "topic_cosine": 0.8454926974704127,
+  "lexical": 0.5,
+  "ce": 3.8524231910705566
+ },
+ {
+  "qid": "Q0158",
+  "text": "What's the spending limit before I need approval for Marketing staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "purchase approval threshold|marketing staff at regional offices|",
+  "topic": "purchase approval threshold",
+  "topic_cosine": 0.7796230148603835,
+  "lexical": 0.3333333333333333,
+  "ce": 2.62561297416687
+ },
+ {
+  "qid": "Q0159",
+  "text": "How much vacation time do Sales staff at Headquarters get?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "paid sick leave allowance|sales staff at headquarters|",
+  "topic": "paid sick leave allowance",
+  "topic_cosine": 0.6199191068925474,
+  "lexical": 0.0,
+  "ce": -0.2668789327144623
+ },
+ {
+  "qid": "Q0160",
+  "text": "How quickly do Sales staff at Headquarters need to report a security incident?",
+  "expected": "CONSISTENT",
+  "top_rule": "security incident reporting deadline|sales staff at headquarters|",
+  "topic": "security incident reporting deadline",
+  "topic_cosine": 0.8689411944363531,
+  "lexical": 0.75,
+  "ce": 4.462191581726074
+ },
+ {
+  "qid": "Q0161",
+  "text": "When do I have to turn in my expenses if I'm Finance staff at Headquarters?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "expense report submission deadline|finance staff at headquarters|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.6794032686226509,
+  "lexical": 0.0,
+  "ce": 1.0968358516693115
+ },
+ {
+  "qid": "Q0162",
+  "text": "How much moving money do Product staff at regional offices get?",
+  "expected": "CONSISTENT",
+  "top_rule": "relocation allowance|product staff at regional offices|",
+  "topic": "relocation allowance",
+  "topic_cosine": 0.7341623045257935,
+  "lexical": 0.0,
+  "ce": 1.9066094160079956
+ },
+ {
+  "qid": "Q0163",
+  "text": "How long does a flight have to be delayed before I get paid for First Class fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "delay compensation threshold|first class fares on international routes|",
+  "topic": "delay compensation threshold",
+  "topic_cosine": 0.6520692841296876,
+  "lexical": 0.3333333333333333,
+  "ce": 2.1390833854675293
+ },
+ {
+  "qid": "Q0164",
+  "text": "What's the latest I can ask for an upgrade for Student fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "upgrade request deadline|student fares on international routes|",
+  "topic": "upgrade request deadline",
+  "topic_cosine": 0.8533230606303044,
+  "lexical": 0.3333333333333333,
+  "ce": 4.036506652832031
+ },
+ {
+  "qid": "Q0165",
+  "text": "How many days a week can Legal staff at regional offices work from home?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "remote work allowance per week|legal staff at regional offices|",
+  "topic": "remote work allowance per week",
+  "topic_cosine": 0.808576969112856,
+  "lexical": 0.4,
+  "ce": 3.9722940921783447
+ },
+ {
+  "qid": "Q0166",
+  "text": "What's the daily food budget for Engineering staff at Headquarters?",
+  "expected": "CONSISTENT",
+  "top_rule": "daily meal allowance|engineering staff at headquarters|",
+  "topic": "daily meal allowance",
+  "topic_cosine": 0.8535504090352746,
+  "lexical": 0.3333333333333333,
+  "ce": 4.660772323608398
+ },
+ {
+  "qid": "Q0167",
+  "text": "How much is the fee to cancel Award tickets on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "cancellation fee|award tickets on domestic routes|",
+  "topic": "cancellation fee",
+  "topic_cosine": 0.9444158843492355,
+  "lexical": 0.5,
+  "ce": 4.506938934326172
+ },
+ {
+  "qid": "Q0168",
+  "text": "How heavy can my carry-on be for Award tickets on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "carry-on weight limit|award tickets on domestic routes|",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.9121191746815959,
+  "lexical": 0.3333333333333333,
+  "ce": 5.481662750244141
+ },
+ {
+  "qid": "Q0171",
+  "text": "What's the sick leave limit for Facilities staff at Headquarters?",
+  "expected": "UNRESOLVED",
+  "top_rule": "paid sick leave allowance|facilities staff at headquarters|",
+  "topic": "paid sick leave allowance",
+  "topic_cosine": 0.8521991806961255,
+  "lexical": 0.5,
+  "ce": 4.921632289886475
+ },
+ {
+  "qid": "Q0172",
+  "text": "What's the max I can spend on a hotel per night for Data staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "hotel expense cap per night|data staff at regional offices|",
+  "topic": "hotel expense cap per night",
+  "topic_cosine": 0.8567443469552065,
+  "lexical": 0.6,
+  "ce": 3.4471445083618164
+ },
+ {
+  "qid": "Q0173",
+  "text": "How much notice do I need to give before quitting if I'm Logistics staff at Headquarters?",
+  "expected": "UNRESOLVED",
+  "top_rule": "resignation notice period|logistics staff at headquarters|",
+  "topic": "resignation notice period",
+  "topic_cosine": 0.774104794340857,
+  "lexical": 0.3333333333333333,
+  "ce": 2.005342721939087
+ },
+ {
+  "qid": "Q0174",
+  "text": "How much money is there for training each year for Legal staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "annual training budget|legal staff at regional offices|",
+  "topic": "annual training budget",
+  "topic_cosine": 0.871938390158518,
+  "lexical": 0.3333333333333333,
+  "ce": 3.1157102584838867
+ },
+ {
+  "qid": "Q0175",
+  "text": "When do my miles expire for First Class fares on domestic routes?",
+  "expected": "UNRESOLVED",
+  "top_rule": "loyalty miles expiry period|first class fares on domestic routes|",
+  "topic": "loyalty miles expiry period",
+  "topic_cosine": 0.8786689522688063,
+  "lexical": 0.25,
+  "ce": 6.601874351501465
+ },
+ {
+  "qid": "Q0176",
+  "text": "When does online check-in close for Economy Flex fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "online check-in cutoff|economy flex fares on international routes|",
+  "topic": "online check-in cutoff",
+  "topic_cosine": 0.848888205957401,
+  "lexical": 0.6666666666666666,
+  "ce": 5.429165840148926
+ },
+ {
+  "qid": "Q0177",
+  "text": "How long can I hold a price for Senior fares on international routes?",
+  "expected": "UNRESOLVED",
+  "top_rule": "fare hold period|senior fares on international routes|",
+  "topic": "fare hold period",
+  "topic_cosine": 0.7613641064115863,
+  "lexical": 0.3333333333333333,
+  "ce": 2.9976539611816406
+ },
+ {
+  "qid": "Q0178",
+  "text": "What's the cost to cancel Group bookings on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "cancellation fee|group bookings on international routes|",
+  "topic": "cancellation fee",
+  "topic_cosine": 0.9184593715909001,
+  "lexical": 0.0,
+  "ce": 5.552548408508301
+ },
+ {
+  "qid": "Q0179",
+  "text": "Is there a fee for cancelling Codeshare flights on international routes? How much?",
+  "expected": "UNRESOLVED",
+  "top_rule": "cancellation fee|codeshare flights on international routes|",
+  "topic": "cancellation fee",
+  "topic_cosine": 0.9187270434490835,
+  "lexical": 0.5,
+  "ce": 4.705557346343994
+ },
+ {
+  "qid": "Q0180",
+  "text": "How long until my loyalty miles expire for Charter flights on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "loyalty miles expiry period|charter flights on domestic routes|",
+  "topic": "loyalty miles expiry period",
+  "topic_cosine": 0.9451498224662715,
+  "lexical": 0.5,
+  "ce": 5.587880611419678
+ },
+ {
+  "qid": "Q0181",
+  "text": "How many paid sick days are Marketing staff at Headquarters allowed?",
+  "expected": "UNRESOLVED",
+  "top_rule": "paid sick leave allowance|marketing staff at headquarters|",
+  "topic": "paid sick leave allowance",
+  "topic_cosine": 0.8340919600453126,
+  "lexical": 0.5,
+  "ce": 4.5561065673828125
+ },
+ {
+  "qid": "Q0182",
+  "text": "Up to what amount can Sales staff at regional offices buy things without needing approval?",
+  "expected": "CONSISTENT",
+  "top_rule": "purchase approval threshold|sales staff at regional offices|",
+  "topic": "purchase approval threshold",
+  "topic_cosine": 0.7956051927941238,
+  "lexical": 0.3333333333333333,
+  "ce": 1.8298133611679077
+ },
+ {
+  "qid": "Q0185",
+  "text": "What's the notice period for Marketing staff at regional offices to resign?",
+  "expected": "UNRESOLVED",
+  "top_rule": "resignation notice period|marketing staff at regional offices|",
+  "topic": "resignation notice period",
+  "topic_cosine": 0.9491114408277326,
+  "lexical": 0.6666666666666666,
+  "ce": 7.552175521850586
+ },
+ {
+  "qid": "Q0186",
+  "text": "What's the nightly hotel limit for HR staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "hotel expense cap per night|hr staff at regional offices|",
+  "topic": "hotel expense cap per night",
+  "topic_cosine": 0.8408368353852739,
+  "lexical": 0.2,
+  "ce": 4.891064643859863
+ },
+ {
+  "qid": "Q0187",
+  "text": "What is the max carry-on weight for Economy Saver fares on international routes?",
+  "expected": "UNRESOLVED",
+  "top_rule": "carry-on weight limit|economy saver fares on international routes|",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.9188315872632741,
+  "lexical": 0.6666666666666666,
+  "ce": 4.592555046081543
+ },
+ {
+  "qid": "Q0188",
+  "text": "What do I have to pay to cancel Corporate-contract fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "cancellation fee|corporate-contract fares on domestic routes|",
+  "topic": "cancellation fee",
+  "topic_cosine": 0.8720323803323595,
+  "lexical": 0.0,
+  "ce": 5.975282669067383
+ },
+ {
+  "qid": "Q0191",
+  "text": "How much do I get paid if my flight is overbooked for Basic fares on domestic routes?",
+  "expected": "UNRESOLVED",
+  "top_rule": "overbooking compensation rate|basic fares on domestic routes|",
+  "topic": "overbooking compensation rate",
+  "topic_cosine": 0.8302284062743,
+  "lexical": 0.3333333333333333,
+  "ce": 2.991304636001587
+ },
+ {
+  "qid": "Q0192",
+  "text": "How long can I hold the fare for Child fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "fare hold period|child fares on domestic routes|",
+  "topic": "fare hold period",
+  "topic_cosine": 0.9220742477909536,
+  "lexical": 0.6666666666666666,
+  "ce": 4.156538963317871
+ },
+ {
+  "qid": "Q0193",
+  "text": "What's the weekly work-from-home limit for Operations staff at Headquarters?",
+  "expected": "UNRESOLVED",
+  "top_rule": "remote work allowance per week|operations staff at headquarters|",
+  "topic": "remote work allowance per week",
+  "topic_cosine": 0.8110180738077988,
+  "lexical": 0.2,
+  "ce": 4.3937225341796875
+ },
+ {
+  "qid": "Q0194",
+  "text": "What's the most Finance staff at Headquarters can get for an annual bonus?",
+  "expected": "CONSISTENT",
+  "top_rule": "annual bonus cap|finance staff at headquarters|",
+  "topic": "annual bonus cap",
+  "topic_cosine": 0.8272883690349614,
+  "lexical": 0.6666666666666666,
+  "ce": 4.118875503540039
+ },
+ {
+  "qid": "Q0195",
+  "text": "How many days a week can Finance staff at Headquarters work remotely?",
+  "expected": "UNRESOLVED",
+  "top_rule": "remote work allowance per week|finance staff at headquarters|",
+  "topic": "remote work allowance per week",
+  "topic_cosine": 0.878121372567388,
+  "lexical": 0.4,
+  "ce": 5.410134792327881
+ },
+ {
+  "qid": "Q0196",
+  "text": "What's the spending limit before HR staff at Headquarters need approval?",
+  "expected": "CONSISTENT",
+  "top_rule": "purchase approval threshold|hr staff at headquarters|",
+  "topic": "purchase approval threshold",
+  "topic_cosine": 0.7903153414601097,
+  "lexical": 0.3333333333333333,
+  "ce": 1.8316755294799805
+ },
+ {
+  "qid": "Q0197",
+  "text": "When is the deadline to request an upgrade for First Class fares on domestic routes?",
+  "expected": "UNRESOLVED",
+  "top_rule": "upgrade request deadline|first class fares on domestic routes|",
+  "topic": "upgrade request deadline",
+  "topic_cosine": 0.9594814929933659,
+  "lexical": 1.0,
+  "ce": 7.181793689727783
+ },
+ {
+  "qid": "Q0198",
+  "text": "How much does it cost to bring a pet in the cabin for Corporate-contract fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "in-cabin pet fee|corporate-contract fares on domestic routes|",
+  "topic": "in-cabin pet fee",
+  "topic_cosine": 0.9140902893583224,
+  "lexical": 0.6666666666666666,
+  "ce": 3.0301880836486816
+ },
+ {
+  "qid": "Q0199",
+  "text": "What's the carry-on weight limit for Senior fares on international routes?",
+  "expected": "UNRESOLVED",
+  "top_rule": "carry-on weight limit|senior fares on international routes|",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.9761077572325009,
+  "lexical": 1.0,
+  "ce": 6.702238082885742
+ },
+ {
+  "qid": "Q0200",
+  "text": "When does online check-in end for Corporate-contract fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "online check-in cutoff|corporate-contract fares on international routes|",
+  "topic": "online check-in cutoff",
+  "topic_cosine": 0.8524627430271792,
+  "lexical": 0.6666666666666666,
+  "ce": 5.382452011108398
+ },
+ {
+  "qid": "Q0201",
+  "text": "How long is the trial period for Customer Support staff at regional offices?",
+  "expected": "UNRESOLVED",
+  "top_rule": "probation period|customer support staff at regional offices|",
+  "topic": "probation period",
+  "topic_cosine": 0.6957808576098345,
+  "lexical": 0.5,
+  "ce": 4.119434356689453
+ },
+ {
+  "qid": "Q0202",
+  "text": "How long are we supposed to keep files for Data staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "records retention period|data staff at regional offices|",
+  "topic": "records retention period",
+  "topic_cosine": 0.7728354133003984,
+  "lexical": 0.0,
+  "ce": 2.5192463397979736
+ },
+ {
+  "qid": "Q0203",
+  "text": "What's the deposit if I book a group for Business Class fares on domestic routes?",
+  "expected": "UNRESOLVED",
+  "top_rule": "group booking deposit|business class fares on domestic routes|",
+  "topic": "group booking deposit",
+  "topic_cosine": 0.9250382670136983,
+  "lexical": 1.0,
+  "ce": 7.042158126831055
+ },
+ {
+  "qid": "Q0204",
+  "text": "How much can my carry-on weigh for Codeshare flights on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "carry-on weight limit|codeshare flights on international routes|",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.9088035704596922,
+  "lexical": 0.3333333333333333,
+  "ce": 4.062642574310303
+ },
+ {
+  "qid": "Q0205",
+  "text": "How much notice do I need to give if I quit as Customer Support staff at Headquarters?",
+  "expected": "UNRESOLVED",
+  "top_rule": "resignation notice period|customer support staff at headquarters|",
+  "topic": "resignation notice period",
+  "topic_cosine": 0.8059306547239825,
+  "lexical": 0.3333333333333333,
+  "ce": 2.9338254928588867
+ },
+ {
+  "qid": "Q0206",
+  "text": "How long do Finance staff at regional offices have to save their records?",
+  "expected": "CONSISTENT",
+  "top_rule": "records retention period|finance staff at regional offices|",
+  "topic": "records retention period",
+  "topic_cosine": 0.8420683329634433,
+  "lexical": 0.3333333333333333,
+  "ce": 3.3226852416992188
+ },
+ {
+  "qid": "Q0207",
+  "text": "How much time off do HR staff at Headquarters get for parental leave?",
+  "expected": "UNRESOLVED",
+  "top_rule": "parental leave entitlement|hr staff at headquarters|",
+  "topic": "parental leave entitlement",
+  "topic_cosine": 0.7930706895726682,
+  "lexical": 0.6666666666666666,
+  "ce": 1.623986005783081
+ },
+ {
+  "qid": "Q0208",
+  "text": "What's the yearly training budget for Research staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "annual training budget|research staff at regional offices|",
+  "topic": "annual training budget",
+  "topic_cosine": 0.9501980203419,
+  "lexical": 0.6666666666666666,
+  "ce": 6.347286224365234
+ },
+ {
+  "qid": "Q0211",
+  "text": "How much does it cost to pick my seat in advance for Basic fares on domestic routes in UK?",
+  "expected": "CONSISTENT",
+  "top_rule": "advance seat selection fee|basic fares on domestic routes|uk",
+  "topic": "advance seat selection fee",
+  "topic_cosine": 0.85894983294566,
+  "lexical": 0.5,
+  "ce": 3.844102382659912
+ },
+ {
+  "qid": "Q0212",
+  "text": "What's the fee for choosing a seat ahead of time for Basic fares on domestic routes in EU?",
+  "expected": "CONSISTENT",
+  "top_rule": "advance seat selection fee|basic fares on domestic routes|eu",
+  "topic": "advance seat selection fee",
+  "topic_cosine": 0.8581669163495552,
+  "lexical": 0.5,
+  "ce": 5.649326801300049
+ },
+ {
+  "qid": "Q0213",
+  "text": "How much for advance seat selection for Basic fares on domestic routes in APAC?",
+  "expected": "CONSISTENT",
+  "top_rule": "advance seat selection fee|basic fares on domestic routes|apac",
+  "topic": "advance seat selection fee",
+  "topic_cosine": 0.9072598979339773,
+  "lexical": 0.75,
+  "ce": 5.663605213165283
+ },
+ {
+  "qid": "Q0214",
+  "text": "What's the charge to pick a seat early for Basic fares on domestic routes?",
+  "expected": "NEEDS_CLARIFICATION",
+  "top_rule": "advance seat selection fee|basic fares on domestic routes|uk",
+  "topic": "advance seat selection fee",
+  "topic_cosine": 0.8664086048671279,
+  "lexical": 0.25,
+  "ce": 4.363001346588135
+ },
+ {
+  "qid": "Q0215",
+  "text": "How much do I pay to cancel Student fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "cancellation fee|student fares on domestic routes|",
+  "topic": "cancellation fee",
+  "topic_cosine": 0.9067798341819537,
+  "lexical": 0.0,
+  "ce": 3.820033550262451
+ },
+ {
+  "qid": "Q0216",
+  "text": "What's the weight limit for carry-ons on Student fares on domestic routes in APAC?",
+  "expected": "CONSISTENT",
+  "top_rule": "carry-on weight limit|student fares on domestic routes|apac",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.9011882927768651,
+  "lexical": 1.0,
+  "ce": 5.992907524108887
+ },
+ {
+  "qid": "Q0217",
+  "text": "How heavy can the carry-on be for Student fares on domestic routes in UK?",
+  "expected": "CONSISTENT",
+  "top_rule": "carry-on weight limit|student fares on domestic routes|uk",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.8724932190503609,
+  "lexical": 0.3333333333333333,
+  "ce": 5.105701446533203
+ },
+ {
+  "qid": "Q0218",
+  "text": "What's the carry-on weight limit for Student fares on domestic routes in US?",
+  "expected": "CONSISTENT",
+  "top_rule": "carry-on weight limit|student fares on domestic routes|us",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.9303983576432793,
+  "lexical": 1.0,
+  "ce": 6.846043586730957
+ },
+ {
+  "qid": "Q0219",
+  "text": "How much can my carry-on weigh for Student fares on domestic routes?",
+  "expected": "NEEDS_CLARIFICATION",
+  "top_rule": "carry-on weight limit|student fares on domestic routes|us",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.9088035704596922,
+  "lexical": 0.3333333333333333,
+  "ce": 4.1560258865356445
+ },
+ {
+  "qid": "Q0220",
+  "text": "How long before loyalty miles expire for Economy Saver fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "loyalty miles expiry period|economy saver fares on domestic routes|",
+  "topic": "loyalty miles expiry period",
+  "topic_cosine": 0.9491109871069559,
+  "lexical": 0.5,
+  "ce": 5.325613975524902
+ },
+ {
+  "qid": "Q0225",
+  "text": "How much vacation time do Logistics staff at regional offices in APAC get?",
+  "expected": "CONSISTENT",
+  "top_rule": "annual leave entitlement|logistics staff at regional offices|apac",
+  "topic": "annual leave entitlement",
+  "topic_cosine": 0.6154176665031812,
+  "lexical": 0.0,
+  "ce": 2.3928589820861816
+ },
+ {
+  "qid": "Q0226",
+  "text": "How many days of annual leave do Logistics staff at regional offices in EU get?",
+  "expected": "CONSISTENT",
+  "top_rule": "annual leave entitlement|logistics staff at regional offices|eu",
+  "topic": "annual leave entitlement",
+  "topic_cosine": 0.8166627797616708,
+  "lexical": 0.6666666666666666,
+  "ce": 4.09783411026001
+ },
+ {
+  "qid": "Q0227",
+  "text": "What's the yearly time off for Logistics staff at regional offices in US?",
+  "expected": "CONSISTENT",
+  "top_rule": "annual leave entitlement|logistics staff at regional offices|us",
+  "topic": "annual leave entitlement",
+  "topic_cosine": 0.70047005917104,
+  "lexical": 0.0,
+  "ce": 4.890371322631836
+ },
+ {
+  "qid": "Q0228",
+  "text": "Can you tell me how much annual leave Logistics staff at regional offices get?",
+  "expected": "NEEDS_CLARIFICATION",
+  "top_rule": "annual leave entitlement|logistics staff at regional offices|us",
+  "topic": "annual leave entitlement",
+  "topic_cosine": 0.8495712681138737,
+  "lexical": 0.6666666666666666,
+  "ce": 2.9959630966186523
+ },
+ {
+  "qid": "Q0229",
+  "text": "How much moving money do Research staff at regional offices get?",
+  "expected": "CONSISTENT",
+  "top_rule": "relocation allowance|research staff at regional offices|",
+  "topic": "relocation allowance",
+  "topic_cosine": 0.7341623045257935,
+  "lexical": 0.0,
+  "ce": 2.0957508087158203
+ },
+ {
+  "qid": "Q0247",
+  "text": "Max carry-on weight for Economy Flex fares on domestic routes in APAC?",
+  "expected": "CONSISTENT",
+  "top_rule": "carry-on weight limit|economy flex fares on domestic routes|apac",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.8418771813301956,
+  "lexical": 0.6666666666666666,
+  "ce": 5.571194171905518
+ },
+ {
+  "qid": "Q0248",
+  "text": "What is the weight limit for hand luggage on Economy Flex fares on domestic routes in UK?",
+  "expected": "CONSISTENT",
+  "top_rule": "carry-on weight limit|economy flex fares on domestic routes|uk",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.8232015079846315,
+  "lexical": 0.6666666666666666,
+  "ce": 5.287772178649902
+ },
+ {
+  "qid": "Q0249",
+  "text": "Can you tell me the carry-on weight cap for Economy Flex fares on domestic routes in US?",
+  "expected": "CONSISTENT",
+  "top_rule": "carry-on weight limit|economy flex fares on domestic routes|us",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.8348803531416435,
+  "lexical": 0.6666666666666666,
+  "ce": 6.553523063659668
+ },
+ {
+  "qid": "Q0250",
+  "text": "I'm flying Economy Flex on domestic routes, what's the carry-on weight limit?",
+  "expected": "NEEDS_CLARIFICATION",
+  "top_rule": "carry-on weight limit|economy flex fares on domestic routes|us",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.8827076201541347,
+  "lexical": 1.0,
+  "ce": 5.761272430419922
+ },
+ {
+  "qid": "Q0251",
+  "text": "How long do I have to fix a name on Premium Economy fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "name correction window|premium economy fares on domestic routes|",
+  "topic": "name correction window",
+  "topic_cosine": 0.7336930601104337,
+  "lexical": 0.3333333333333333,
+  "ce": 1.4614391326904297
+ },
+ {
+  "qid": "Q0252",
+  "text": "How much is the extra bag fee for Codeshare flights on international routes in US?",
+  "expected": "CONSISTENT",
+  "top_rule": "excess baggage fee|codeshare flights on international routes|us",
+  "topic": "excess baggage fee",
+  "topic_cosine": 0.795892540197157,
+  "lexical": 0.3333333333333333,
+  "ce": 3.965543270111084
+ },
+ {
+  "qid": "Q0253",
+  "text": "What do I pay for excess baggage on Codeshare flights on international routes in UK?",
+  "expected": "CONSISTENT",
+  "top_rule": "excess baggage fee|codeshare flights on international routes|uk",
+  "topic": "excess baggage fee",
+  "topic_cosine": 0.8664655119174696,
+  "lexical": 0.6666666666666666,
+  "ce": 7.158877372741699
+ },
+ {
+  "qid": "Q0254",
+  "text": "What's the cost for extra bags on international routes for Codeshare flights?",
+  "expected": "NEEDS_CLARIFICATION",
+  "top_rule": "excess baggage fee|codeshare flights on international routes|us",
+  "topic": "excess baggage fee",
+  "topic_cosine": 0.7684017155775398,
+  "lexical": 0.0,
+  "ce": 4.407680511474609
+ },
+ {
+  "qid": "Q0255",
+  "text": "If my flight is overbooked, how much compensation do I get for Seasonal promotional fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "overbooking compensation rate|seasonal promotional fares on international routes|",
+  "topic": "overbooking compensation rate",
+  "topic_cosine": 0.8562358328833698,
+  "lexical": 0.6666666666666666,
+  "ce": 4.058259010314941
+ },
+ {
+  "qid": "Q0259",
+  "text": "When do Operations staff at regional offices need to turn in their expense reports?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "expense report submission deadline|operations staff at regional offices|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.7912595195361769,
+  "lexical": 0.5,
+  "ce": 5.109369277954102
+ },
+ {
+  "qid": "Q0260",
+  "text": "For Operations staff at regional offices, what's the expense report deadline on 7 September 2025?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "expense report submission deadline|operations staff at regional offices|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.9045486695352755,
+  "lexical": 0.75,
+  "ce": 7.097658157348633
+ },
+ {
+  "qid": "Q0261",
+  "text": "How long is the trial period for Data staff at Headquarters?",
+  "expected": "CONSISTENT",
+  "top_rule": "probation period|data staff at headquarters|",
+  "topic": "probation period",
+  "topic_cosine": 0.6957808576098345,
+  "lexical": 0.5,
+  "ce": 2.175930976867676
+ },
+ {
+  "qid": "Q0265",
+  "text": "How long do I have to fix a name for First Class fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "name correction window|first class fares on domestic routes|",
+  "topic": "name correction window",
+  "topic_cosine": 0.7281714653150257,
+  "lexical": 0.3333333333333333,
+  "ce": 1.2964633703231812
+ },
+ {
+  "qid": "Q0266",
+  "text": "What's the name correction deadline for First Class fares on domestic routes on 16 September 2025?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "name correction window|first class fares on domestic routes|",
+  "topic": "name correction window",
+  "topic_cosine": 0.7591768478711751,
+  "lexical": 0.6666666666666666,
+  "ce": 5.299624919891357
+ },
+ {
+  "qid": "Q0267",
+  "text": "When's the last chance to ask for an upgrade on Charter flights on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "upgrade request deadline|charter flights on domestic routes|",
+  "topic": "upgrade request deadline",
+  "topic_cosine": 0.8697175064354024,
+  "lexical": 0.3333333333333333,
+  "ce": 4.871467590332031
+ },
+ {
+  "qid": "Q0271",
+  "text": "What's the current vendor payment schedule for Procurement staff at Headquarters?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "vendor payment terms|procurement staff at headquarters|",
+  "topic": "vendor payment terms",
+  "topic_cosine": 0.8445013029336468,
+  "lexical": 0.6666666666666666,
+  "ce": 3.6146585941314697
+ },
+ {
+  "qid": "Q0272",
+  "text": "On 26 December 2025, what will the vendor payment terms be for Procurement staff at Headquarters?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "vendor payment terms|procurement staff at headquarters|",
+  "topic": "vendor payment terms",
+  "topic_cosine": 0.9444666588438296,
+  "lexical": 1.0,
+  "ce": 6.717097759246826
+ },
+ {
+  "qid": "Q0273",
+  "text": "What's the moving allowance for Finance staff at Headquarters?",
+  "expected": "CONSISTENT",
+  "top_rule": "relocation allowance|finance staff at headquarters|",
+  "topic": "relocation allowance",
+  "topic_cosine": 0.8775156934405823,
+  "lexical": 0.5,
+  "ce": 7.037225246429443
+ },
+ {
+  "qid": "Q0274",
+  "text": "When is the cutoff for Customer Support staff at Headquarters to submit expense reports?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "expense report submission deadline|customer support staff at headquarters|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.881630572963188,
+  "lexical": 0.5,
+  "ce": 4.3797407150268555
+ },
+ {
+  "qid": "Q0275",
+  "text": "What's the expense report deadline for Customer Support staff at Headquarters on 18 December 2025?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "expense report submission deadline|customer support staff at headquarters|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.9156036567377047,
+  "lexical": 0.75,
+  "ce": 6.698270320892334
+ },
+ {
+  "qid": "Q0276",
+  "text": "How much parental leave do Customer Support staff at regional offices get?",
+  "expected": "CONSISTENT",
+  "top_rule": "parental leave entitlement|customer support staff at regional offices|",
+  "topic": "parental leave entitlement",
+  "topic_cosine": 0.8249538789697333,
+  "lexical": 0.6666666666666666,
+  "ce": 3.904747486114502
+ },
+ {
+  "qid": "Q0277",
+  "text": "How many days a week can HR staff at regional offices work from home?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "remote work allowance per week|hr staff at regional offices|",
+  "topic": "remote work allowance per week",
+  "topic_cosine": 0.808576969112856,
+  "lexical": 0.4,
+  "ce": 3.3034379482269287
+ },
+ {
+  "qid": "Q0278",
+  "text": "What will be the weekly remote work limit for HR staff at regional offices on 16 September 2025?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "remote work allowance per week|hr staff at regional offices|",
+  "topic": "remote work allowance per week",
+  "topic_cosine": 0.875287678385064,
+  "lexical": 0.4,
+  "ce": 6.000827789306641
+ },
+ {
+  "qid": "Q0279",
+  "text": "How long does it take to get reimbursed for Engineering staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "reimbursement processing time|engineering staff at regional offices|",
+  "topic": "reimbursement processing time",
+  "topic_cosine": 0.8777772647243938,
+  "lexical": 0.0,
+  "ce": 3.7059669494628906
+ },
+ {
+  "qid": "Q0283",
+  "text": "What are the rules for paying vendors for HR staff at regional offices?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "vendor payment terms|hr staff at regional offices|",
+  "topic": "vendor payment terms",
+  "topic_cosine": 0.8966351657730285,
+  "lexical": 0.3333333333333333,
+  "ce": 4.9029436111450195
+ },
+ {
+  "qid": "Q0284",
+  "text": "What will the supplier payment schedule be for HR staff at regional offices on 28 November 2025?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "vendor payment terms|hr staff at regional offices|",
+  "topic": "vendor payment terms",
+  "topic_cosine": 0.7886241358789339,
+  "lexical": 0.3333333333333333,
+  "ce": 2.9776268005371094
+ },
+ {
+  "qid": "Q0285",
+  "text": "How soon do Operations staff at Headquarters need to report a security issue?",
+  "expected": "CONSISTENT",
+  "top_rule": "security incident reporting deadline|operations staff at headquarters|",
+  "topic": "security incident reporting deadline",
+  "topic_cosine": 0.8339981127920104,
+  "lexical": 0.5,
+  "ce": 5.012368202209473
+ },
+ {
+  "qid": "Q0289",
+  "text": "On 1 January 2022, what was the last date to ask for an upgrade for Group bookings on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "upgrade request deadline|group bookings on international routes|",
+  "topic": "upgrade request deadline",
+  "topic_cosine": 0.8549072857069102,
+  "lexical": 0.3333333333333333,
+  "ce": 3.839867115020752
+ },
+ {
+  "qid": "Q0290",
+  "text": "When is the cutoff to request an upgrade for Group bookings on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "upgrade request deadline|group bookings on international routes|",
+  "topic": "upgrade request deadline",
+  "topic_cosine": 0.8821433613194016,
+  "lexical": 0.6666666666666666,
+  "ce": 5.5287275314331055
+ },
+ {
+  "qid": "Q0291",
+  "text": "How long does it take to get a refund for Basic fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "refund processing time|basic fares on international routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.8812661360395099,
+  "lexical": 0.3333333333333333,
+  "ce": 3.774665117263794
+ },
+ {
+  "qid": "Q0301",
+  "text": "What was the charge for not showing up for Corporate-contract fares on domestic routes on 13 October 2021?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "no-show penalty|corporate-contract fares on domestic routes|",
+  "topic": "no-show penalty",
+  "topic_cosine": 0.755105699717642,
+  "lexical": 0.3333333333333333,
+  "ce": 6.538369178771973
+ },
+ {
+  "qid": "Q0302",
+  "text": "What's the fee if I don't show up for Corporate-contract fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "no-show penalty|corporate-contract fares on domestic routes|",
+  "topic": "no-show penalty",
+  "topic_cosine": 0.7377183049588916,
+  "lexical": 0.3333333333333333,
+  "ce": 5.355017185211182
+ },
+ {
+  "qid": "Q0303",
+  "text": "How much time do we have to fix a name mistake on Codeshare flights on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "name correction window|codeshare flights on international routes|",
+  "topic": "name correction window",
+  "topic_cosine": 0.7511369004490669,
+  "lexical": 0.3333333333333333,
+  "ce": 0.40251195430755615
+ },
+ {
+  "qid": "Q0304",
+  "text": "On 16 April 2021, how much were they paying out for being overbooked on Infant bookings on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "overbooking compensation rate|infant bookings on international routes|",
+  "topic": "overbooking compensation rate",
+  "topic_cosine": 0.8331515209044293,
+  "lexical": 0.3333333333333333,
+  "ce": 3.6669745445251465
+ },
+ {
+  "qid": "Q0305",
+  "text": "What is the payout for being overbooked for Infant bookings on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "overbooking compensation rate|infant bookings on international routes|",
+  "topic": "overbooking compensation rate",
+  "topic_cosine": 0.8841488044911168,
+  "lexical": 0.3333333333333333,
+  "ce": 5.307532787322998
+ },
+ {
+  "qid": "Q0306",
+  "text": "How long do my miles stay active for Senior fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "loyalty miles expiry period|senior fares on domestic routes|",
+  "topic": "loyalty miles expiry period",
+  "topic_cosine": 0.7964446931609828,
+  "lexical": 0.25,
+  "ce": 3.864408493041992
+ },
+ {
+  "qid": "Q0310",
+  "text": "On 24 July 2020, what were the rules for paying vendors for HR staff at Headquarters?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "vendor payment terms|hr staff at headquarters|",
+  "topic": "vendor payment terms",
+  "topic_cosine": 0.8677959432019868,
+  "lexical": 0.3333333333333333,
+  "ce": 4.059606075286865
+ },
+ {
+  "qid": "Q0311",
+  "text": "What is the current way HR staff at Headquarters pays their vendors?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "vendor payment terms|hr staff at headquarters|",
+  "topic": "vendor payment terms",
+  "topic_cosine": 0.8470740563125378,
+  "lexical": 0.3333333333333333,
+  "ce": 3.2061896324157715
+ },
+ {
+  "qid": "Q0312",
+  "text": "How long does it take to get money back for Operations staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "reimbursement processing time|operations staff at regional offices|",
+  "topic": "reimbursement processing time",
+  "topic_cosine": 0.735724331105085,
+  "lexical": 0.0,
+  "ce": 1.3469488620758057
+ },
+ {
+  "qid": "Q0313",
+  "text": "On 4 June 2021, how long did we have to fix a name error for Group bookings on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "name correction window|group bookings on international routes|",
+  "topic": "name correction window",
+  "topic_cosine": 0.725097453522622,
+  "lexical": 0.3333333333333333,
+  "ce": 1.529515266418457
+ },
+ {
+  "qid": "Q0314",
+  "text": "What's the time limit for fixing names on Group bookings on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "upgrade request deadline|group bookings on international routes|",
+  "topic": "upgrade request deadline",
+  "topic_cosine": 0.6905938393788833,
+  "lexical": 0.0,
+  "ce": 1.0263073444366455
+ },
+ {
+  "qid": "Q0315",
+  "text": "How long can I hold this price for First Class fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "fare hold period|first class fares on international routes|",
+  "topic": "fare hold period",
+  "topic_cosine": 0.7536154684481597,
+  "lexical": 0.3333333333333333,
+  "ce": 2.8206050395965576
+ },
+ {
+  "qid": "Q0319",
+  "text": "How much notice is required for Procurement staff at Headquarters to resign?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "resignation notice period|procurement staff at headquarters|",
+  "topic": "resignation notice period",
+  "topic_cosine": 0.8744680995633186,
+  "lexical": 0.3333333333333333,
+  "ce": 4.453258514404297
+ },
+ {
+  "qid": "Q0320",
+  "text": "On 27 October 2022, how much notice did Procurement staff at Headquarters have to give when they quit?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "resignation notice period|procurement staff at headquarters|",
+  "topic": "resignation notice period",
+  "topic_cosine": 0.7916353663703768,
+  "lexical": 0.3333333333333333,
+  "ce": 2.527225971221924
+ },
+ {
+  "qid": "Q0321",
+  "text": "How much is the yearly training budget for Security staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "annual training budget|security staff at regional offices|",
+  "topic": "annual training budget",
+  "topic_cosine": 0.9472880058177933,
+  "lexical": 0.6666666666666666,
+  "ce": 4.11525297164917
+ },
+ {
+  "qid": "Q0328",
+  "text": "How long do I have to fix a name error on Seasonal promotional fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "name correction window|seasonal promotional fares on domestic routes|",
+  "topic": "name correction window",
+  "topic_cosine": 0.7542086979240994,
+  "lexical": 0.3333333333333333,
+  "ce": 1.6820417642593384
+ },
+ {
+  "qid": "Q0329",
+  "text": "On 13 August 2023, what was the time limit for correcting names on Seasonal promotional fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "refund processing time|seasonal promotional fares on domestic routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.6770498617864432,
+  "lexical": 0.3333333333333333,
+  "ce": 2.732356548309326
+ },
+ {
+  "qid": "Q0330",
+  "text": "How much do they pay out for overbooking on First Class fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "overbooking compensation rate|first class fares on domestic routes|",
+  "topic": "overbooking compensation rate",
+  "topic_cosine": 0.8776989264422989,
+  "lexical": 0.3333333333333333,
+  "ce": 3.470125198364258
+ },
+ {
+  "qid": "Q0337",
+  "text": "How much annual vacation time is Customer Support staff at regional offices entitled to?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "annual leave entitlement|customer support staff at regional offices|",
+  "topic": "annual leave entitlement",
+  "topic_cosine": 0.7831006037812729,
+  "lexical": 0.3333333333333333,
+  "ce": 3.746281623840332
+ },
+ {
+  "qid": "Q0338",
+  "text": "What was the vacation allotment for Customer Support staff at regional offices on 1 September 2021?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "annual leave entitlement|customer support staff at regional offices|",
+  "topic": "annual leave entitlement",
+  "topic_cosine": 0.6112344694198291,
+  "lexical": 0.0,
+  "ce": 2.7548274993896484
+ },
+ {
+  "qid": "Q0339",
+  "text": "How long does it take to get money back for expenses for Legal staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "reimbursement processing time|legal staff at regional offices|",
+  "topic": "reimbursement processing time",
+  "topic_cosine": 0.7661507311374591,
+  "lexical": 0.0,
+  "ce": 0.4544447958469391
+ },
+ {
+  "qid": "Q0340",
+  "text": "How many checked bags can I bring with First Class fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "checked baggage allowance|first class fares on international routes|",
+  "topic": "checked baggage allowance",
+  "topic_cosine": 0.8076496378254606,
+  "lexical": 0.3333333333333333,
+  "ce": 3.078403949737549
+ },
+ {
+  "qid": "Q0341",
+  "text": "On 5 February 2023, what was the checked bag limit for First Class fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "checked baggage allowance|first class fares on international routes|",
+  "topic": "checked baggage allowance",
+  "topic_cosine": 0.8173288179818707,
+  "lexical": 0.3333333333333333,
+  "ce": 5.214268684387207
+ },
+ {
+  "qid": "Q0342",
+  "text": "How much does it cost to change a flight on Corporate-contract fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "change fee|corporate-contract fares on international routes|",
+  "topic": "change fee",
+  "topic_cosine": 0.7978091720857778,
+  "lexical": 0.5,
+  "ce": 2.7260453701019287
+ },
+ {
+  "qid": "Q0349",
+  "text": "How much is the weekly home office allowance for Security staff at regional offices?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "remote work allowance per week|security staff at regional offices|",
+  "topic": "remote work allowance per week",
+  "topic_cosine": 0.8364342247462327,
+  "lexical": 0.2,
+  "ce": 4.136809825897217
+ },
+ {
+  "qid": "Q0350",
+  "text": "On 23 February 2023, what was the weekly remote work allowance for Security staff at regional offices?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "remote work allowance per week|security staff at regional offices|",
+  "topic": "remote work allowance per week",
+  "topic_cosine": 0.9288635047879632,
+  "lexical": 0.6,
+  "ce": 7.4970903396606445
+ },
+ {
+  "qid": "Q0351",
+  "text": "How much moving money do Facilities staff at regional offices get?",
+  "expected": "CONSISTENT",
+  "top_rule": "relocation allowance|facilities staff at regional offices|",
+  "topic": "relocation allowance",
+  "topic_cosine": 0.7341623045257935,
+  "lexical": 0.0,
+  "ce": 2.1074674129486084
+ },
+ {
+  "qid": "Q0352",
+  "text": "How much time off does Legal staff at regional offices get per year?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "annual leave entitlement|legal staff at regional offices|",
+  "topic": "annual leave entitlement",
+  "topic_cosine": 0.7153499393644791,
+  "lexical": 0.0,
+  "ce": 1.5452165603637695
+ },
+ {
+  "qid": "Q0353",
+  "text": "What was the vacation entitlement for Legal staff at regional offices on 9 May 2022?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "annual leave entitlement|legal staff at regional offices|",
+  "topic": "annual leave entitlement",
+  "topic_cosine": 0.7597579402970915,
+  "lexical": 0.3333333333333333,
+  "ce": 6.145797252655029
+ },
+ {
+  "qid": "Q0354",
+  "text": "How often do Data staff at regional offices get their laptops replaced?",
+  "expected": "CONSISTENT",
+  "top_rule": "laptop refresh cycle|data staff at regional offices|",
+  "topic": "laptop refresh cycle",
+  "topic_cosine": 0.7265357656302524,
+  "lexical": 0.3333333333333333,
+  "ce": 2.6461594104766846
+ },
+ {
+  "qid": "Q0355",
+  "text": "What's the weekly remote work allowance for Customer Support staff at regional offices?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "remote work allowance per week|customer support staff at regional offices|",
+  "topic": "remote work allowance per week",
+  "topic_cosine": 0.952824922994427,
+  "lexical": 0.6,
+  "ce": 8.131488800048828
+ },
+ {
+  "qid": "Q0356",
+  "text": "How much was the weekly remote work stipend for Customer Support staff at regional offices on 6 December 2022?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "remote work allowance per week|customer support staff at regional offices|",
+  "topic": "remote work allowance per week",
+  "topic_cosine": 0.8865913168939599,
+  "lexical": 0.4,
+  "ce": 4.931593418121338
+ },
+ {
+  "qid": "Q0357",
+  "text": "How soon must Legal staff at Headquarters report a security incident?",
+  "expected": "CONSISTENT",
+  "top_rule": "security incident reporting deadline|legal staff at headquarters|",
+  "topic": "security incident reporting deadline",
+  "topic_cosine": 0.8917122420019088,
+  "lexical": 0.75,
+  "ce": 5.769506454467773
+ },
+ {
+  "qid": "Q0358",
+  "text": "When do Product staff at Headquarters need to hand in their expense reports?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "expense report submission deadline|product staff at headquarters|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.7969885963327359,
+  "lexical": 0.5,
+  "ce": 5.078981399536133
+ },
+ {
+  "qid": "Q0359",
+  "text": "On 13 June 2020, what was the deadline for submitting expense reports for Product staff at Headquarters?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "expense report submission deadline|product staff at headquarters|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.9347292033541001,
+  "lexical": 0.75,
+  "ce": 6.735382080078125
+ },
+ {
+  "qid": "Q0360",
+  "text": "How much time off do Finance staff at Headquarters get for parental leave?",
+  "expected": "CONSISTENT",
+  "top_rule": "parental leave entitlement|finance staff at headquarters|",
+  "topic": "parental leave entitlement",
+  "topic_cosine": 0.7930706895726682,
+  "lexical": 0.6666666666666666,
+  "ce": 1.7849750518798828
+ },
+ {
+  "qid": "Q0364",
+  "text": "When is the cutoff for Design staff at Headquarters to turn in their expenses?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "expense report submission deadline|design staff at headquarters|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.7029504112989887,
+  "lexical": 0.0,
+  "ce": 1.5057010650634766
+ },
+ {
+  "qid": "Q0365",
+  "text": "What was the last day for Design staff at Headquarters to submit expenses on 24 September 2021?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "expense report submission deadline|design staff at headquarters|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.8183422939954142,
+  "lexical": 0.0,
+  "ce": 3.4848246574401855
+ },
+ {
+  "qid": "Q0366",
+  "text": "How much moving money can Operations staff at Headquarters get?",
+  "expected": "CONSISTENT",
+  "top_rule": "relocation allowance|operations staff at headquarters|",
+  "topic": "relocation allowance",
+  "topic_cosine": 0.7265416836428106,
+  "lexical": 0.0,
+  "ce": 0.7088282108306885
+ },
+ {
+  "qid": "Q0367",
+  "text": "What are the rules for paying suppliers for Procurement staff at regional offices?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "vendor payment terms|procurement staff at regional offices|",
+  "topic": "vendor payment terms",
+  "topic_cosine": 0.8040391431673672,
+  "lexical": 0.0,
+  "ce": 4.496647834777832
+ },
+ {
+  "qid": "Q0368",
+  "text": "On 16 June 2021, what were the rules for paying suppliers for Procurement staff at regional offices?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "vendor payment terms|procurement staff at regional offices|",
+  "topic": "vendor payment terms",
+  "topic_cosine": 0.7846081653604562,
+  "lexical": 0.0,
+  "ce": 3.7408037185668945
+ },
+ {
+  "qid": "Q0369",
+  "text": "How quickly does HR staff at Headquarters have to report a security issue?",
+  "expected": "CONSISTENT",
+  "top_rule": "security incident reporting deadline|hr staff at headquarters|",
+  "topic": "security incident reporting deadline",
+  "topic_cosine": 0.8160745878173005,
+  "lexical": 0.5,
+  "ce": 3.6569886207580566
+ },
+ {
+  "qid": "Q0373",
+  "text": "How many days a week can Design staff at regional offices work remotely?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "remote work allowance per week|design staff at regional offices|",
+  "topic": "remote work allowance per week",
+  "topic_cosine": 0.878121372567388,
+  "lexical": 0.4,
+  "ce": 5.682193279266357
+ },
+ {
+  "qid": "Q0374",
+  "text": "On 31 May 2023, what was the weekly work-from-home limit for Design staff at regional offices?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "remote work allowance per week|design staff at regional offices|",
+  "topic": "remote work allowance per week",
+  "topic_cosine": 0.7856033417104988,
+  "lexical": 0.2,
+  "ce": 4.336770534515381
+ },
+ {
+  "qid": "Q0375",
+  "text": "What's the extra pay rate for extra hours for Design staff at Headquarters?",
+  "expected": "CONSISTENT",
+  "top_rule": "overtime pay rate|design staff at headquarters|",
+  "topic": "overtime pay rate",
+  "topic_cosine": 0.7909756645193358,
+  "lexical": 0.6666666666666666,
+  "ce": 3.797351360321045
+ },
+ {
+  "qid": "Q0376",
+  "text": "How long do travel vouchers for Senior fares on international routes stay valid?",
+  "expected": "CONSISTENT",
+  "top_rule": "travel voucher validity period|senior fares on international routes|",
+  "topic": "travel voucher validity period",
+  "topic_cosine": 0.9200670849390017,
+  "lexical": 0.5,
+  "ce": 4.519098281860352
+ },
+ {
+  "qid": "Q0377",
+  "text": "How long are travel vouchers good for Senior fares on international routes if the passengers are under 12?",
+  "expected": "CONSISTENT",
+  "top_rule": "travel voucher validity period|senior fares on international routes|",
+  "topic": "travel voucher validity period",
+  "topic_cosine": 0.8233763700848229,
+  "lexical": 0.5,
+  "ce": 2.6644999980926514
+ },
+ {
+  "qid": "Q0378",
+  "text": "What is the cost to change a booking for Seasonal promotional fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "change fee|seasonal promotional fares on domestic routes|",
+  "topic": "change fee",
+  "topic_cosine": 0.8563648257991034,
+  "lexical": 0.5,
+  "ce": 4.12946081161499
+ },
+ {
+  "qid": "Q0379",
+  "text": "What are the rules for paying suppliers for Engineering staff at Headquarters?",
+  "expected": "CONSISTENT",
+  "top_rule": "vendor payment terms|engineering staff at headquarters|",
+  "topic": "vendor payment terms",
+  "topic_cosine": 0.8040391431673672,
+  "lexical": 0.0,
+  "ce": 3.708714485168457
+ },
+ {
+  "qid": "Q0380",
+  "text": "For Engineering staff at Headquarters on probation, what are the rules for paying suppliers?",
+  "expected": "CONSISTENT",
+  "top_rule": "probation period|finance staff at headquarters|",
+  "topic": "probation period",
+  "topic_cosine": 0.694874352008744,
+  "lexical": 0.5,
+  "ce": 0.9095191955566406
+ },
+ {
+  "qid": "Q0381",
+  "text": "What is the time limit for Logistics staff at Headquarters to report a security issue?",
+  "expected": "CONSISTENT",
+  "top_rule": "security incident reporting deadline|logistics staff at headquarters|",
+  "topic": "security incident reporting deadline",
+  "topic_cosine": 0.8551303752247152,
+  "lexical": 0.5,
+  "ce": 4.737235069274902
+ },
+ {
+  "qid": "Q0382",
+  "text": "What are the current rules for paying suppliers for Product staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "vendor payment terms|product staff at regional offices|",
+  "topic": "vendor payment terms",
+  "topic_cosine": 0.791097718577771,
+  "lexical": 0.0,
+  "ce": 3.3202433586120605
+ },
+ {
+  "qid": "Q0383",
+  "text": "How are suppliers paid for Product staff at regional offices who are part-time?",
+  "expected": "CONSISTENT",
+  "top_rule": "vendor payment terms|product staff at regional offices|",
+  "topic": "vendor payment terms",
+  "topic_cosine": 0.7239524990542776,
+  "lexical": 0.0,
+  "ce": 3.165459156036377
+ },
+ {
+  "qid": "Q0384",
+  "text": "How long is the trial period for Facilities staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "probation period|facilities staff at regional offices|",
+  "topic": "probation period",
+  "topic_cosine": 0.6957808576098345,
+  "lexical": 0.5,
+  "ce": 2.9334053993225098
+ },
+ {
+  "qid": "Q0391",
+  "text": "How long does a travel voucher last for Charter flights on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "travel voucher validity period|charter flights on international routes|",
+  "topic": "travel voucher validity period",
+  "topic_cosine": 0.8792705695286089,
+  "lexical": 0.5,
+  "ce": 3.591991901397705
+ },
+ {
+  "qid": "Q0392",
+  "text": "How long are travel vouchers valid for passengers under 12 on Charter flights on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "travel voucher validity period|charter flights on international routes|",
+  "topic": "travel voucher validity period",
+  "topic_cosine": 0.8681348830449246,
+  "lexical": 0.5,
+  "ce": 3.6433959007263184
+ },
+ {
+  "qid": "Q0393",
+  "text": "How much money do I get if I'm bumped from a flight on Economy Flex fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "excess baggage fee|economy flex fares on international routes|",
+  "topic": "excess baggage fee",
+  "topic_cosine": 0.7036906840455426,
+  "lexical": 0.0,
+  "ce": -0.154561847448349
+ },
+ {
+  "qid": "Q0397",
+  "text": "How much time do I have to fix a name on Child fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "refund processing time|child fares on domestic routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.6911756030067571,
+  "lexical": 0.3333333333333333,
+  "ce": 0.5379323959350586
+ },
+ {
+  "qid": "Q0398",
+  "text": "What's the deadline to change a name for Child fares on domestic routes for passengers under 12?",
+  "expected": "CONSISTENT",
+  "top_rule": "name correction window|child fares on domestic routes|",
+  "topic": "name correction window",
+  "topic_cosine": 0.6340667435250711,
+  "lexical": 0.3333333333333333,
+  "ce": 1.1495938301086426
+ },
+ {
+  "qid": "Q0399",
+  "text": "How much does it cost to pick a seat ahead of time for Charter flights on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "advance seat selection fee|charter flights on international routes|",
+  "topic": "advance seat selection fee",
+  "topic_cosine": 0.8788787809004486,
+  "lexical": 0.25,
+  "ce": 2.050633430480957
+ },
+ {
+  "qid": "Q0400",
+  "text": "When do Customer Support staff at regional offices need to turn in their expenses?",
+  "expected": "CONSISTENT",
+  "top_rule": "expense report submission deadline|customer support staff at regional offices|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.692721898717735,
+  "lexical": 0.0,
+  "ce": 4.317082405090332
+ },
+ {
+  "qid": "Q0401",
+  "text": "When's the deadline to turn in expense reports for part-time Customer Support staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "expense report submission deadline|customer support staff at regional offices|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.8685338563596736,
+  "lexical": 0.75,
+  "ce": 5.375319004058838
+ },
+ {
+  "qid": "Q0402",
+  "text": "How much parental leave do Legal staff at Headquarters get?",
+  "expected": "CONSISTENT",
+  "top_rule": "parental leave entitlement|legal staff at headquarters|",
+  "topic": "parental leave entitlement",
+  "topic_cosine": 0.8249538789697333,
+  "lexical": 0.6666666666666666,
+  "ce": 2.497889280319214
+ },
+ {
+  "qid": "Q0403",
+  "text": "How long is a travel voucher good for if I'm on Economy Flex fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "travel voucher validity period|economy flex fares on international routes|",
+  "topic": "travel voucher validity period",
+  "topic_cosine": 0.8722422565204311,
+  "lexical": 0.5,
+  "ce": 2.9598703384399414
+ },
+ {
+  "qid": "Q0404",
+  "text": "For passengers with reduced mobility on international routes with Economy Flex, how long does the travel voucher last?",
+  "expected": "CONSISTENT",
+  "top_rule": "travel voucher validity period|economy flex fares on international routes|",
+  "topic": "travel voucher validity period",
+  "topic_cosine": 0.8328860575099262,
+  "lexical": 0.5,
+  "ce": 2.202437400817871
+ },
+ {
+  "qid": "Q0405",
+  "text": "What's the fee for not showing up for Codeshare flights on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "no-show penalty|codeshare flights on domestic routes|",
+  "topic": "no-show penalty",
+  "topic_cosine": 0.7603149734735126,
+  "lexical": 0.3333333333333333,
+  "ce": 5.856867790222168
+ },
+ {
+  "qid": "Q0407",
+  "text": "When do Legal staff at Headquarters need to have their expenses turned in by?",
+  "expected": "UNRESOLVED",
+  "top_rule": "expense report submission deadline|legal staff at headquarters|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.6986456908372787,
+  "lexical": 0.0,
+  "ce": 2.0872695446014404
+ },
+ {
+  "qid": "Q0408",
+  "text": "What's the last chance to ask for an upgrade on Student fares for domestic routes?",
+  "expected": "UNRESOLVED",
+  "top_rule": "upgrade request deadline|student fares on domestic routes|",
+  "topic": "upgrade request deadline",
+  "topic_cosine": 0.733399758506184,
+  "lexical": 0.3333333333333333,
+  "ce": 4.27325439453125
+ },
+ {
+  "qid": "Q0409",
+  "text": "How long can I hold the price for Corporate-contract fares on domestic routes?",
+  "expected": "UNRESOLVED",
+  "top_rule": "fare hold period|corporate-contract fares on domestic routes|",
+  "topic": "fare hold period",
+  "topic_cosine": 0.7575788859970272,
+  "lexical": 0.3333333333333333,
+  "ce": 3.3439226150512695
+ },
+ {
+  "qid": "Q0411",
+  "text": "How much vacation time are Procurement staff at regional offices entitled to?",
+  "expected": "UNRESOLVED",
+  "top_rule": "annual leave entitlement|procurement staff at regional offices|",
+  "topic": "annual leave entitlement",
+  "topic_cosine": 0.712050949061656,
+  "lexical": 0.0,
+  "ce": 2.9256017208099365
+ },
+ {
+  "qid": "Q0412",
+  "text": "How long do my loyalty miles stay active for Charter flights on international routes?",
+  "expected": "UNRESOLVED",
+  "top_rule": "loyalty miles expiry period|charter flights on international routes|",
+  "topic": "loyalty miles expiry period",
+  "topic_cosine": 0.8958881694277733,
+  "lexical": 0.5,
+  "ce": 4.69155740737915
+ },
+ {
+  "qid": "Q0413",
+  "text": "How many paid sick days do Sales staff at Headquarters get?",
+  "expected": "UNRESOLVED",
+  "top_rule": "paid sick leave allowance|sales staff at headquarters|",
+  "topic": "paid sick leave allowance",
+  "topic_cosine": 0.8454926974704127,
+  "lexical": 0.5,
+  "ce": 3.4755806922912598
+ },
+ {
+  "qid": "Q0414",
+  "text": "What is the paid sick leave policy for Procurement staff at Headquarters?",
+  "expected": "UNRESOLVED",
+  "top_rule": "paid sick leave allowance|procurement staff at headquarters|",
+  "topic": "paid sick leave allowance",
+  "topic_cosine": 0.8694361601457699,
+  "lexical": 0.75,
+  "ce": 7.129642009735107
+ },
+ {
+  "qid": "Q0415",
+  "text": "How much notice do Sales staff at regional offices have to give when they quit?",
+  "expected": "UNRESOLVED",
+  "top_rule": "resignation notice period|sales staff at regional offices|",
+  "topic": "resignation notice period",
+  "topic_cosine": 0.8200342093653408,
+  "lexical": 0.3333333333333333,
+  "ce": 2.76766037940979
+ },
+ {
+  "qid": "Q0416",
+  "text": "How much do I get paid if my Award tickets on international routes are overbooked?",
+  "expected": "CONSISTENT",
+  "top_rule": "overbooking compensation rate|award tickets on international routes|",
+  "topic": "overbooking compensation rate",
+  "topic_cosine": 0.8660570795690573,
+  "lexical": 0.3333333333333333,
+  "ce": 3.6798009872436523
+ },
+ {
+  "qid": "Q0417",
+  "text": "What is the cutoff date to request an upgrade for Seasonal promotional fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "upgrade request deadline|seasonal promotional fares on domestic routes|",
+  "topic": "upgrade request deadline",
+  "topic_cosine": 0.8924096685888006,
+  "lexical": 0.6666666666666666,
+  "ce": 5.2010416984558105
+ },
+ {
+  "qid": "Q0418",
+  "text": "How many days a week can Security staff at Headquarters work from home?",
+  "expected": "CONSISTENT",
+  "top_rule": "remote work allowance per week|security staff at headquarters|",
+  "topic": "remote work allowance per week",
+  "topic_cosine": 0.808576969112856,
+  "lexical": 0.4,
+  "ce": 3.1003503799438477
+ },
+ {
+  "qid": "Q0419",
+  "text": "How long are HR staff at Headquarters required to keep their records?",
+  "expected": "CONSISTENT",
+  "top_rule": "records retention period|hr staff at headquarters|",
+  "topic": "records retention period",
+  "topic_cosine": 0.8337485399740971,
+  "lexical": 0.3333333333333333,
+  "ce": 3.730923652648926
+ },
+ {
+  "qid": "Q0422",
+  "text": "What are the payment terms for vendors working with Security staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "vendor payment terms|security staff at regional offices|",
+  "topic": "vendor payment terms",
+  "topic_cosine": 0.9512980450173181,
+  "lexical": 1.0,
+  "ce": 7.221408843994141
+ },
+ {
+  "qid": "Q0423",
+  "text": "How long is the wait for reimbursement for Sales staff at Headquarters?",
+  "expected": "CONSISTENT",
+  "top_rule": "reimbursement processing time|sales staff at headquarters|",
+  "topic": "reimbursement processing time",
+  "topic_cosine": 0.8676062691018185,
+  "lexical": 0.3333333333333333,
+  "ce": 3.3957247734069824
+ },
+ {
+  "qid": "Q0424",
+  "text": "When is the cutoff for submitting expense reports for Facilities staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "expense report submission deadline|facilities staff at regional offices|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.8750193020853434,
+  "lexical": 0.5,
+  "ce": 4.7641682624816895
+ },
+ {
+  "qid": "Q0425",
+  "text": "How much time off for new parents is available to Sales staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "parental leave entitlement|sales staff at regional offices|",
+  "topic": "parental leave entitlement",
+  "topic_cosine": 0.7164220419202774,
+  "lexical": 0.0,
+  "ce": 1.7763829231262207
+ },
+ {
+  "qid": "Q0430",
+  "text": "How much annual vacation do Sales staff at regional offices get?",
+  "expected": "CONSISTENT",
+  "top_rule": "annual leave entitlement|sales staff at regional offices|",
+  "topic": "annual leave entitlement",
+  "topic_cosine": 0.6935045191450027,
+  "lexical": 0.3333333333333333,
+  "ce": 1.7022294998168945
+ },
+ {
+  "qid": "Q0431",
+  "text": "What's the spending limit for purchases for Data staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "contract signing authority limit|data staff at regional offices|",
+  "topic": "contract signing authority limit",
+  "topic_cosine": 0.6173254797692802,
+  "lexical": 0.25,
+  "ce": 2.441291093826294
+ },
+ {
+  "qid": "Q0432",
+  "text": "How long do I have to ask for a refund on Codeshare flights on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "refund processing time|codeshare flights on international routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.8338024521370959,
+  "lexical": 0.3333333333333333,
+  "ce": 2.962170124053955
+ },
+ {
+  "qid": "Q0433",
+  "text": "How long does it take to get a refund for Premium Economy fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "refund processing time|premium economy fares on international routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.8812661360395099,
+  "lexical": 0.3333333333333333,
+  "ce": 3.8009181022644043
+ },
+ {
+  "qid": "Q0434",
+  "text": "What is the timeframe to request a refund for Seasonal promotional fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "refund processing time|seasonal promotional fares on domestic routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.8882184610675065,
+  "lexical": 0.3333333333333333,
+  "ce": 5.308975696563721
+ },
+ {
+  "qid": "Q0435",
+  "text": "How much is the extra bag fee for Premium Economy fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "excess baggage fee|premium economy fares on international routes|",
+  "topic": "excess baggage fee",
+  "topic_cosine": 0.829203973780105,
+  "lexical": 0.3333333333333333,
+  "ce": 3.571640968322754
+ },
+ {
+  "qid": "Q0436",
+  "text": "How many paid sick days are available for Customer Support staff at Headquarters?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "paid sick leave allowance|customer support staff at headquarters|",
+  "topic": "paid sick leave allowance",
+  "topic_cosine": 0.8320793161304713,
+  "lexical": 0.5,
+  "ce": 4.283635139465332
+ },
+ {
+  "qid": "Q0437",
+  "text": "What's the limit for contract signing authority for Finance staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "contract signing authority limit|finance staff at regional offices|",
+  "topic": "contract signing authority limit",
+  "topic_cosine": 0.9650675817674034,
+  "lexical": 1.0,
+  "ce": 6.869872570037842
+ },
+ {
+  "qid": "Q0438",
+  "text": "How long do I have to request a refund for Economy Flex fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "refund request window|economy flex fares on domestic routes|",
+  "topic": "refund request window",
+  "topic_cosine": 0.8293020352735058,
+  "lexical": 0.6666666666666666,
+  "ce": 3.2098681926727295
+ },
+ {
+  "qid": "Q0439",
+  "text": "How long does a flight have to be delayed before I can get compensation for Basic fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "delay compensation threshold|basic fares on domestic routes|",
+  "topic": "delay compensation threshold",
+  "topic_cosine": 0.690016387611059,
+  "lexical": 0.6666666666666666,
+  "ce": 2.993757724761963
+ },
+ {
+  "qid": "Q0440",
+  "text": "When is the deadline to check in online for Child fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "online check-in cutoff|child fares on international routes|",
+  "topic": "online check-in cutoff",
+  "topic_cosine": 0.8041293403584201,
+  "lexical": 0.6666666666666666,
+  "ce": 3.262939691543579
+ },
+ {
+  "qid": "Q0441",
+  "text": "When's the latest I can do online check-in for Business Class fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "online check-in cutoff|business class fares on international routes|",
+  "topic": "online check-in cutoff",
+  "topic_cosine": 0.8099452585996252,
+  "lexical": 0.6666666666666666,
+  "ce": 3.1782050132751465
+ },
+ {
+  "qid": "Q0444",
+  "text": "What's the deadline to ask for my money back for Award tickets on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "refund request window|award tickets on domestic routes|",
+  "topic": "refund request window",
+  "topic_cosine": 0.7518652376116965,
+  "lexical": 0.0,
+  "ce": 3.305180549621582
+ },
+ {
+  "qid": "Q0445",
+  "text": "When does online check-in close for Senior fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "online check-in cutoff|senior fares on international routes|",
+  "topic": "online check-in cutoff",
+  "topic_cosine": 0.848888205957401,
+  "lexical": 0.6666666666666666,
+  "ce": 5.477725028991699
+ },
+ {
+  "qid": "Q0448",
+  "text": "How long do I have to request a refund for Senior fares on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "refund processing time|senior fares on domestic routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.8483142391453052,
+  "lexical": 0.3333333333333333,
+  "ce": 3.862910509109497
+ },
+ {
+  "qid": "Q0449",
+  "text": "How long does a flight have to be delayed before I'm eligible for compensation for Economy Flex fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "delay compensation threshold|economy flex fares on domestic routes|",
+  "topic": "delay compensation threshold",
+  "topic_cosine": 0.7005527789251138,
+  "lexical": 0.6666666666666666,
+  "ce": 3.2362170219421387
+ },
+ {
+  "qid": "Q0450",
+  "text": "How long does it usually take to get a refund for Charter flights on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "refund processing time|charter flights on international routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.8653282990197144,
+  "lexical": 0.3333333333333333,
+  "ce": 3.2374281883239746
+ },
+ {
+  "qid": "Q0451",
+  "text": "What's the deposit amount for Group bookings for Senior fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "group booking deposit|senior fares on domestic routes|",
+  "topic": "group booking deposit",
+  "topic_cosine": 0.9460256134822569,
+  "lexical": 0.6666666666666666,
+  "ce": 5.052834510803223
+ },
+ {
+  "qid": "Q0454",
+  "text": "How heavy can the carry-on be for Infant bookings on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "carry-on weight limit|infant bookings on domestic routes|",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.9224084160323033,
+  "lexical": 0.3333333333333333,
+  "ce": 5.18742561340332
+ },
+ {
+  "qid": "Q0455",
+  "text": "What is the carry-on weight limit for Group bookings on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "carry-on weight limit|group bookings on international routes|",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.9811879182019769,
+  "lexical": 1.0,
+  "ce": 6.91683292388916
+ },
+ {
+  "qid": "Q0458",
+  "text": "If I cancel Premium Economy fares on domestic routes, what's the fee?",
+  "expected": "NOT_COVERED",
+  "top_rule": "cancellation fee|premium economy fares on international routes|",
+  "topic": "cancellation fee",
+  "topic_cosine": 0.9101509311245181,
+  "lexical": 0.5,
+  "ce": 5.966128349304199
+ },
+ {
+  "qid": "Q0459",
+  "text": "What do I have to pay to change Charter flights on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "change fee|charter flights on international routes|",
+  "topic": "change fee",
+  "topic_cosine": 0.8384777691532563,
+  "lexical": 0.5,
+  "ce": 4.925581932067871
+ },
+ {
+  "qid": "Q0460",
+  "text": "How much to pick a seat in advance for Infant bookings on domestic routes?",
+  "expected": "NOT_COVERED",
+  "top_rule": "advance seat selection fee|first class fares on domestic routes|",
+  "topic": "advance seat selection fee",
+  "topic_cosine": 0.8961762945667024,
+  "lexical": 0.5,
+  "ce": 1.8484359979629517
+ },
+ {
+  "qid": "Q0461",
+  "text": "What's the fee for bringing a pet in the cabin for Child fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "in-cabin pet fee|child fares on domestic routes|",
+  "topic": "in-cabin pet fee",
+  "topic_cosine": 0.9467447690458118,
+  "lexical": 1.0,
+  "ce": 5.790512561798096
+ },
+ {
+  "qid": "Q0462",
+  "text": "How much notice do Facilities staff at Headquarters have to give when they resign?",
+  "expected": "NOT_COVERED",
+  "top_rule": "resignation notice period|facilities staff at regional offices|",
+  "topic": "resignation notice period",
+  "topic_cosine": 0.8629767302314193,
+  "lexical": 0.3333333333333333,
+  "ce": 2.473954677581787
+ },
+ {
+  "qid": "Q0463",
+  "text": "What's the OT pay rate for Design staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "overtime pay rate|design staff at regional offices|",
+  "topic": "overtime pay rate",
+  "topic_cosine": 0.9010239100562516,
+  "lexical": 0.6666666666666666,
+  "ce": 5.666652679443359
+ },
+ {
+  "qid": "Q0464",
+  "text": "How many vacation days do HR staff at Headquarters get per year?",
+  "expected": "NOT_COVERED",
+  "top_rule": "paid sick leave allowance|hr staff at headquarters|",
+  "topic": "paid sick leave allowance",
+  "topic_cosine": 0.6107509448264387,
+  "lexical": 0.0,
+  "ce": -1.0610376596450806
+ },
+ {
+  "qid": "Q0465",
+  "text": "What's the maximum amount Product staff at regional offices can sign off on for contracts?",
+  "expected": "CONSISTENT",
+  "top_rule": "contract signing authority limit|product staff at regional offices|",
+  "topic": "contract signing authority limit",
+  "topic_cosine": 0.8109732300854716,
+  "lexical": 0.5,
+  "ce": 4.343624591827393
+ },
+ {
+  "qid": "Q0466",
+  "text": "At what point do I get money for a delay on Award tickets on domestic routes?",
+  "expected": "NOT_COVERED",
+  "top_rule": "delay compensation threshold|award tickets on international routes|",
+  "topic": "delay compensation threshold",
+  "topic_cosine": 0.6904142038927763,
+  "lexical": 0.3333333333333333,
+  "ce": 1.9285848140716553
+ },
+ {
+  "qid": "Q0467",
+  "text": "How much is the charge for a pet in the cabin for Corporate-contract fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "in-cabin pet fee|corporate-contract fares on international routes|",
+  "topic": "in-cabin pet fee",
+  "topic_cosine": 0.9398624126841888,
+  "lexical": 0.6666666666666666,
+  "ce": 3.9583449363708496
+ },
+ {
+  "qid": "Q0468",
+  "text": "What's the max weight for carry-ons for Infant bookings on international routes?",
+  "expected": "NOT_COVERED",
+  "top_rule": "carry-on weight limit|infant bookings on domestic routes|",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.919090947764839,
+  "lexical": 0.6666666666666666,
+  "ce": 4.076435089111328
+ },
+ {
+  "qid": "Q0469",
+  "text": "How long do I have to fix a name on Seasonal promotional fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "name correction window|seasonal promotional fares on international routes|",
+  "topic": "name correction window",
+  "topic_cosine": 0.7336930601104337,
+  "lexical": 0.3333333333333333,
+  "ce": 1.518848180770874
+ },
+ {
+  "qid": "Q0474",
+  "text": "How many paid sick days are Data staff at Headquarters allowed?",
+  "expected": "NOT_COVERED",
+  "top_rule": "paid sick leave allowance|customer support staff at headquarters|",
+  "topic": "paid sick leave allowance",
+  "topic_cosine": 0.8340919600453126,
+  "lexical": 0.5,
+  "ce": 1.2141369581222534
+ },
+ {
+  "qid": "Q0475",
+  "text": "What's the current rate for overtime for Security staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "overtime pay rate|security staff at regional offices|",
+  "topic": "overtime pay rate",
+  "topic_cosine": 0.9120294526634412,
+  "lexical": 0.6666666666666666,
+  "ce": 4.532376766204834
+ },
+ {
+  "qid": "Q0478",
+  "text": "How long does a Codeshare flights on international routes have to be delayed before I get compensation?",
+  "expected": "CONSISTENT",
+  "top_rule": "delay compensation threshold|codeshare flights on international routes|",
+  "topic": "delay compensation threshold",
+  "topic_cosine": 0.7131875217197148,
+  "lexical": 0.6666666666666666,
+  "ce": 3.7529990673065186
+ },
+ {
+  "qid": "Q0479",
+  "text": "When's the cutoff for online check-in for First Class fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "online check-in cutoff|first class fares on domestic routes|",
+  "topic": "online check-in cutoff",
+  "topic_cosine": 0.93998826110158,
+  "lexical": 1.0,
+  "ce": 6.089078903198242
+ },
+ {
+  "qid": "Q0480",
+  "text": "How long does it take to actually get the refund for Economy Saver fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "refund processing time|economy saver fares on domestic routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.8727403684940032,
+  "lexical": 0.3333333333333333,
+  "ce": 3.118840217590332
+ },
+ {
+  "qid": "Q0481",
+  "text": "How long does it take to get a refund for Child fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "refund processing time|child fares on domestic routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.8812661360395099,
+  "lexical": 0.3333333333333333,
+  "ce": 3.771838903427124
+ },
+ {
+  "qid": "Q0482",
+  "text": "How much notice do Product staff at regional offices need to give when they quit?",
+  "expected": "CONSISTENT",
+  "top_rule": "resignation notice period|product staff at regional offices|",
+  "topic": "resignation notice period",
+  "topic_cosine": 0.8151821534427008,
+  "lexical": 0.3333333333333333,
+  "ce": 3.1983203887939453
+ },
+ {
+  "qid": "Q0483",
+  "text": "How much money do Finance staff at Headquarters get for food each day?",
+  "expected": "CONSISTENT",
+  "top_rule": "daily meal allowance|finance staff at headquarters|",
+  "topic": "daily meal allowance",
+  "topic_cosine": 0.8593798331624855,
+  "lexical": 0.0,
+  "ce": 0.4681737422943115
+ },
+ {
+  "qid": "Q0488",
+  "text": "What's the weight limit for hand luggage on Student fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "carry-on weight limit|student fares on international routes|",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.871684643076811,
+  "lexical": 0.6666666666666666,
+  "ce": 4.100249290466309
+ },
+ {
+  "qid": "Q0489",
+  "text": "Is there a fee if I don't show up for Basic fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "no-show penalty|basic fares on international routes|",
+  "topic": "no-show penalty",
+  "topic_cosine": 0.7471024409869486,
+  "lexical": 0.3333333333333333,
+  "ce": 7.022294998168945
+ },
+ {
+  "qid": "Q0490",
+  "text": "When's the cutoff to turn in expense reports for Research staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "expense report submission deadline|research staff at regional offices|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.8135667501819176,
+  "lexical": 0.5,
+  "ce": 3.171769618988037
+ },
+ {
+  "qid": "Q0491",
+  "text": "How much is the yearly training budget for HR staff at Headquarters?",
+  "expected": "CONSISTENT",
+  "top_rule": "annual training budget|hr staff at headquarters|",
+  "topic": "annual training budget",
+  "topic_cosine": 0.9472880058177933,
+  "lexical": 0.6666666666666666,
+  "ce": 3.712132692337036
+ },
+ {
+  "qid": "Q0492",
+  "text": "How many vacation days do Engineering staff at Headquarters get per year?",
+  "expected": "CONSISTENT",
+  "top_rule": "annual leave entitlement|engineering staff at headquarters|",
+  "topic": "annual leave entitlement",
+  "topic_cosine": 0.640052797868212,
+  "lexical": 0.0,
+  "ce": 0.838981032371521
+ },
+ {
+  "qid": "Q0493",
+  "text": "How much extra do Security staff at Headquarters get paid for working overtime?",
+  "expected": "CONSISTENT",
+  "top_rule": "overtime pay rate|security staff at headquarters|",
+  "topic": "overtime pay rate",
+  "topic_cosine": 0.8734296428043016,
+  "lexical": 0.3333333333333333,
+  "ce": 2.7704148292541504
+ },
+ {
+  "qid": "Q0494",
+  "text": "How much compensation do you get for being overbooked on Economy Flex fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "overbooking compensation rate|economy flex fares on domestic routes|",
+  "topic": "overbooking compensation rate",
+  "topic_cosine": 0.9178778559985953,
+  "lexical": 0.6666666666666666,
+  "ce": 4.258940696716309
+ },
+ {
+  "qid": "Q0495",
+  "text": "What's the charge for extra bags on Economy Flex fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "excess baggage fee|economy flex fares on international routes|",
+  "topic": "excess baggage fee",
+  "topic_cosine": 0.8115123339177427,
+  "lexical": 0.0,
+  "ce": 5.606131553649902
+ },
+ {
+  "qid": "Q0496",
+  "text": "How much notice does Finance staff at regional offices have to give before quitting?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "resignation notice period|finance staff at regional offices|",
+  "topic": "resignation notice period",
+  "topic_cosine": 0.7883533580736186,
+  "lexical": 0.3333333333333333,
+  "ce": 3.1827774047851562
+ },
+ {
+  "qid": "Q0497",
+  "text": "On 2 August 2021, how much notice did Finance staff at regional offices need to give when leaving?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "resignation notice period|finance staff at regional offices|",
+  "topic": "resignation notice period",
+  "topic_cosine": 0.7745741331962284,
+  "lexical": 0.3333333333333333,
+  "ce": 2.9875388145446777
+ },
+ {
+  "qid": "Q0498",
+  "text": "How much time off do Design staff at Headquarters get for new parents?",
+  "expected": "CONSISTENT",
+  "top_rule": "parental leave entitlement|design staff at headquarters|",
+  "topic": "parental leave entitlement",
+  "topic_cosine": 0.6950921988557786,
+  "lexical": 0.0,
+  "ce": 1.9040348529815674
+ },
+ {
+  "qid": "Q0499",
+  "text": "How long can I hold the price for Award tickets on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "fare hold period|award tickets on domestic routes|",
+  "topic": "fare hold period",
+  "topic_cosine": 0.7575788859970272,
+  "lexical": 0.3333333333333333,
+  "ce": 3.6565051078796387
+ },
+ {
+  "qid": "Q0500",
+  "text": "On 21 September 2021, how long was the price held for Award tickets on domestic routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "fare hold period|award tickets on domestic routes|",
+  "topic": "fare hold period",
+  "topic_cosine": 0.7092368601456106,
+  "lexical": 0.0,
+  "ce": 3.0177478790283203
+ },
+ {
+  "qid": "Q0501",
+  "text": "How heavy can my carry-on be for Premium Economy fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "carry-on weight limit|premium economy fares on international routes|",
+  "topic": "carry-on weight limit",
+  "topic_cosine": 0.9121191746815959,
+  "lexical": 0.3333333333333333,
+  "ce": 4.860269546508789
+ },
+ {
+  "qid": "Q0502",
+  "text": "How many paid sick days do Product staff at regional offices get?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "paid sick leave allowance|product staff at regional offices|",
+  "topic": "paid sick leave allowance",
+  "topic_cosine": 0.8454926974704127,
+  "lexical": 0.5,
+  "ce": 3.921760320663452
+ },
+ {
+  "qid": "Q0503",
+  "text": "On 13 January 2022, how much paid sick leave did Product staff at regional offices have?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "paid sick leave allowance|product staff at regional offices|",
+  "topic": "paid sick leave allowance",
+  "topic_cosine": 0.8774299133236421,
+  "lexical": 0.75,
+  "ce": 4.0625152587890625
+ },
+ {
+  "qid": "Q0504",
+  "text": "What's the maximum yearly bonus for Customer Support staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "annual bonus cap|customer support staff at regional offices|",
+  "topic": "annual bonus cap",
+  "topic_cosine": 0.83418053920879,
+  "lexical": 0.3333333333333333,
+  "ce": 5.2925615310668945
+ },
+ {
+  "qid": "Q0505",
+  "text": "How many paid sick days are Marketing staff at regional offices allowed?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "paid sick leave allowance|marketing staff at regional offices|",
+  "topic": "paid sick leave allowance",
+  "topic_cosine": 0.8340919600453126,
+  "lexical": 0.5,
+  "ce": 4.904633522033691
+ },
+ {
+  "qid": "Q0506",
+  "text": "How much paid sick leave was Marketing staff at regional offices getting on 17 February 2020?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "paid sick leave allowance|marketing staff at regional offices|",
+  "topic": "paid sick leave allowance",
+  "topic_cosine": 0.8917180155489419,
+  "lexical": 0.75,
+  "ce": 4.162022590637207
+ },
+ {
+  "qid": "Q0507",
+  "text": "How much parental time off is available for Security staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "parental leave entitlement|security staff at regional offices|",
+  "topic": "parental leave entitlement",
+  "topic_cosine": 0.7637482750651312,
+  "lexical": 0.3333333333333333,
+  "ce": 3.6563806533813477
+ },
+ {
+  "qid": "Q0508",
+  "text": "How long does a flight have to be delayed before Group bookings on international routes get compensation?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "delay compensation threshold|group bookings on international routes|",
+  "topic": "delay compensation threshold",
+  "topic_cosine": 0.7020922890363126,
+  "lexical": 0.6666666666666666,
+  "ce": 3.4567501544952393
+ },
+ {
+  "qid": "Q0509",
+  "text": "On 20 September 2022, what was the delay limit to get compensation for Group bookings on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "delay compensation threshold|group bookings on international routes|",
+  "topic": "delay compensation threshold",
+  "topic_cosine": 0.8013761926137801,
+  "lexical": 0.6666666666666666,
+  "ce": 6.472734451293945
+ },
+ {
+  "qid": "Q0510",
+  "text": "How long does it take to process a refund for Economy Saver fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "refund processing time|economy saver fares on international routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.9226484787295682,
+  "lexical": 0.3333333333333333,
+  "ce": 4.141286373138428
+ },
+ {
+  "qid": "Q0514",
+  "text": "How much is the deposit for a group booking using Seasonal promotional fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "group booking deposit|seasonal promotional fares on international routes|",
+  "topic": "group booking deposit",
+  "topic_cosine": 0.9363063454252795,
+  "lexical": 1.0,
+  "ce": 3.9774279594421387
+ },
+ {
+  "qid": "Q0515",
+  "text": "On 7 November 2019, what was the group booking deposit for Seasonal promotional fares on international routes?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "group booking deposit|seasonal promotional fares on international routes|",
+  "topic": "group booking deposit",
+  "topic_cosine": 0.9341560393515759,
+  "lexical": 1.0,
+  "ce": 7.671996116638184
+ },
+ {
+  "qid": "Q0516",
+  "text": "How much does it cost to pick my seat in advance for First Class fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "advance seat selection fee|first class fares on international routes|",
+  "topic": "advance seat selection fee",
+  "topic_cosine": 0.8944721185235961,
+  "lexical": 0.5,
+  "ce": 3.5726490020751953
+ },
+ {
+  "qid": "Q0517",
+  "text": "What are the payment terms for vendors working with Operations staff at Headquarters?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "vendor payment terms|operations staff at headquarters|",
+  "topic": "vendor payment terms",
+  "topic_cosine": 0.9512980450173181,
+  "lexical": 1.0,
+  "ce": 7.232651233673096
+ },
+ {
+  "qid": "Q0518",
+  "text": "On 9 April 2021, what were the payment terms for vendors for Operations staff at Headquarters?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "vendor payment terms|operations staff at headquarters|",
+  "topic": "vendor payment terms",
+  "topic_cosine": 0.9270210181869121,
+  "lexical": 1.0,
+  "ce": 6.917610168457031
+ },
+ {
+  "qid": "Q0519",
+  "text": "When do Data staff at regional offices need to report a security incident?",
+  "expected": "CONSISTENT",
+  "top_rule": "security incident reporting deadline|data staff at regional offices|",
+  "topic": "security incident reporting deadline",
+  "topic_cosine": 0.8818314346509619,
+  "lexical": 0.75,
+  "ce": 6.83285665512085
+ },
+ {
+  "qid": "Q0523",
+  "text": "What are the payment rules for vendors for Marketing staff at Headquarters?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "vendor payment terms|marketing staff at headquarters|",
+  "topic": "vendor payment terms",
+  "topic_cosine": 0.9211050657659672,
+  "lexical": 0.6666666666666666,
+  "ce": 5.9879350662231445
+ },
+ {
+  "qid": "Q0524",
+  "text": "On 26 October 2020, what were the vendor payment terms for Marketing staff at Headquarters?",
+  "expected": "CONFLICT_RESOLVED",
+  "top_rule": "vendor payment terms|marketing staff at headquarters|",
+  "topic": "vendor payment terms",
+  "topic_cosine": 0.9366959855127777,
+  "lexical": 1.0,
+  "ce": 7.078752517700195
+ },
+ {
+  "qid": "Q0525",
+  "text": "How long are Logistics staff at Headquarters supposed to keep their records?",
+  "expected": "CONSISTENT",
+  "top_rule": "records retention period|logistics staff at headquarters|",
+  "topic": "records retention period",
+  "topic_cosine": 0.833448399659878,
+  "lexical": 0.3333333333333333,
+  "ce": 3.5901012420654297
+ },
+ {
+  "qid": "Q0526",
+  "text": "How long do I have to ask for my money back for Charter flights on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "refund processing time|charter flights on domestic routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.774981398503132,
+  "lexical": 0.0,
+  "ce": 0.3343811333179474
+ },
+ {
+  "qid": "Q0527",
+  "text": "When's the latest I can request an upgrade for Economy Flex fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "upgrade request deadline|economy flex fares on international routes|",
+  "topic": "upgrade request deadline",
+  "topic_cosine": 0.9015533109637813,
+  "lexical": 0.6666666666666666,
+  "ce": 5.533201694488525
+ },
+ {
+  "qid": "Q0528",
+  "text": "How long does it usually take to process a refund for Economy Flex fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "refund processing time|economy flex fares on international routes|",
+  "topic": "refund processing time",
+  "topic_cosine": 0.9077437927973379,
+  "lexical": 0.3333333333333333,
+  "ce": 3.922999382019043
+ },
+ {
+  "qid": "Q0529",
+  "text": "What's the cutoff for requesting an upgrade for Senior fares on international routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "upgrade request deadline|senior fares on international routes|",
+  "topic": "upgrade request deadline",
+  "topic_cosine": 0.8623150510936044,
+  "lexical": 0.6666666666666666,
+  "ce": 4.63797664642334
+ },
+ {
+  "qid": "Q0530",
+  "text": "How are vendors paid for Legal staff at regional offices currently?",
+  "expected": "CONSISTENT",
+  "top_rule": "vendor payment terms|legal staff at regional offices|",
+  "topic": "vendor payment terms",
+  "topic_cosine": 0.854267380594554,
+  "lexical": 0.3333333333333333,
+  "ce": 4.551767826080322
+ },
+ {
+  "qid": "Q0531",
+  "text": "What's the daily food budget for Finance staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "daily meal allowance|finance staff at regional offices|",
+  "topic": "daily meal allowance",
+  "topic_cosine": 0.8535504090352746,
+  "lexical": 0.3333333333333333,
+  "ce": 4.81923246383667
+ },
+ {
+  "qid": "Q0534",
+  "text": "How much vacation time do Marketing staff at regional offices get per year?",
+  "expected": "CONSISTENT",
+  "top_rule": "annual leave entitlement|marketing staff at regional offices|",
+  "topic": "annual leave entitlement",
+  "topic_cosine": 0.6541980227460953,
+  "lexical": 0.0,
+  "ce": 1.2509745359420776
+ },
+ {
+  "qid": "Q0535",
+  "text": "How long does it take for Security staff at Headquarters to get their reimbursements?",
+  "expected": "CONSISTENT",
+  "top_rule": "reimbursement processing time|security staff at headquarters|",
+  "topic": "reimbursement processing time",
+  "topic_cosine": 0.8670894339882532,
+  "lexical": 0.3333333333333333,
+  "ce": 3.3594021797180176
+ },
+ {
+  "qid": "Q0536",
+  "text": "When are expense reports due for Design staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "expense report submission deadline|design staff at regional offices|",
+  "topic": "expense report submission deadline",
+  "topic_cosine": 0.8842317650912964,
+  "lexical": 0.5,
+  "ce": 6.0101141929626465
+ },
+ {
+  "qid": "Q0537",
+  "text": "What's the max nightly hotel cost for Legal staff at regional offices?",
+  "expected": "CONSISTENT",
+  "top_rule": "hotel expense cap per night|legal staff at regional offices|",
+  "topic": "hotel expense cap per night",
+  "topic_cosine": 0.8530826610274467,
+  "lexical": 0.2,
+  "ce": 2.8918659687042236
+ },
+ {
+  "qid": "Q0538",
+  "text": "How many checked bags are allowed for Student fares on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "checked baggage allowance|student fares on domestic routes|",
+  "topic": "checked baggage allowance",
+  "topic_cosine": 0.8130023124714266,
+  "lexical": 0.3333333333333333,
+  "ce": 4.306090354919434
+ },
+ {
+  "qid": "Q0539",
+  "text": "When is the deadline to upgrade Group bookings on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "upgrade request deadline|group bookings on domestic routes|",
+  "topic": "upgrade request deadline",
+  "topic_cosine": 0.9323147222977228,
+  "lexical": 0.6666666666666666,
+  "ce": 6.603671073913574
+ },
+ {
+  "qid": "Q0540",
+  "text": "What's the payment schedule for vendors for Finance staff at Headquarters?",
+  "expected": "CONSISTENT",
+  "top_rule": "vendor payment terms|finance staff at headquarters|",
+  "topic": "vendor payment terms",
+  "topic_cosine": 0.8806239177335923,
+  "lexical": 0.6666666666666666,
+  "ce": 4.471427917480469
+ },
+ {
+  "qid": "Q0541",
+  "text": "How much can HR staff at regional offices spend before they need approval?",
+  "expected": "CONSISTENT",
+  "top_rule": "purchase approval threshold|hr staff at regional offices|",
+  "topic": "purchase approval threshold",
+  "topic_cosine": 0.77685482155136,
+  "lexical": 0.3333333333333333,
+  "ce": 1.5689703226089478
+ },
+ {
+  "qid": "Q0542",
+  "text": "How much notice do Customer Support staff at regional offices have to give when they quit?",
+  "expected": "CONSISTENT",
+  "top_rule": "resignation notice period|customer support staff at regional offices|",
+  "topic": "resignation notice period",
+  "topic_cosine": 0.8200342093653408,
+  "lexical": 0.3333333333333333,
+  "ce": 3.5652685165405273
+ },
+ {
+  "qid": "Q0543",
+  "text": "How quickly do Operations staff at regional offices have to report a security incident?",
+  "expected": "CONSISTENT",
+  "top_rule": "security incident reporting deadline|operations staff at regional offices|",
+  "topic": "security incident reporting deadline",
+  "topic_cosine": 0.8670204200805242,
+  "lexical": 0.75,
+  "ce": 4.5055952072143555
+ },
+ {
+  "qid": "Q0544",
+  "text": "How much is the deposit for group bookings of Award tickets on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "group booking deposit|award tickets on domestic routes|",
+  "topic": "group booking deposit",
+  "topic_cosine": 0.9454423989705176,
+  "lexical": 0.6666666666666666,
+  "ce": 4.400045394897461
+ },
+ {
+  "qid": "Q0545",
+  "text": "How long can I hold the fare for Codeshare flights on domestic routes?",
+  "expected": "CONSISTENT",
+  "top_rule": "fare hold period|codeshare flights on domestic routes|",
+  "topic": "fare hold period",
+  "topic_cosine": 0.9220742477909536,
+  "lexical": 0.6666666666666666,
+  "ce": 4.308985710144043
+ },
+ {
+  "qid": "OOS-test-0",
+  "text": "What are the health benefits for staff?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "paid sick leave allowance|facilities staff at headquarters|",
+  "topic": "paid sick leave allowance",
+  "topic_cosine": 0.6603418390672322,
+  "lexical": 0.0,
+  "ce": -5.677377700805664
+ },
+ {
+  "qid": "OOS-test-1",
+  "text": "What health insurance plans can HR staff at Headquarters choose from?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "paid sick leave allowance|hr staff at headquarters|",
+  "topic": "paid sick leave allowance",
+  "topic_cosine": 0.5741183091431484,
+  "lexical": 0.0,
+  "ce": -1.0084766149520874
+ },
+ {
+  "qid": "OOS-test-2",
+  "text": "Does the company offer vision coverage to Design staff at regional offices?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "parental leave entitlement|design staff at regional offices|",
+  "topic": "parental leave entitlement",
+  "topic_cosine": 0.5943945347378106,
+  "lexical": 0.0,
+  "ce": 2.2827916145324707
+ },
+ {
+  "qid": "OOS-test-3",
+  "text": "What is the policy on working from a different country for Engineering staff at Headquarters?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "annual leave entitlement|engineering staff at headquarters|",
+  "topic": "annual leave entitlement",
+  "topic_cosine": 0.65547757855348,
+  "lexical": 0.0,
+  "ce": 0.6734523177146912
+ },
+ {
+  "qid": "OOS-test-4",
+  "text": "How much is the commuting allowance for Operations staff at regional offices?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "remote work allowance per week|operations staff at regional offices|",
+  "topic": "remote work allowance per week",
+  "topic_cosine": 0.7431773701399117,
+  "lexical": 0.2,
+  "ce": 3.5670571327209473
+ },
+ {
+  "qid": "OOS-test-5",
+  "text": "What is the retirement age for Legal staff at Headquarters?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "parental leave entitlement|legal staff at headquarters|",
+  "topic": "parental leave entitlement",
+  "topic_cosine": 0.6578661116763913,
+  "lexical": 0.0,
+  "ce": 1.209493637084961
+ },
+ {
+  "qid": "OOS-test-6",
+  "text": "How much is the profit sharing for Finance staff at Headquarters?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "annual bonus cap|finance staff at headquarters|",
+  "topic": "annual bonus cap",
+  "topic_cosine": 0.6544536905510909,
+  "lexical": 0.0,
+  "ce": -0.9282717704772949
+ },
+ {
+  "qid": "OOS-test-7",
+  "text": "Is there a mentoring programme for Sales staff at regional offices?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "parental leave entitlement|sales staff at regional offices|",
+  "topic": "parental leave entitlement",
+  "topic_cosine": 0.567331396429678,
+  "lexical": 0.0,
+  "ce": 0.978285551071167
+ },
+ {
+  "qid": "OOS-test-8",
+  "text": "What is the dress code at regional offices?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "probation period|facilities staff at regional offices|",
+  "topic": "probation period",
+  "topic_cosine": 0.5623950851002949,
+  "lexical": 0.0,
+  "ce": -4.309054851531982
+ },
+ {
+  "qid": "OOS-test-9",
+  "text": "How much is the wellness allowance for Marketing staff at Headquarters?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "paid sick leave allowance|marketing staff at headquarters|",
+  "topic": "paid sick leave allowance",
+  "topic_cosine": 0.7788990529341863,
+  "lexical": 0.25,
+  "ce": 2.997478485107422
+ },
+ {
+  "qid": "OOS-test-10",
+  "text": "What is the life insurance cover for Data staff at Headquarters?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "relocation allowance|data staff at headquarters|",
+  "topic": "relocation allowance",
+  "topic_cosine": 0.5742740219737252,
+  "lexical": 0.0,
+  "ce": -1.1350163221359253
+ },
+ {
+  "qid": "OOS-test-11",
+  "text": "What are the rules for using social media at work at Headquarters?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "remote work allowance per week|data staff at headquarters|",
+  "topic": "remote work allowance per week",
+  "topic_cosine": 0.5940292368233723,
+  "lexical": 0.2,
+  "ce": -5.820974349975586
+ },
+ {
+  "qid": "OOS-test-12",
+  "text": "Do Procurement staff at regional offices get a phone allowance?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "paid sick leave allowance|procurement staff at regional offices|",
+  "topic": "paid sick leave allowance",
+  "topic_cosine": 0.6864275673093359,
+  "lexical": 0.25,
+  "ce": 6.419831275939941
+ },
+ {
+  "qid": "OOS-test-13",
+  "text": "How many languages does the helpdesk support at Headquarters?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "contract signing authority limit|customer support staff at headquarters|",
+  "topic": "contract signing authority limit",
+  "topic_cosine": 0.5365522511070947,
+  "lexical": 0.0,
+  "ce": -7.215733051300049
+ },
+ {
+  "qid": "OOS-test-14",
+  "text": "What is the disciplinary procedure for Security staff at Headquarters?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "probation period|security staff at headquarters|",
+  "topic": "probation period",
+  "topic_cosine": 0.6289758997666111,
+  "lexical": 0.0,
+  "ce": 4.570097923278809
+ },
+ {
+  "qid": "OOS-test-15",
+  "text": "Can I take a stroller on Child fares on international routes?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "no-show penalty|child fares on international routes|",
+  "topic": "no-show penalty",
+  "topic_cosine": 0.5095833922048495,
+  "lexical": 0.0,
+  "ce": 1.2804772853851318
+ },
+ {
+  "qid": "OOS-test-16",
+  "text": "How early can I board with Business Class fares on domestic routes?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "upgrade request deadline|business class fares on domestic routes|",
+  "topic": "upgrade request deadline",
+  "topic_cosine": 0.6166937528962027,
+  "lexical": 0.0,
+  "ce": 2.5878634452819824
+ },
+ {
+  "qid": "OOS-test-17",
+  "text": "What is the legroom on Economy Saver fares on international routes?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "group booking deposit|economy saver fares on international routes|us",
+  "topic": "group booking deposit",
+  "topic_cosine": 0.5542492241351801,
+  "lexical": 0.0,
+  "ce": 3.6663362979888916
+ },
+ {
+  "qid": "OOS-test-18",
+  "text": "How do I get priority boarding on Basic fares on domestic routes?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "advance seat selection fee|basic fares on domestic routes|uk",
+  "topic": "advance seat selection fee",
+  "topic_cosine": 0.6710912570586476,
+  "lexical": 0.0,
+  "ce": -0.3476988971233368
+ },
+ {
+  "qid": "OOS-test-19",
+  "text": "What drinks are served on Charter flights on international routes?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "travel voucher validity period|charter flights on international routes|",
+  "topic": "travel voucher validity period",
+  "topic_cosine": 0.465132136578445,
+  "lexical": 0.0,
+  "ce": -1.1713413000106812
+ },
+ {
+  "qid": "OOS-test-20",
+  "text": "Is there a fee for paper tickets on Senior fares on international routes?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "excess baggage fee|senior fares on international routes|",
+  "topic": "excess baggage fee",
+  "topic_cosine": 0.6941698581832757,
+  "lexical": 0.3333333333333333,
+  "ce": 4.703862190246582
+ },
+ {
+  "qid": "OOS-test-21",
+  "text": "How much does it cost to bring a bicycle on Student fares on domestic routes?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "cancellation fee|student fares on domestic routes|",
+  "topic": "cancellation fee",
+  "topic_cosine": 0.6083395401128691,
+  "lexical": 0.0,
+  "ce": -1.5938363075256348
+ },
+ {
+  "qid": "OOS-test-22",
+  "text": "What is the fuel surcharge on Codeshare flights on domestic routes?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "excess baggage fee|codeshare flights on domestic routes|",
+  "topic": "excess baggage fee",
+  "topic_cosine": 0.6346108941656561,
+  "lexical": 0.0,
+  "ce": 1.6534078121185303
+ },
+ {
+  "qid": "OOS-test-23",
+  "text": "What movies are available on Corporate-contract fares on international routes?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "group booking deposit|corporate-contract fares on international routes|",
+  "topic": "group booking deposit",
+  "topic_cosine": 0.4631895815543913,
+  "lexical": 0.0,
+  "ce": 1.6118896007537842
+ },
+ {
+  "qid": "OOS-test-24",
+  "text": "How do I change my frequent flyer tier on Award tickets on domestic routes?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "refund request window|award tickets on domestic routes|",
+  "topic": "refund request window",
+  "topic_cosine": 0.5308913561011861,
+  "lexical": 0.0,
+  "ce": 0.30484679341316223
+ },
+ {
+  "qid": "OOS-test-25",
+  "text": "What is the airline's policy on emotional support animals on Economy Saver fares on international routes?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "in-cabin pet fee|economy saver fares on domestic routes|",
+  "topic": "in-cabin pet fee",
+  "topic_cosine": 0.6967354016647104,
+  "lexical": 0.0,
+  "ce": -0.5965254306793213
+ },
+ {
+  "qid": "OOS-test-26",
+  "text": "How do I contact the airline by phone?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "group booking deposit|basic fares on international routes|",
+  "topic": "group booking deposit",
+  "topic_cosine": 0.6057662467910137,
+  "lexical": 0.0,
+  "ce": -10.780293464660645
+ },
+ {
+  "qid": "OOS-test-27",
+  "text": "Which aircraft types fly Charter flights on domestic routes?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "name correction window|charter flights on domestic routes|",
+  "topic": "name correction window",
+  "topic_cosine": 0.41261288812593516,
+  "lexical": 0.0,
+  "ce": 2.1930582523345947
+ },
+ {
+  "qid": "OOS-test-28",
+  "text": "What is the bereavement leave for Finance staff at regional offices?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "annual leave entitlement|finance staff at regional offices|",
+  "topic": "annual leave entitlement",
+  "topic_cosine": 0.7251863506194303,
+  "lexical": 0.3333333333333333,
+  "ce": 5.572726249694824
+ },
+ {
+  "qid": "OOS-test-29",
+  "text": "How much is the marriage leave for Data staff at Headquarters?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "remote work allowance per week|data staff at headquarters|",
+  "topic": "remote work allowance per week",
+  "topic_cosine": 0.6765259292348864,
+  "lexical": 0.0,
+  "ce": -1.2408503293991089
+ },
+ {
+  "qid": "OOS-test-30",
+  "text": "What are the jury duty rules for HR staff at regional offices?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "probation period|hr staff at regional offices|",
+  "topic": "probation period",
+  "topic_cosine": 0.5769825661502455,
+  "lexical": 0.0,
+  "ce": 2.3700807094573975
+ },
+ {
+  "qid": "OOS-test-31",
+  "text": "Can I work part time as Design staff at Headquarters?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "annual leave entitlement|design staff at headquarters|",
+  "topic": "annual leave entitlement",
+  "topic_cosine": 0.6348676258961736,
+  "lexical": 0.0,
+  "ce": 3.6415653228759766
+ },
+ {
+  "qid": "OOS-test-32",
+  "text": "What is the employee assistance helpline number?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "annual leave entitlement|customer support staff at regional offices|",
+  "topic": "annual leave entitlement",
+  "topic_cosine": 0.641007666801245,
+  "lexical": 0.0,
+  "ce": -10.723039627075195
+ },
+ {
+  "qid": "OOS-test-33",
+  "text": "What is the lost property procedure at Headquarters?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "records retention period|legal staff at headquarters|",
+  "topic": "records retention period",
+  "topic_cosine": 0.667610071848276,
+  "lexical": 0.0,
+  "ce": -6.994955539703369
+ },
+ {
+  "qid": "OOS-test-34",
+  "text": "Who approves job transfers for Engineering staff at regional offices?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "contract signing authority limit|engineering staff at regional offices|",
+  "topic": "contract signing authority limit",
+  "topic_cosine": 0.6224189661749094,
+  "lexical": 0.0,
+  "ce": 4.078591346740723
+ },
+ {
+  "qid": "OOS-test-35",
+  "text": "What is the minimum password length for Operations staff at Headquarters?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "remote work allowance per week|operations staff at headquarters|",
+  "topic": "remote work allowance per week",
+  "topic_cosine": 0.5437656717404424,
+  "lexical": 0.0,
+  "ce": -2.446099281311035
+ },
+ {
+  "qid": "OOS-test-36",
+  "text": "What is the visitor registration process at regional offices?",
+  "expected": "OUT_OF_SCOPE",
+  "top_rule": "purchase approval threshold|legal staff at regional offices|",
+  "topic": "purchase approval threshold",
+  "topic_cosine": 0.6202226222473448,
+  "lexical": 0.0,
+  "ce": -2.6848814487457275
+ }
+]

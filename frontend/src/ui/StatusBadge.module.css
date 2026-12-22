@@ -1,0 +1,8 @@
+.badge { display: inline-flex; align-items: center; gap: var(--s-1); border: var(--bw) solid; border-radius: var(--r-full); font-weight: var(--w-semibold); white-space: nowrap; line-height: 1; }
+.md { min-height: 1.75rem; padding: 0 var(--s-3) 0 var(--s-2); font-size: var(--t-sm); }
+.sm { min-height: 1.375rem; padding: 0 var(--s-2) 0 var(--s-1); font-size: var(--t-xs); }
+.ok { color: var(--c-ok); background: var(--c-ok-bg); border-color: var(--c-ok-line); }
+.resolved { color: var(--c-resolved); background: var(--c-resolved-bg); border-color: var(--c-resolved-line); }
+.danger { color: var(--c-danger); background: var(--c-danger-bg); border-color: var(--c-danger-line); }
+.neutral { color: var(--c-neutral); background: var(--c-neutral-bg); border-color: var(--c-neutral-line); }
+.warn { color: var(--c-warn); background: var(--c-warn-bg); border-color: var(--c-warn-line); }

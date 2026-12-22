@@ -1,0 +1,56 @@
+{
+ "split": "dev",
+ "questions": 175,
+ "accuracy_without_critic": 0.9314,
+ "margin_grid": [
+  {
+   "margin": 0,
+   "accuracy": 0.92,
+   "fixed": 3,
+   "broken": 5
+  },
+  {
+   "margin": 1,
+   "accuracy": 0.92,
+   "fixed": 3,
+   "broken": 5
+  },
+  {
+   "margin": 2,
+   "accuracy": 0.92,
+   "fixed": 2,
+   "broken": 4
+  },
+  {
+   "margin": 3,
+   "accuracy": 0.9257,
+   "fixed": 2,
+   "broken": 3
+  },
+  {
+   "margin": 4,
+   "accuracy": 0.9257,
+   "fixed": 2,
+   "broken": 3
+  }
+ ],
+ "margin_selected_by_rule": 4,
+ "rule": "highest dev accuracy; ties to the larger margin",
+ "shipped": {
+  "alignment_check": "off",
+  "margin": null,
+  "scope_exception_check": "on (overlap 0.6)",
+  "accuracy": 0.9371,
+  "fixed": 1,
+  "broken": 0
+ },
+ "why_alignment_is_off": "every margin lowered dev accuracy; see the amendment note in eval_critic.py",
+ "insufficient": {
+  "not_covered_examples": 3,
+  "others": 172,
+  "auc": 0.5067829457364341,
+  "threshold_used": null,
+  "rule": "used only if dev AUC >= 0.85"
+ },
+ "scope_overlap": 0.6
+}

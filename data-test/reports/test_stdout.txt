@@ -1,0 +1,243 @@
+{
+ "split": "test",
+ "canonical_docs_scored": 298,
+ "dedup": {
+  "exact_duplicates_expected": 10,
+  "exact_duplicates_found": 10,
+  "format_variants_expected": 10,
+  "format_variants_found": 10,
+  "truth_docs": 420,
+  "canonical_docs_ingested": 420
+ },
+ "parse_token_f1": {
+  "pdf": {
+   "n": 142,
+   "mean": 1.0,
+   "min": 1.0
+  },
+  "docx": {
+   "n": 98,
+   "mean": 1.0,
+   "min": 1.0
+  },
+  "scan_pdf": {
+   "n": 29,
+   "mean": 0.9991,
+   "min": 0.9874
+  },
+  "txt": {
+   "n": 29,
+   "mean": 1.0,
+   "min": 1.0
+  }
+ },
+ "parse_worst5": [
+  {
+   "f1": 0.987,
+   "file": "scan_86533.pdf",
+   "fmt": "scan_pdf"
+  },
+  {
+   "f1": 0.991,
+   "file": "NW-POL-6083_Northwind-Airlines-Customer-Service-Char.pdf",
+   "fmt": "scan_pdf"
+  },
+  {
+   "f1": 0.995,
+   "file": "AC-POL-3538_Acme-Industrial-Group-Remuneration-and-B.pdf",
+   "fmt": "scan_pdf"
+  },
+  {
+   "f1": 1.0,
+   "file": "AC-AMD-1828_Amendment-to-the-Acme-Industrial-Group-R.pdf",
+   "fmt": "pdf"
+  },
+  {
+   "f1": 1.0,
+   "file": "AC-AMD-1897_Amendment-to-the-Acme-Industrial-Group-P.pdf",
+   "fmt": "pdf"
+  }
+ ],
+ "chunking": {
+  "clauses": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 680,
+   "fp": 0,
+   "fn": 0
+  },
+  "clause_value_accuracy": 1.0,
+  "table_rows_expected": 138,
+  "table_rows_found": 138,
+  "value_misses_sample": []
+ },
+ "rule_key_grouping": {
+  "true_keys": 445,
+  "split_keys": 0,
+  "collisions": 0,
+  "unparsed_clauses": 0
+ },
+ "metadata_accuracy": {
+  "header": {
+   "title": {
+    "acc": 0.9951,
+    "n": 204
+   },
+   "doc_id": {
+    "acc": 1.0,
+    "n": 204
+   },
+   "doc_type": {
+    "acc": 1.0,
+    "n": 204
+   },
+   "version": {
+    "acc": 1.0,
+    "n": 204
+   },
+   "authority": {
+    "acc": 1.0,
+    "n": 204
+   },
+   "status": {
+    "acc": 1.0,
+    "n": 204
+   },
+   "issue_date": {
+    "acc": 1.0,
+    "n": 204
+   },
+   "effective_date": {
+    "acc": 1.0,
+    "n": 204
+   },
+   "expiry_date": {
+    "acc": 1.0,
+    "n": 204
+   }
+  },
+  "stripped": {
+   "title": {
+    "acc": 1.0,
+    "n": 94
+   },
+   "doc_type": {
+    "acc": 1.0,
+    "n": 94
+   },
+   "authority": {
+    "acc": 1.0,
+    "n": 94
+   },
+   "status": {
+    "acc": 1.0,
+    "n": 94
+   },
+   "effective_date": {
+    "acc": 1.0,
+    "n": 94
+   },
+   "expiry_date": {
+    "acc": 1.0,
+    "n": 94
+   }
+  }
+ },
+ "metadata_unrecoverable_left_unknown": {
+  "doc_id": "94/94",
+  "version": "94/94",
+  "issue_date": "94/94"
+ },
+ "links": {
+  "overall": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 69,
+   "fp": 0,
+   "fn": 0
+  },
+  "unresolved": 0,
+  "amends": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 19,
+   "fp": 0,
+   "fn": 0
+  },
+  "replaces": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 41,
+   "fp": 0,
+   "fn": 0
+  },
+  "temporarily_overrides": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0
+  },
+  "withdraws": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 5,
+   "fp": 0,
+   "fn": 0
+  },
+  "recall_when_target_has_no_header": 1.0,
+  "misses_sample": [],
+  "false_positives_sample": []
+ },
+ "cycles": {
+  "docs_flagged": 16,
+  "docs_expected": 16
+ },
+ "pii": {
+  "name": {
+   "values": 298,
+   "leaked": 0,
+   "masked_rate": 1.0
+  },
+  "email": {
+   "values": 298,
+   "leaked": 0,
+   "masked_rate": 1.0
+  },
+  "phone": {
+   "values": 298,
+   "leaked": 0,
+   "masked_rate": 1.0
+  }
+ },
+ "injection_flag": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 7,
+  "fp": 0,
+  "fn": 0
+ },
+ "store_consistency": {
+  "sqlite_chunks": 3370,
+  "fts_rows": 3370,
+  "qdrant_points": 3370,
+  "ids_match_sqlite_qdrant": true,
+  "graph_nodes": 420,
+  "canonical_docs": 420
+ },
+ "review_queue": {
+  "low_ocr_confidence": 1,
+  "missing_effective_date": 10,
+  "possible_prompt_injection": 10,
+  "supersession_cycle": 20
+ }
+}
+
+Report written to C:\Users\SATWIK\OneDrive\Desktop\Web development\truthguard\data\reports\ingestion_eval_test.json

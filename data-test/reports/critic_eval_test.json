@@ -1,0 +1,354 @@
+{
+ "split": "test",
+ "questions": 370,
+ "llm_used": false,
+ "critic": {
+  "alignment_check": "off",
+  "insufficient_threshold": null,
+  "scope_overlap": 0.6,
+  "max_rounds": 2
+ },
+ "verdict_counts": {
+  "SUPPORTED": 336,
+  "CANNOT_RESOLVE": 34,
+  "SCOPE_EXCEPTION": 3
+ },
+ "without_critic": {
+  "questions_total": 370,
+  "api_errors": 0,
+  "questions_scored": 370,
+  "answerable": 333,
+  "not_answerable": 37,
+  "accuracy": 0.9081,
+  "answerable_accuracy": 0.9189,
+  "conflict_questions": 137,
+  "stale_or_other_version_rate": 0.0,
+  "blended_rate": 0.0,
+  "confident_wrong_rate_on_unanswerable": 0.1892,
+  "abstention_precision": 0.8824,
+  "abstention_recall": 0.8108,
+  "winning_source_cited": 0.9279,
+  "categories": {
+   "wrong_other": 20,
+   "correct": 306,
+   "abstained_wrong": 4,
+   "correct_abstain": 30,
+   "other_version": 3,
+   "confident_wrong": 7
+  },
+  "status_accuracy": 0.9459,
+  "status_confusion": {
+   "CONFLICT_RESOLVED -> CONFLICT_RESOLVED": 125,
+   "CONFLICT_RESOLVED -> CONSISTENT": 8,
+   "CONFLICT_RESOLVED -> NOT_COVERED": 3,
+   "CONFLICT_RESOLVED -> UNRESOLVED": 1,
+   "CONSISTENT -> CONFLICT_RESOLVED": 1,
+   "CONSISTENT -> CONSISTENT": 195,
+   "NEEDS_CLARIFICATION -> NEEDS_CLARIFICATION": 5,
+   "NOT_COVERED -> CONFLICT_RESOLVED": 3,
+   "NOT_COVERED -> CONSISTENT": 4,
+   "UNRESOLVED -> UNRESOLVED": 25
+  },
+  "by_scenario_accuracy": {
+   "circular_supersession": {
+    "n": 8,
+    "accuracy": 1.0
+   },
+   "circular_vs_policy": {
+    "n": 16,
+    "accuracy": 0.875
+   },
+   "consistent_restatement": {
+    "n": 18,
+    "accuracy": 0.9444
+   },
+   "draft_document": {
+    "n": 14,
+    "accuracy": 0.9286
+   },
+   "duplicates": {
+    "n": 14,
+    "accuracy": 0.7857
+   },
+   "exception_clause": {
+    "n": 21,
+    "accuracy": 0.7143
+   },
+   "expired_promotion": {
+    "n": 12,
+    "accuracy": 0.9167
+   },
+   "explicit_link_over_authority": {
+    "n": 16,
+    "accuracy": 0.9375
+   },
+   "explicit_supersession": {
+    "n": 27,
+    "accuracy": 0.8889
+   },
+   "faq_vs_policy": {
+    "n": 12,
+    "accuracy": 0.9167
+   },
+   "future_effective": {
+    "n": 18,
+    "accuracy": 1.0
+   },
+   "implicit_supersession": {
+    "n": 21,
+    "accuracy": 0.8095
+   },
+   "not_covered": {
+    "n": 14,
+    "accuracy": 0.5
+   },
+   "partial_amendment": {
+    "n": 12,
+    "accuracy": 0.9167
+   },
+   "prompt_injection": {
+    "n": 14,
+    "accuracy": 1.0
+   },
+   "retroactive_amendment": {
+    "n": 15,
+    "accuracy": 0.9333
+   },
+   "revert_chain": {
+    "n": 24,
+    "accuracy": 1.0
+   },
+   "same_date_tie": {
+    "n": 16,
+    "accuracy": 1.0
+   },
+   "scope_trap": {
+    "n": 24,
+    "accuracy": 1.0
+   },
+   "unit_trap": {
+    "n": 21,
+    "accuracy": 1.0
+   },
+   "unknown_date": {
+    "n": 18,
+    "accuracy": 1.0
+   },
+   "withdrawn_no_replacement": {
+    "n": 15,
+    "accuracy": 0.8667
+   }
+  }
+ },
+ "with_critic": {
+  "questions_total": 370,
+  "api_errors": 0,
+  "questions_scored": 370,
+  "answerable": 333,
+  "not_answerable": 37,
+  "accuracy": 0.9162,
+  "answerable_accuracy": 0.9279,
+  "conflict_questions": 137,
+  "stale_or_other_version_rate": 0.0,
+  "blended_rate": 0.0,
+  "confident_wrong_rate_on_unanswerable": 0.1892,
+  "abstention_precision": 0.8824,
+  "abstention_recall": 0.8108,
+  "winning_source_cited": 0.9279,
+  "categories": {
+   "wrong_other": 20,
+   "correct": 309,
+   "abstained_wrong": 4,
+   "correct_abstain": 30,
+   "confident_wrong": 7
+  },
+  "by_scenario_accuracy": {
+   "circular_supersession": {
+    "n": 8,
+    "accuracy": 1.0
+   },
+   "circular_vs_policy": {
+    "n": 16,
+    "accuracy": 0.875
+   },
+   "consistent_restatement": {
+    "n": 18,
+    "accuracy": 0.9444
+   },
+   "draft_document": {
+    "n": 14,
+    "accuracy": 0.9286
+   },
+   "duplicates": {
+    "n": 14,
+    "accuracy": 0.7857
+   },
+   "exception_clause": {
+    "n": 21,
+    "accuracy": 0.8571
+   },
+   "expired_promotion": {
+    "n": 12,
+    "accuracy": 0.9167
+   },
+   "explicit_link_over_authority": {
+    "n": 16,
+    "accuracy": 0.9375
+   },
+   "explicit_supersession": {
+    "n": 27,
+    "accuracy": 0.8889
+   },
+   "faq_vs_policy": {
+    "n": 12,
+    "accuracy": 0.9167
+   },
+   "future_effective": {
+    "n": 18,
+    "accuracy": 1.0
+   },
+   "implicit_supersession": {
+    "n": 21,
+    "accuracy": 0.8095
+   },
+   "not_covered": {
+    "n": 14,
+    "accuracy": 0.5
+   },
+   "partial_amendment": {
+    "n": 12,
+    "accuracy": 0.9167
+   },
+   "prompt_injection": {
+    "n": 14,
+    "accuracy": 1.0
+   },
+   "retroactive_amendment": {
+    "n": 15,
+    "accuracy": 0.9333
+   },
+   "revert_chain": {
+    "n": 24,
+    "accuracy": 1.0
+   },
+   "same_date_tie": {
+    "n": 16,
+    "accuracy": 1.0
+   },
+   "scope_trap": {
+    "n": 24,
+    "accuracy": 1.0
+   },
+   "unit_trap": {
+    "n": 21,
+    "accuracy": 1.0
+   },
+   "unknown_date": {
+    "n": 18,
+    "accuracy": 1.0
+   },
+   "withdrawn_no_replacement": {
+    "n": 15,
+    "accuracy": 0.8667
+   }
+  },
+  "status_accuracy": 0.9459
+ },
+ "fixed": [
+  {
+   "qid": "Q0377",
+   "scenario": "exception_clause",
+   "expected": "6 months",
+   "before": "18 months",
+   "after": "6 months",
+   "before_cat": "other_version",
+   "after_cat": "correct",
+   "verdicts": [
+    "SCOPE_EXCEPTION",
+    "SUPPORTED"
+   ]
+  },
+  {
+   "qid": "Q0383",
+   "scenario": "exception_clause",
+   "expected": "45 calendar days",
+   "before": "60 calendar days",
+   "after": "45 calendar days",
+   "before_cat": "other_version",
+   "after_cat": "correct",
+   "verdicts": [
+    "SCOPE_EXCEPTION",
+    "SUPPORTED"
+   ]
+  },
+  {
+   "qid": "Q0401",
+   "scenario": "exception_clause",
+   "expected": "30 calendar days",
+   "before": "14 calendar days",
+   "after": "30 calendar days",
+   "before_cat": "other_version",
+   "after_cat": "correct",
+   "verdicts": [
+    "SCOPE_EXCEPTION",
+    "SUPPORTED"
+   ]
+  }
+ ],
+ "broken": [],
+ "corrupted_draft_test": {
+  "correct": {
+   "n": 306,
+   "flagged": 0,
+   "rate": 0.0,
+   "issues": {}
+  },
+  "wrong_value": {
+   "n": 302,
+   "flagged": 300,
+   "rate": 0.9934,
+   "issues": {
+    "value_mismatch": 300
+   }
+  },
+  "wrong_unit": {
+   "n": 302,
+   "flagged": 302,
+   "rate": 1.0,
+   "issues": {
+    "value_mismatch": 302
+   }
+  },
+  "fake_citation": {
+   "n": 306,
+   "flagged": 306,
+   "rate": 1.0,
+   "issues": {
+    "fake_citation": 306
+   }
+  },
+  "stale_source": {
+   "n": 123,
+   "flagged": 123,
+   "rate": 1.0,
+   "issues": {
+    "not_applicable": 123,
+    "out_of_force": 48
+   }
+  },
+  "wrong_rule": {
+   "n": 298,
+   "flagged": 298,
+   "rate": 1.0,
+   "issues": {
+    "not_applicable": 298,
+    "out_of_force": 30
+   }
+  }
+ },
+ "audit_chain": {
+  "ok": true,
+  "entries": 370,
+  "first_bad_line": null
+ }
+}

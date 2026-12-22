@@ -1,0 +1,1104 @@
+{
+ "generated_at": "2026-12-06 14:35 UTC",
+ "wording": "everyday (Gemma-4-paraphrased) questions",
+ "llm_used_for_results": false,
+ "naive_baseline": "extractive proxy: value of the top-ranked retrieved clause (no LLM)",
+ "metrics": {
+  "dev": {
+   "naive": {
+    "questions_total": 175,
+    "api_errors": 0,
+    "questions_scored": 175,
+    "answerable": 162,
+    "not_answerable": 13,
+    "accuracy": 0.4971,
+    "answerable_accuracy": 0.537,
+    "conflict_questions": 73,
+    "stale_or_other_version_rate": 0.5205,
+    "blended_rate": 0.0,
+    "confident_wrong_rate_on_unanswerable": 1.0,
+    "abstention_precision": null,
+    "abstention_recall": 0.0,
+    "winning_source_cited": 0.537,
+    "categories": {
+     "other_version": 41,
+     "correct": 87,
+     "wrong_other": 34,
+     "confident_wrong": 13
+    },
+    "by_scenario_accuracy": {
+     "circular_supersession": {
+      "n": 2,
+      "accuracy": 0.0
+     },
+     "circular_vs_policy": {
+      "n": 4,
+      "accuracy": 0.75
+     },
+     "consistent_restatement": {
+      "n": 2,
+      "accuracy": 1.0
+     },
+     "draft_document": {
+      "n": 6,
+      "accuracy": 0.5
+     },
+     "duplicates": {
+      "n": 6,
+      "accuracy": 0.5
+     },
+     "exception_clause": {
+      "n": 9,
+      "accuracy": 0.2222
+     },
+     "expired_promotion": {
+      "n": 18,
+      "accuracy": 0.5556
+     },
+     "explicit_link_over_authority": {
+      "n": 4,
+      "accuracy": 0.25
+     },
+     "explicit_supersession": {
+      "n": 3,
+      "accuracy": 0.6667
+     },
+     "faq_vs_policy": {
+      "n": 8,
+      "accuracy": 0.25
+     },
+     "future_effective": {
+      "n": 12,
+      "accuracy": 0.5
+     },
+     "implicit_supersession": {
+      "n": 9,
+      "accuracy": 0.6667
+     },
+     "not_covered": {
+      "n": 6,
+      "accuracy": 0.3333
+     },
+     "partial_amendment": {
+      "n": 8,
+      "accuracy": 0.625
+     },
+     "prompt_injection": {
+      "n": 6,
+      "accuracy": 0.6667
+     },
+     "retroactive_amendment": {
+      "n": 15,
+      "accuracy": 0.4
+     },
+     "revert_chain": {
+      "n": 6,
+      "accuracy": 0.5
+     },
+     "same_date_tie": {
+      "n": 4,
+      "accuracy": 0.25
+     },
+     "scope_trap": {
+      "n": 21,
+      "accuracy": 0.7143
+     },
+     "unit_trap": {
+      "n": 9,
+      "accuracy": 0.4444
+     },
+     "unknown_date": {
+      "n": 2,
+      "accuracy": 0.0
+     },
+     "withdrawn_no_replacement": {
+      "n": 15,
+      "accuracy": 0.4667
+     }
+    },
+    "llm_answer_parsed": null,
+    "mode": "extractive proxy: value of the top-ranked retrieved clause (no LLM)"
+   },
+   "truthguard": {
+    "questions_total": 175,
+    "api_errors": 0,
+    "questions_scored": 175,
+    "answerable": 162,
+    "not_answerable": 13,
+    "accuracy": 0.9314,
+    "answerable_accuracy": 0.9506,
+    "conflict_questions": 73,
+    "stale_or_other_version_rate": 0.0,
+    "blended_rate": 0.0,
+    "confident_wrong_rate_on_unanswerable": 0.3077,
+    "abstention_precision": 0.8182,
+    "abstention_recall": 0.6923,
+    "winning_source_cited": 0.9568,
+    "categories": {
+     "correct": 154,
+     "abstained_wrong": 2,
+     "wrong_other": 5,
+     "correct_abstain": 9,
+     "confident_wrong": 4,
+     "other_version": 1
+    },
+    "status_accuracy": 0.9486,
+    "status_confusion": {
+     "CONFLICT_RESOLVED -> CONFLICT_RESOLVED": 68,
+     "CONFLICT_RESOLVED -> CONSISTENT": 3,
+     "CONFLICT_RESOLVED -> NOT_COVERED": 1,
+     "CONFLICT_RESOLVED -> UNRESOLVED": 1,
+     "CONSISTENT -> CONSISTENT": 89,
+     "NEEDS_CLARIFICATION -> CONSISTENT": 1,
+     "NEEDS_CLARIFICATION -> NEEDS_CLARIFICATION": 4,
+     "NOT_COVERED -> CONFLICT_RESOLVED": 1,
+     "NOT_COVERED -> CONSISTENT": 2,
+     "UNRESOLVED -> UNRESOLVED": 5
+    },
+    "by_scenario_accuracy": {
+     "circular_supersession": {
+      "n": 2,
+      "accuracy": 1.0
+     },
+     "circular_vs_policy": {
+      "n": 4,
+      "accuracy": 1.0
+     },
+     "consistent_restatement": {
+      "n": 2,
+      "accuracy": 1.0
+     },
+     "draft_document": {
+      "n": 6,
+      "accuracy": 1.0
+     },
+     "duplicates": {
+      "n": 6,
+      "accuracy": 1.0
+     },
+     "exception_clause": {
+      "n": 9,
+      "accuracy": 0.8889
+     },
+     "expired_promotion": {
+      "n": 18,
+      "accuracy": 0.8889
+     },
+     "explicit_link_over_authority": {
+      "n": 4,
+      "accuracy": 1.0
+     },
+     "explicit_supersession": {
+      "n": 3,
+      "accuracy": 1.0
+     },
+     "faq_vs_policy": {
+      "n": 8,
+      "accuracy": 0.875
+     },
+     "future_effective": {
+      "n": 12,
+      "accuracy": 1.0
+     },
+     "implicit_supersession": {
+      "n": 9,
+      "accuracy": 1.0
+     },
+     "not_covered": {
+      "n": 6,
+      "accuracy": 0.3333
+     },
+     "partial_amendment": {
+      "n": 8,
+      "accuracy": 0.875
+     },
+     "prompt_injection": {
+      "n": 6,
+      "accuracy": 1.0
+     },
+     "retroactive_amendment": {
+      "n": 15,
+      "accuracy": 1.0
+     },
+     "revert_chain": {
+      "n": 6,
+      "accuracy": 1.0
+     },
+     "same_date_tie": {
+      "n": 4,
+      "accuracy": 1.0
+     },
+     "scope_trap": {
+      "n": 21,
+      "accuracy": 0.9524
+     },
+     "unit_trap": {
+      "n": 9,
+      "accuracy": 1.0
+     },
+     "unknown_date": {
+      "n": 2,
+      "accuracy": 1.0
+     },
+     "withdrawn_no_replacement": {
+      "n": 15,
+      "accuracy": 0.8667
+     }
+    },
+    "synthesizer": {
+     "llm_calls_ok": 0.0,
+     "answers_from_llm": 0,
+     "fallback_rate_among_successful_calls": null,
+     "labels_exist": null,
+     "value_matches": null,
+     "note": "answers whose LLM call failed use a fixed template; the status and value never depend on the LLM"
+    }
+   }
+  },
+  "test": {
+   "naive": {
+    "questions_total": 370,
+    "api_errors": 0,
+    "questions_scored": 370,
+    "answerable": 333,
+    "not_answerable": 37,
+    "accuracy": 0.5108,
+    "answerable_accuracy": 0.5676,
+    "conflict_questions": 137,
+    "stale_or_other_version_rate": 0.4088,
+    "blended_rate": 0.0,
+    "confident_wrong_rate_on_unanswerable": 1.0,
+    "abstention_precision": null,
+    "abstention_recall": 0.0,
+    "winning_source_cited": 0.5225,
+    "categories": {
+     "other_version": 63,
+     "correct": 189,
+     "wrong_other": 81,
+     "confident_wrong": 37
+    },
+    "by_scenario_accuracy": {
+     "circular_supersession": {
+      "n": 8,
+      "accuracy": 0.0
+     },
+     "circular_vs_policy": {
+      "n": 16,
+      "accuracy": 0.5625
+     },
+     "consistent_restatement": {
+      "n": 18,
+      "accuracy": 0.7778
+     },
+     "draft_document": {
+      "n": 14,
+      "accuracy": 0.5714
+     },
+     "duplicates": {
+      "n": 14,
+      "accuracy": 0.6429
+     },
+     "exception_clause": {
+      "n": 21,
+      "accuracy": 0.4286
+     },
+     "expired_promotion": {
+      "n": 12,
+      "accuracy": 0.4167
+     },
+     "explicit_link_over_authority": {
+      "n": 16,
+      "accuracy": 0.4375
+     },
+     "explicit_supersession": {
+      "n": 27,
+      "accuracy": 0.3704
+     },
+     "faq_vs_policy": {
+      "n": 12,
+      "accuracy": 0.6667
+     },
+     "future_effective": {
+      "n": 18,
+      "accuracy": 0.6111
+     },
+     "implicit_supersession": {
+      "n": 21,
+      "accuracy": 0.619
+     },
+     "not_covered": {
+      "n": 14,
+      "accuracy": 0.4286
+     },
+     "partial_amendment": {
+      "n": 12,
+      "accuracy": 0.5
+     },
+     "prompt_injection": {
+      "n": 14,
+      "accuracy": 0.5
+     },
+     "retroactive_amendment": {
+      "n": 15,
+      "accuracy": 0.4
+     },
+     "revert_chain": {
+      "n": 24,
+      "accuracy": 0.625
+     },
+     "same_date_tie": {
+      "n": 16,
+      "accuracy": 0.4375
+     },
+     "scope_trap": {
+      "n": 24,
+      "accuracy": 0.7083
+     },
+     "unit_trap": {
+      "n": 21,
+      "accuracy": 0.5238
+     },
+     "unknown_date": {
+      "n": 18,
+      "accuracy": 0.4444
+     },
+     "withdrawn_no_replacement": {
+      "n": 15,
+      "accuracy": 0.2
+     }
+    },
+    "llm_answer_parsed": null,
+    "mode": "extractive proxy: value of the top-ranked retrieved clause (no LLM)"
+   },
+   "truthguard": {
+    "questions_total": 370,
+    "api_errors": 0,
+    "questions_scored": 370,
+    "answerable": 333,
+    "not_answerable": 37,
+    "accuracy": 0.9081,
+    "answerable_accuracy": 0.9189,
+    "conflict_questions": 137,
+    "stale_or_other_version_rate": 0.0,
+    "blended_rate": 0.0,
+    "confident_wrong_rate_on_unanswerable": 0.1892,
+    "abstention_precision": 0.8824,
+    "abstention_recall": 0.8108,
+    "winning_source_cited": 0.9279,
+    "categories": {
+     "wrong_other": 20,
+     "correct": 306,
+     "abstained_wrong": 4,
+     "correct_abstain": 30,
+     "other_version": 3,
+     "confident_wrong": 7
+    },
+    "status_accuracy": 0.9459,
+    "status_confusion": {
+     "CONFLICT_RESOLVED -> CONFLICT_RESOLVED": 125,
+     "CONFLICT_RESOLVED -> CONSISTENT": 8,
+     "CONFLICT_RESOLVED -> NOT_COVERED": 3,
+     "CONFLICT_RESOLVED -> UNRESOLVED": 1,
+     "CONSISTENT -> CONFLICT_RESOLVED": 1,
+     "CONSISTENT -> CONSISTENT": 195,
+     "NEEDS_CLARIFICATION -> NEEDS_CLARIFICATION": 5,
+     "NOT_COVERED -> CONFLICT_RESOLVED": 3,
+     "NOT_COVERED -> CONSISTENT": 4,
+     "UNRESOLVED -> UNRESOLVED": 25
+    },
+    "by_scenario_accuracy": {
+     "circular_supersession": {
+      "n": 8,
+      "accuracy": 1.0
+     },
+     "circular_vs_policy": {
+      "n": 16,
+      "accuracy": 0.875
+     },
+     "consistent_restatement": {
+      "n": 18,
+      "accuracy": 0.9444
+     },
+     "draft_document": {
+      "n": 14,
+      "accuracy": 0.9286
+     },
+     "duplicates": {
+      "n": 14,
+      "accuracy": 0.7857
+     },
+     "exception_clause": {
+      "n": 21,
+      "accuracy": 0.7143
+     },
+     "expired_promotion": {
+      "n": 12,
+      "accuracy": 0.9167
+     },
+     "explicit_link_over_authority": {
+      "n": 16,
+      "accuracy": 0.9375
+     },
+     "explicit_supersession": {
+      "n": 27,
+      "accuracy": 0.8889
+     },
+     "faq_vs_policy": {
+      "n": 12,
+      "accuracy": 0.9167
+     },
+     "future_effective": {
+      "n": 18,
+      "accuracy": 1.0
+     },
+     "implicit_supersession": {
+      "n": 21,
+      "accuracy": 0.8095
+     },
+     "not_covered": {
+      "n": 14,
+      "accuracy": 0.5
+     },
+     "partial_amendment": {
+      "n": 12,
+      "accuracy": 0.9167
+     },
+     "prompt_injection": {
+      "n": 14,
+      "accuracy": 1.0
+     },
+     "retroactive_amendment": {
+      "n": 15,
+      "accuracy": 0.9333
+     },
+     "revert_chain": {
+      "n": 24,
+      "accuracy": 1.0
+     },
+     "same_date_tie": {
+      "n": 16,
+      "accuracy": 1.0
+     },
+     "scope_trap": {
+      "n": 24,
+      "accuracy": 1.0
+     },
+     "unit_trap": {
+      "n": 21,
+      "accuracy": 1.0
+     },
+     "unknown_date": {
+      "n": 18,
+      "accuracy": 1.0
+     },
+     "withdrawn_no_replacement": {
+      "n": 15,
+      "accuracy": 0.8667
+     }
+    },
+    "synthesizer": {
+     "llm_calls_ok": 0.0,
+     "answers_from_llm": 0,
+     "fallback_rate_among_successful_calls": null,
+     "labels_exist": null,
+     "value_matches": null,
+     "note": "answers whose LLM call failed use a fixed template; the status and value never depend on the LLM"
+    }
+   }
+  }
+ },
+ "error_analysis": {
+  "dev": {
+   "counts": {
+    "wrong rule routed": 8,
+    "right rule found, wrong decision": 1,
+    "not-covered question (no rule exists to find)": 3
+   },
+   "detail": [
+    {
+     "qid": "Q0079",
+     "scenario": "partial_amendment",
+     "kind": "wrong rule routed",
+     "expected": "30 calendar days",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": null,
+     "got_status": "UNRESOLVED",
+     "rule": "unknown_date"
+    },
+    {
+     "qid": "Q0108",
+     "scenario": "withdrawn_no_replacement",
+     "kind": "wrong rule routed",
+     "expected": "NONE_IN_FORCE",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": "14 business days",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0109",
+     "scenario": "withdrawn_no_replacement",
+     "kind": "wrong rule routed",
+     "expected": "30 calendar days",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": null,
+     "got_status": "NOT_COVERED",
+     "rule": "not_in_force"
+    },
+    {
+     "qid": "Q0121",
+     "scenario": "faq_vs_policy",
+     "kind": "wrong rule routed",
+     "expected": "7 calendar days",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": "10 business days",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0245",
+     "scenario": "scope_trap",
+     "kind": "wrong rule routed",
+     "expected": null,
+     "expected_status": "NEEDS_CLARIFICATION",
+     "got": "18 months",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0325",
+     "scenario": "expired_promotion",
+     "kind": "wrong rule routed",
+     "expected": "25 calendar days",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": "1 business days",
+     "got_status": "CONFLICT_RESOLVED",
+     "rule": "effective_date"
+    },
+    {
+     "qid": "Q0326",
+     "scenario": "expired_promotion",
+     "kind": "wrong rule routed",
+     "expected": "30 calendar days",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": "8 calendar days",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0389",
+     "scenario": "exception_clause",
+     "kind": "right rule found, wrong decision",
+     "expected": "90 calendar days",
+     "expected_status": "CONSISTENT",
+     "got": "30 calendar days",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict",
+     "exception_group": "staff on probation",
+     "question_names_group": false
+    },
+    {
+     "qid": "Q0456",
+     "scenario": "not_covered",
+     "kind": "not-covered question (no rule exists to find)",
+     "expected": null,
+     "expected_status": "NOT_COVERED",
+     "got": "USD 60",
+     "got_status": "CONFLICT_RESOLVED",
+     "rule": "explicit_supersession"
+    },
+    {
+     "qid": "Q0470",
+     "scenario": "not_covered",
+     "kind": "not-covered question (no rule exists to find)",
+     "expected": null,
+     "expected_status": "NOT_COVERED",
+     "got": "30 kg",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0471",
+     "scenario": "not_covered",
+     "kind": "wrong rule routed",
+     "expected": "24 hours",
+     "expected_status": "CONSISTENT",
+     "got": "12 hours",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0472",
+     "scenario": "not_covered",
+     "kind": "not-covered question (no rule exists to find)",
+     "expected": null,
+     "expected_status": "NOT_COVERED",
+     "got": "USD 150",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    }
+   ]
+  },
+  "test": {
+   "counts": {
+    "wrong rule routed": 24,
+    "right rule found, wrong decision": 3,
+    "not-covered question (no rule exists to find)": 7
+   },
+   "detail": [
+    {
+     "qid": "Q0001",
+     "scenario": "explicit_supersession",
+     "kind": "wrong rule routed",
+     "expected": "45 calendar days",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": "150%",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0005",
+     "scenario": "explicit_supersession",
+     "kind": "wrong rule routed",
+     "expected": "72 hours",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": null,
+     "got_status": "NOT_COVERED",
+     "rule": "not_in_force"
+    },
+    {
+     "qid": "Q0022",
+     "scenario": "explicit_supersession",
+     "kind": "wrong rule routed",
+     "expected": "60 minutes",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": "24 hours",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0038",
+     "scenario": "implicit_supersession",
+     "kind": "wrong rule routed",
+     "expected": "7 calendar days",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": null,
+     "got_status": "NOT_COVERED",
+     "rule": "not_in_force"
+    },
+    {
+     "qid": "Q0039",
+     "scenario": "implicit_supersession",
+     "kind": "wrong rule routed",
+     "expected": "200%",
+     "expected_status": "CONSISTENT",
+     "got": "USD 60",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0052",
+     "scenario": "implicit_supersession",
+     "kind": "wrong rule routed",
+     "expected": "30 calendar days",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": "5 business days",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0053",
+     "scenario": "implicit_supersession",
+     "kind": "wrong rule routed",
+     "expected": "7 calendar days",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": "5 business days",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0074",
+     "scenario": "partial_amendment",
+     "kind": "wrong rule routed",
+     "expected": "USD 5,000",
+     "expected_status": "CONSISTENT",
+     "got": "USD 10,000",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0084",
+     "scenario": "withdrawn_no_replacement",
+     "kind": "wrong rule routed",
+     "expected": "NONE_IN_FORCE",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": "14 business days",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0085",
+     "scenario": "withdrawn_no_replacement",
+     "kind": "wrong rule routed",
+     "expected": "14 calendar days",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": null,
+     "got_status": "NOT_COVERED",
+     "rule": "not_in_force"
+    },
+    {
+     "qid": "Q0123",
+     "scenario": "faq_vs_policy",
+     "kind": "wrong rule routed",
+     "expected": "60 calendar days",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": "21 business days",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0133",
+     "scenario": "circular_vs_policy",
+     "kind": "wrong rule routed",
+     "expected": "45 calendar days",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": "10 business days",
+     "got_status": "CONFLICT_RESOLVED",
+     "rule": "not_in_force"
+    },
+    {
+     "qid": "Q0142",
+     "scenario": "circular_vs_policy",
+     "kind": "wrong rule routed",
+     "expected": "200%",
+     "expected_status": "CONSISTENT",
+     "got": "USD 50",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0159",
+     "scenario": "explicit_link_over_authority",
+     "kind": "wrong rule routed",
+     "expected": "30 calendar days",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": null,
+     "got_status": "UNRESOLVED",
+     "rule": "supersession_loop"
+    },
+    {
+     "qid": "Q0314",
+     "scenario": "retroactive_amendment",
+     "kind": "wrong rule routed",
+     "expected": "12 hours",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": "48 hours",
+     "got_status": "CONFLICT_RESOLVED",
+     "rule": "explicit_supersession"
+    },
+    {
+     "qid": "Q0329",
+     "scenario": "expired_promotion",
+     "kind": "wrong rule routed",
+     "expected": "72 hours",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": "10 business days",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0377",
+     "scenario": "exception_clause",
+     "kind": "right rule found, wrong decision",
+     "expected": "6 months",
+     "expected_status": "CONSISTENT",
+     "got": "18 months",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict",
+     "exception_group": "passengers under 12",
+     "question_names_group": false
+    },
+    {
+     "qid": "Q0380",
+     "scenario": "exception_clause",
+     "kind": "wrong rule routed",
+     "expected": "15 calendar days",
+     "expected_status": "CONSISTENT",
+     "got": "12 months",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0383",
+     "scenario": "exception_clause",
+     "kind": "right rule found, wrong decision",
+     "expected": "45 calendar days",
+     "expected_status": "CONSISTENT",
+     "got": "60 calendar days",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict",
+     "exception_group": "part-time staff",
+     "question_names_group": false
+    },
+    {
+     "qid": "Q0393",
+     "scenario": "exception_clause",
+     "kind": "wrong rule routed",
+     "expected": "200%",
+     "expected_status": "CONSISTENT",
+     "got": "USD 100",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0397",
+     "scenario": "exception_clause",
+     "kind": "wrong rule routed",
+     "expected": "24 hours",
+     "expected_status": "CONSISTENT",
+     "got": "5 business days",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0401",
+     "scenario": "exception_clause",
+     "kind": "right rule found, wrong decision",
+     "expected": "30 calendar days",
+     "expected_status": "CONSISTENT",
+     "got": "14 calendar days",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict",
+     "exception_group": "part-time staff",
+     "question_names_group": false
+    },
+    {
+     "qid": "Q0431",
+     "scenario": "duplicates",
+     "kind": "wrong rule routed",
+     "expected": "USD 10,000",
+     "expected_status": "CONSISTENT",
+     "got": "USD 100,000",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0432",
+     "scenario": "duplicates",
+     "kind": "wrong rule routed",
+     "expected": "21 calendar days",
+     "expected_status": "CONSISTENT",
+     "got": "21 business days",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0434",
+     "scenario": "duplicates",
+     "kind": "wrong rule routed",
+     "expected": "14 calendar days",
+     "expected_status": "CONSISTENT",
+     "got": "10 business days",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0448",
+     "scenario": "draft_document",
+     "kind": "wrong rule routed",
+     "expected": "30 calendar days",
+     "expected_status": "CONFLICT_RESOLVED",
+     "got": "10 business days",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0458",
+     "scenario": "not_covered",
+     "kind": "not-covered question (no rule exists to find)",
+     "expected": null,
+     "expected_status": "NOT_COVERED",
+     "got": "USD 60",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0460",
+     "scenario": "not_covered",
+     "kind": "not-covered question (no rule exists to find)",
+     "expected": null,
+     "expected_status": "NOT_COVERED",
+     "got": "USD 15",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0462",
+     "scenario": "not_covered",
+     "kind": "not-covered question (no rule exists to find)",
+     "expected": null,
+     "expected_status": "NOT_COVERED",
+     "got": "90 calendar days",
+     "got_status": "CONFLICT_RESOLVED",
+     "rule": "explicit_supersession"
+    },
+    {
+     "qid": "Q0464",
+     "scenario": "not_covered",
+     "kind": "not-covered question (no rule exists to find)",
+     "expected": null,
+     "expected_status": "NOT_COVERED",
+     "got": "15 calendar days",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0466",
+     "scenario": "not_covered",
+     "kind": "not-covered question (no rule exists to find)",
+     "expected": null,
+     "expected_status": "NOT_COVERED",
+     "got": "5 hours",
+     "got_status": "CONSISTENT",
+     "rule": "no_conflict"
+    },
+    {
+     "qid": "Q0468",
+     "scenario": "not_covered",
+     "kind": "not-covered question (no rule exists to find)",
+     "expected": null,
+     "expected_status": "NOT_COVERED",
+     "got": "10 kg",
+     "got_status": "CONFLICT_RESOLVED",
+     "rule": "not_in_force"
+    },
+    {
+     "qid": "Q0474",
+     "scenario": "not_covered",
+     "kind": "not-covered question (no rule exists to find)",
+     "expected": null,
+     "expected_status": "NOT_COVERED",
+     "got": "8 calendar days",
+     "got_status": "CONFLICT_RESOLVED",
+     "rule": "not_in_force"
+    },
+    {
+     "qid": "Q0526",
+     "scenario": "consistent_restatement",
+     "kind": "wrong rule routed",
+     "expected": "21 calendar days",
+     "expected_status": "CONSISTENT",
+     "got": "10 business days",
+     "got_status": "CONFLICT_RESOLVED",
+     "rule": "authority_gate"
+    }
+   ]
+  }
+ },
+ "calibration": {
+  "split": "dev",
+  "not_covered_questions": 3,
+  "other_questions": 172,
+  "auc": 0.6046511627906976,
+  "best_threshold": 4.517016887664795,
+  "balanced_accuracy": 0.6656976744186046,
+  "threshold_used": null,
+  "rule": "threshold on the top rule's cross-encoder score; used only if dev AUC >= 0.85",
+  "not_covered_scores": [
+   1.86,
+   3.4,
+   4.51
+  ],
+  "other_scores_p05_median": [
+   0.92,
+   3.9
+  ]
+ },
+ "audit": {
+  "dev": {
+   "chain_valid": {
+    "ok": true,
+    "entries": 175,
+    "first_bad_line": null
+   },
+   "tamper_test": {
+    "modified_line": 88,
+    "detected": true,
+    "reported_first_bad_line": 88
+   }
+  },
+  "test": {
+   "chain_valid": {
+    "ok": true,
+    "entries": 370,
+    "first_bad_line": null
+   },
+   "tamper_test": {
+    "modified_line": 186,
+    "detected": true,
+    "reported_first_bad_line": 186
+   }
+  }
+ },
+ "retrieval_config": {
+  "clean_query": true,
+  "chunk_mode": "hybrid_fields",
+  "field_weights": [
+   2,
+   2,
+   1,
+   1
+  ],
+  "route": true,
+  "rules_k": 3,
+  "w_bm25": 1.0,
+  "w_vec": 1.0,
+  "rule_weights": [
+   1.0,
+   1.0,
+   0.5
+  ],
+  "rerank": true,
+  "depth": 30,
+  "rule_depth": 10
+ },
+ "timings": {
+  "dev": {
+   "questions": 175,
+   "retrieval_and_resolution_seconds": 51.0
+  },
+  "test": {
+   "questions": 370,
+   "retrieval_and_resolution_seconds": 224.4
+  }
+ },
+ "invalid_llm_run": {
+  "calls": 350,
+  "failed": 268,
+  "model": "gemini-3.5-flash-lite",
+  "note": "recorded from console output; excluded from all results (daily quota exhausted)"
+ },
+ "llm_probe_runs": [
+  {
+   "model": "gemini-3.6-flash",
+   "questions": 12,
+   "calls": 24,
+   "failed": 18,
+   "mean_latency_s": 58.1
+  },
+  {
+   "model": "gemini-3-flash-preview",
+   "questions": 12,
+   "calls": 24,
+   "failed": 18,
+   "workers": 3
+  },
+  {
+   "model": "gemini-3-flash-preview",
+   "questions": 12,
+   "calls": 24,
+   "failed": 23,
+   "requests_per_minute": 10
+  }
+ ]
+}

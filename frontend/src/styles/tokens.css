@@ -1,0 +1,121 @@
+/* TruthGuard design tokens. Components use these variables only; no raw colours, sizes or durations elsewhere.
+   Colours are OKLCH. Neutrals carry a faint cool tint (hue 245). One interactive accent (blue) and one ink for primary actions.
+   Status colours always travel with an icon and a text label. */
+:root {
+  /* surfaces */
+  --c-canvas: oklch(97.6% 0.003 245);
+  --c-surface: oklch(100% 0 0);
+  --c-surface-2: oklch(96.2% 0.004 245);
+  --c-surface-3: oklch(93.6% 0.006 245);
+  --c-overlay: oklch(20% 0.02 250 / 0.42);
+
+  /* lines */
+  --c-border: oklch(91.5% 0.006 245);
+  --c-border-strong: oklch(83% 0.009 245);
+
+  /* text */
+  --c-text: oklch(22% 0.016 250);
+  --c-text-2: oklch(41% 0.016 250);
+  --c-text-3: oklch(50% 0.014 250);
+  --c-text-inverse: oklch(98% 0.003 245);
+
+  /* actions */
+  --c-ink: oklch(26% 0.03 250);
+  --c-ink-hover: oklch(34% 0.035 250);
+  --c-accent: oklch(47% 0.15 255);
+  --c-accent-hover: oklch(40% 0.15 255);
+  --c-accent-soft: oklch(95.5% 0.025 255);
+  --c-focus: oklch(55% 0.17 255);
+
+  /* status: fg / background / border */
+  --c-ok: oklch(40% 0.1 155);
+  --c-ok-bg: oklch(96.2% 0.035 155);
+  --c-ok-line: oklch(86% 0.06 155);
+  --c-resolved: oklch(41% 0.09 205);
+  --c-resolved-bg: oklch(96.2% 0.03 205);
+  --c-resolved-line: oklch(86% 0.05 205);
+  --c-danger: oklch(46% 0.17 25);
+  --c-danger-bg: oklch(96.4% 0.03 25);
+  --c-danger-line: oklch(86% 0.07 25);
+  --c-neutral: oklch(42% 0.012 250);
+  --c-neutral-bg: oklch(95.4% 0.004 250);
+  --c-neutral-line: oklch(86% 0.006 250);
+  --c-warn: oklch(44% 0.1 70);
+  --c-warn-bg: oklch(96.6% 0.05 88);
+  --c-warn-line: oklch(86% 0.09 85);
+
+  /* dev mode flag (only used inside the dev-mode folder and the nav button) */
+  --c-dev: oklch(21% 0.025 250);
+  --c-dev-2: oklch(28% 0.03 250);
+  --c-dev-text: oklch(92% 0.01 250);
+  --c-dev-flag: oklch(82% 0.14 85);
+
+  /* type */
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, 'Liberation Mono', monospace;
+  --t-xs: 0.75rem;
+  --t-sm: 0.8125rem;
+  --t-base: 0.9375rem;
+  --t-md: 1.0625rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.625rem;
+  --t-2xl: 2.125rem;
+  --lh-tight: 1.2;
+  --lh-snug: 1.4;
+  --lh-body: 1.55;
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-semibold: 600;
+  --w-bold: 700;
+  --measure: 68ch;
+
+  /* space (4px scale) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-10: 2.5rem;
+  --s-12: 3rem;
+  --s-16: 4rem;
+
+  /* shape */
+  --r-1: 4px;
+  --r-2: 6px;
+  --r-3: 8px;
+  --r-full: 999px;
+  --bw: 1px;
+
+  /* depth: flat by default; only floating layers cast a shadow */
+  --sh-float: 0 10px 28px -6px oklch(20% 0.02 250 / 0.18), 0 2px 6px oklch(20% 0.02 250 / 0.08);
+
+  /* motion */
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* layout */
+  --topbar-h: 3.5rem;
+  --sidebar-w: 14.5rem;
+  --content-max: 76rem;
+  --control-h: 2.5rem;
+  --control-h-sm: 2rem;
+  --tap: 2.75rem;
+
+  /* stacking */
+  --z-sticky: 20;
+  --z-nav: 30;
+  --z-overlay: 50;
+  --z-toast: 60;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 1ms;
+    --dur-2: 1ms;
+    --dur-3: 1ms;
+  }
+}

@@ -1,0 +1,22 @@
+Acme Industrial Group Compliance Terms Policy
+This policy sets out the rules for Compliance Terms at Acme Industrial Group.
+Document ID: AC-POL-7701
+Type: Policy
+Version: 1.0
+Authority: Board-approved policy
+Status: APPROVED
+Issue date: 2022-01-03
+Effective date: 2022-01-10
+Expiry date: none
+Issued by: Priya Raman
+Document control
+This policy takes effect on 2022-01-10.
+Provisions
+1.1 The conference travel budget per trip for Compliance staff at Headquarters is USD 1,500.
+1.2 The incident escalation window for Compliance staff at Headquarters is 24 hours.
+1.3 The probation period for Compliance staff at Headquarters is 90 calendar days.
+1.4 The remote work stipend for Compliance staff at Headquarters is USD 100.
+Nothing in this document limits any right provided by applicable law.
+Terms defined elsewhere in the governance framework have the same meaning here.
+Contact
+For questions contact Priya Raman, priya.raman@acme-group.example, +1 555 0171.

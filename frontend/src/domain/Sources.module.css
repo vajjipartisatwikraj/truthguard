@@ -1,0 +1,12 @@
+.cite { display: grid; gap: var(--s-2); padding: var(--s-4); border-radius: var(--r-3); background: var(--c-surface-2); }
+.citeHead { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+.label { font-family: var(--font-mono); font-size: var(--t-xs); font-weight: var(--w-semibold); padding: 0 var(--s-2); border-radius: var(--r-1); background: var(--c-ink); color: var(--c-text-inverse); }
+.docId { font-weight: var(--w-semibold); font-size: var(--t-sm); display: block; }
+.meta { font-size: var(--t-xs); color: var(--c-text-3); }
+.outcome { margin-left: auto; }
+.title { font-size: var(--t-sm); color: var(--c-text-2); }
+.quote { margin: 0; padding: var(--s-3); background: var(--c-surface); border-radius: var(--r-2); font-size: var(--t-sm); line-height: var(--lh-body); max-width: var(--measure); }
+.sub { display: block; font-size: var(--t-xs); color: var(--c-text-3); }
+.value { font-weight: var(--w-semibold); }
+.why { display: grid; gap: var(--s-1); justify-items: start; }
+.list { display: grid; gap: var(--s-3); }

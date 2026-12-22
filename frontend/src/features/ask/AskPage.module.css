@@ -1,0 +1,18 @@
+.form { display: grid; gap: var(--s-3); }
+.row { display: flex; align-items: center; gap: var(--s-3); }
+.wait { color: var(--c-text-3); font-size: var(--t-sm); }
+.examples { margin-top: var(--s-5); padding-top: var(--s-4); border-top: var(--bw) solid var(--c-border); }
+.exLabel { font-size: var(--t-sm); font-weight: var(--w-semibold); color: var(--c-text-3); margin-bottom: var(--s-2); }
+.exList { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.ex { text-align: left; padding: var(--s-1) var(--s-3); min-height: var(--control-h-sm); background: var(--c-surface-2); border: var(--bw) solid var(--c-border); border-radius: var(--r-2); font-size: var(--t-sm); color: var(--c-text-2); }
+.ex:hover { background: var(--c-surface-3); color: var(--c-text); }
+.recent { list-style: none; margin: 0; padding: 0; }
+.recentRow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--s-4); padding: var(--s-3) var(--s-5); border-bottom: var(--bw) solid var(--c-border); color: var(--c-text); text-decoration: none; }
+.recentRow:hover { background: var(--c-surface-2); color: var(--c-text); }
+.recent li:last-child .recentRow { border-bottom: 0; }
+.recentText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.when { font-size: var(--t-xs); color: var(--c-text-3); white-space: nowrap; }
+@media (max-width: 40rem) {
+  .recentRow { grid-template-columns: minmax(0, 1fr) auto; padding: var(--s-3) var(--s-4); }
+  .when { display: none; }
+}

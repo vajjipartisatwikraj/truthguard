@@ -1,0 +1,142 @@
+{
+ "run_id": "c78feb85",
+ "started_at": "2026-12-21T10:39:53+00:00",
+ "finished_at": "2026-12-21T10:40:06+00:00",
+ "config": {
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "embed_dim": 384,
+  "vision_backend": "rapidocr",
+  "ocr_scale": 2.0,
+  "low_conf_line": 0.85,
+  "low_conf_page": 0.85,
+  "gemma_fallback": true,
+  "gemma_model": "gemma-4-26b-a4b-it",
+  "gemma_fallback_model": "gemma-4-31b-it",
+  "gemma_max_pages": 40
+ },
+ "environment": {
+  "python": "3.13.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+  "cpu_count": 12,
+  "packages": {
+   "rapidocr": "3.10.0",
+   "onnxruntime": "1.22.0",
+   "fastembed": "0.9.1",
+   "qdrant-client": "1.20.0",
+   "pdfplumber": "0.11.7",
+   "pypdfium2": "4.30.0",
+   "python-docx": "1.2.0",
+   "networkx": "3.5",
+   "numpy": "2.1.3",
+   "pillow": "13.0.0",
+   "psutil": "6.1.0",
+   "rapidfuzz": "3.14.3"
+  },
+  "ram_total_gb": 16.8
+ },
+ "summary": {
+  "run_id": "c78feb85",
+  "files": 1,
+  "ingested": 1,
+  "duplicate": 0,
+  "near_duplicate": 0,
+  "error": 0,
+  "chunks": 179,
+  "chunks_by_kind": {
+   "clause": 122,
+   "paragraph": 44,
+   "table_row": 13
+  },
+  "fts_rows": 179,
+  "vectors": 56,
+  "links": {
+   "resolved": 0,
+   "unresolved": 0,
+   "ambiguous": 0,
+   "cycles": 0,
+   "inferred": 1
+  },
+  "graph_nodes": 4,
+  "graph_edges": 1,
+  "review_queue": {
+   "missing_effective_date": 1,
+   "unknown_authority": 1,
+   "unknown_doc_type": 1
+  },
+  "ocr_events": {},
+  "gemma_calls": 0,
+  "seconds": {
+   "parse_chunk_meta": 8.6,
+   "links": 0.0,
+   "embed": 4.5
+  }
+ },
+ "stage_seconds": {
+  "parse_chunk_metadata_mask_store": 8.62,
+  "link_resolution": 0.011,
+  "embed_model_load": 0.3,
+  "embedding_and_vector_index": 1.8,
+  "graph_write": 0.003,
+  "total_wall": 13.16
+ },
+ "rule_index": {
+  "rules": 98,
+  "rule_vectors": 98,
+  "sql_seconds": 0.016,
+  "total_seconds": 2.363
+ },
+ "embedding": {
+  "chunks": 56,
+  "seconds": 1.8,
+  "chunks_per_second": 31.1
+ },
+ "gemma": {
+  "calls_accepted": 0,
+  "attempts": [],
+  "enabled": true
+ },
+ "peak_memory_mb": 1150.7,
+ "storage_bytes": {
+  "sqlite": 548864,
+  "qdrant": 1279070,
+  "originals": 878735,
+  "graph_json": 1322
+ },
+ "per_document": [
+  {
+   "filename": "Vanguard_Global_HR_Hiring_Policy_Handbook_v3.0_-_2025_.pdf",
+   "ext": "pdf",
+   "bytes": 233314,
+   "parse_method": "pdf_text",
+   "pages": 3,
+   "parse_conf": 1.0,
+   "parse_s": 1.5764,
+   "chunk_meta_s": 6.9969,
+   "mask_s": 0.0042,
+   "ocr": {
+    "text_pages": 3,
+    "ocr_pages": 0,
+    "ocr_seconds": 0.0,
+    "larger_scale_retries": 0,
+    "lines_reread": 0,
+    "gemma_pages": 0
+   },
+   "chunks": 56,
+   "llm_extraction": {
+    "candidates": 24,
+    "facts": 31,
+    "rejected": 0,
+    "unextracted": 0,
+    "calls": 3,
+    "cached": 1,
+    "failed_calls": 0,
+    "model": "gemini-3.5-flash-lite",
+    "note": "",
+    "seconds": 6.99
+   },
+   "status": "ingested",
+   "total_s": 8.6101
+  }
+ ]
+}

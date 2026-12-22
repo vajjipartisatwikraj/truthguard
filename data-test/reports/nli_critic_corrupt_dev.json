@@ -1,0 +1,81 @@
+{
+ "split": "dev",
+ "clean_drafts": 120,
+ "clean_drafts_passed": 120,
+ "false_rejection_rate": 0.0,
+ "detection": {
+  "wrong_value": {
+   "drafts": 59,
+   "caught": 59,
+   "rate": 1.0
+  },
+  "wrong_source": {
+   "drafts": 59,
+   "caught": 59,
+   "rate": 1.0
+  },
+  "stale_as_current": {
+   "drafts": 59,
+   "caught": 59,
+   "rate": 1.0
+  },
+  "wrong_ruling": {
+   "drafts": 59,
+   "caught": 59,
+   "rate": 1.0
+  },
+  "fake_citation": {
+   "drafts": 120,
+   "caught": 120,
+   "rate": 1.0
+  },
+  "uncited": {
+   "drafts": 120,
+   "caught": 120,
+   "rate": 1.0
+  },
+  "unsupported_extra_claim": {
+   "drafts": 120,
+   "caught": 120,
+   "rate": 1.0
+  },
+  "blended_values": {
+   "drafts": 59,
+   "caught": 59,
+   "rate": 1.0
+  }
+ },
+ "overall_detection": 1.0,
+ "which_check_flagged": {
+  "wrong_value": {
+   "value_not_in_source": 55,
+   "not_entailed": 4
+  },
+  "wrong_source": {
+   "value_not_in_source": 56,
+   "not_entailed": 3
+  },
+  "stale_as_current": {
+   "stale": 59
+  },
+  "wrong_ruling": {
+   "ruling_mismatch": 59
+  },
+  "fake_citation": {
+   "fake_citation": 120
+  },
+  "uncited": {
+   "uncited": 120
+  },
+  "unsupported_extra_claim": {
+   "not_entailed": 120
+  },
+  "blended_values": {
+   "not_atomic": 52,
+   "value_not_in_source": 55,
+   "not_entailed": 4
+  }
+ },
+ "critic_seconds_per_draft": 0.52,
+ "missed_examples": []
+}

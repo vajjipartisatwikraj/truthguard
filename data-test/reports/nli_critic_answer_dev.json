@@ -1,0 +1,61 @@
+{
+ "split": "dev",
+ "questions": 175,
+ "accuracy_resolver_and_gate": 0.9143,
+ "accuracy_full_workflow": 0.9257,
+ "categories_before": {
+  "correct": 151,
+  "abstained_wrong": 5,
+  "wrong_other": 5,
+  "correct_abstain": 9,
+  "confident_wrong": 4,
+  "other_version": 1
+ },
+ "categories_after": {
+  "correct": 152,
+  "abstained_wrong": 5,
+  "wrong_other": 5,
+  "correct_abstain": 10,
+  "confident_wrong": 3
+ },
+ "outcomes": {
+  "verified": 166,
+  "not_needed": 9
+ },
+ "critic_routes": {
+  "pass": 166,
+  "revise": 8
+ },
+ "changed": 2,
+ "turned_correct_into_wrong_or_escalated": 0,
+ "turned_wrong_into_correct": 2,
+ "seconds_per_question": {
+  "median": 1.14,
+  "p95": 1.91
+ },
+ "turned_away_as_unsupported": [],
+ "changes": [
+  {
+   "qid": "Q0389",
+   "text": "If Procurement staff at regional offices are on probation, how much notice do they need to give when leaving?",
+   "scenario": "exception_clause",
+   "expected": "90 calendar days",
+   "before": "other_version",
+   "after": "correct",
+   "outcome": "verified",
+   "issues": [],
+   "final_status": "CONSISTENT"
+  },
+  {
+   "qid": "Q0472",
+   "text": "How much are the extra bag fees for Child fares on domestic routes?",
+   "scenario": "not_covered",
+   "expected": null,
+   "before": "confident_wrong",
+   "after": "correct_abstain",
+   "outcome": "not_needed",
+   "issues": [],
+   "final_status": "NEEDS_CLARIFICATION"
+  }
+ ]
+}

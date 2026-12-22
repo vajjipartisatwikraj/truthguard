@@ -1,0 +1,20 @@
+Compliance Terms - Frequently Asked Questions (Acme Industrial Group)
+Frequently asked questions about Compliance Terms at Acme Industrial Group.
+Document ID: AC-FAQ-7704
+Type: Faq
+Version: 1.0
+Authority: FAQ (informational, non-binding)
+Status: APPROVED
+Issue date: 2024-05-27
+Effective date: 2024-06-03
+Expiry date: none
+Issued by: Mina Castillo
+Document control
+This FAQ takes effect on 2024-06-03.
+This FAQ is provided for guidance only and does not replace the policy.
+Questions and answers
+4.1 Q: What is the probation period for Compliance staff at Headquarters? A: 60 calendar days.
+4.2 Q: What is the incident escalation window for Compliance staff at Headquarters? A: 24 hours.
+Where a provision is unclear, the matter should be referred to the policy owner.
+Contact
+For questions contact Mina Castillo, mina.castillo@acme-group.example, +1 555 0173.

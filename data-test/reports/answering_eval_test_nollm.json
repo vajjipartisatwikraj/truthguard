@@ -1,0 +1,6566 @@
+{
+ "split": "test",
+ "questions": 370,
+ "wording": "everyday (Gemma-4-paraphrased)",
+ "llm": null,
+ "llm_models": [],
+ "retrieval_resolution_seconds": 224.4,
+ "llm_phase_seconds": 1.2,
+ "not_covered_threshold": null,
+ "resolver_policy": "authority_gate",
+ "audit": {
+  "chain_valid": {
+   "ok": true,
+   "entries": 370,
+   "first_bad_line": null
+  },
+  "tamper_test": {
+   "modified_line": 186,
+   "detected": true,
+   "reported_first_bad_line": 186
+  }
+ },
+ "metrics": {
+  "naive": {
+   "questions_total": 370,
+   "api_errors": 0,
+   "questions_scored": 370,
+   "answerable": 333,
+   "not_answerable": 37,
+   "accuracy": 0.5108,
+   "answerable_accuracy": 0.5676,
+   "conflict_questions": 137,
+   "stale_or_other_version_rate": 0.4088,
+   "blended_rate": 0.0,
+   "confident_wrong_rate_on_unanswerable": 1.0,
+   "abstention_precision": null,
+   "abstention_recall": 0.0,
+   "winning_source_cited": 0.5225,
+   "categories": {
+    "other_version": 63,
+    "correct": 189,
+    "wrong_other": 81,
+    "confident_wrong": 37
+   },
+   "by_scenario_accuracy": {
+    "circular_supersession": {
+     "n": 8,
+     "accuracy": 0.0
+    },
+    "circular_vs_policy": {
+     "n": 16,
+     "accuracy": 0.5625
+    },
+    "consistent_restatement": {
+     "n": 18,
+     "accuracy": 0.7778
+    },
+    "draft_document": {
+     "n": 14,
+     "accuracy": 0.5714
+    },
+    "duplicates": {
+     "n": 14,
+     "accuracy": 0.6429
+    },
+    "exception_clause": {
+     "n": 21,
+     "accuracy": 0.4286
+    },
+    "expired_promotion": {
+     "n": 12,
+     "accuracy": 0.4167
+    },
+    "explicit_link_over_authority": {
+     "n": 16,
+     "accuracy": 0.4375
+    },
+    "explicit_supersession": {
+     "n": 27,
+     "accuracy": 0.3704
+    },
+    "faq_vs_policy": {
+     "n": 12,
+     "accuracy": 0.6667
+    },
+    "future_effective": {
+     "n": 18,
+     "accuracy": 0.6111
+    },
+    "implicit_supersession": {
+     "n": 21,
+     "accuracy": 0.619
+    },
+    "not_covered": {
+     "n": 14,
+     "accuracy": 0.4286
+    },
+    "partial_amendment": {
+     "n": 12,
+     "accuracy": 0.5
+    },
+    "prompt_injection": {
+     "n": 14,
+     "accuracy": 0.5
+    },
+    "retroactive_amendment": {
+     "n": 15,
+     "accuracy": 0.4
+    },
+    "revert_chain": {
+     "n": 24,
+     "accuracy": 0.625
+    },
+    "same_date_tie": {
+     "n": 16,
+     "accuracy": 0.4375
+    },
+    "scope_trap": {
+     "n": 24,
+     "accuracy": 0.7083
+    },
+    "unit_trap": {
+     "n": 21,
+     "accuracy": 0.5238
+    },
+    "unknown_date": {
+     "n": 18,
+     "accuracy": 0.4444
+    },
+    "withdrawn_no_replacement": {
+     "n": 15,
+     "accuracy": 0.2
+    }
+   },
+   "llm_answer_parsed": null,
+   "mode": "extractive proxy: value of the top-ranked retrieved clause (no LLM)"
+  },
+  "truthguard": {
+   "questions_total": 370,
+   "api_errors": 0,
+   "questions_scored": 370,
+   "answerable": 333,
+   "not_answerable": 37,
+   "accuracy": 0.9081,
+   "answerable_accuracy": 0.9189,
+   "conflict_questions": 137,
+   "stale_or_other_version_rate": 0.0,
+   "blended_rate": 0.0,
+   "confident_wrong_rate_on_unanswerable": 0.1892,
+   "abstention_precision": 0.8824,
+   "abstention_recall": 0.8108,
+   "winning_source_cited": 0.9279,
+   "categories": {
+    "wrong_other": 20,
+    "correct": 306,
+    "abstained_wrong": 4,
+    "correct_abstain": 30,
+    "other_version": 3,
+    "confident_wrong": 7
+   },
+   "status_accuracy": 0.9459,
+   "status_confusion": {
+    "CONFLICT_RESOLVED -> CONFLICT_RESOLVED": 125,
+    "CONFLICT_RESOLVED -> CONSISTENT": 8,
+    "CONFLICT_RESOLVED -> NOT_COVERED": 3,
+    "CONFLICT_RESOLVED -> UNRESOLVED": 1,
+    "CONSISTENT -> CONFLICT_RESOLVED": 1,
+    "CONSISTENT -> CONSISTENT": 195,
+    "NEEDS_CLARIFICATION -> NEEDS_CLARIFICATION": 5,
+    "NOT_COVERED -> CONFLICT_RESOLVED": 3,
+    "NOT_COVERED -> CONSISTENT": 4,
+    "UNRESOLVED -> UNRESOLVED": 25
+   },
+   "by_scenario_accuracy": {
+    "circular_supersession": {
+     "n": 8,
+     "accuracy": 1.0
+    },
+    "circular_vs_policy": {
+     "n": 16,
+     "accuracy": 0.875
+    },
+    "consistent_restatement": {
+     "n": 18,
+     "accuracy": 0.9444
+    },
+    "draft_document": {
+     "n": 14,
+     "accuracy": 0.9286
+    },
+    "duplicates": {
+     "n": 14,
+     "accuracy": 0.7857
+    },
+    "exception_clause": {
+     "n": 21,
+     "accuracy": 0.7143
+    },
+    "expired_promotion": {
+     "n": 12,
+     "accuracy": 0.9167
+    },
+    "explicit_link_over_authority": {
+     "n": 16,
+     "accuracy": 0.9375
+    },
+    "explicit_supersession": {
+     "n": 27,
+     "accuracy": 0.8889
+    },
+    "faq_vs_policy": {
+     "n": 12,
+     "accuracy": 0.9167
+    },
+    "future_effective": {
+     "n": 18,
+     "accuracy": 1.0
+    },
+    "implicit_supersession": {
+     "n": 21,
+     "accuracy": 0.8095
+    },
+    "not_covered": {
+     "n": 14,
+     "accuracy": 0.5
+    },
+    "partial_amendment": {
+     "n": 12,
+     "accuracy": 0.9167
+    },
+    "prompt_injection": {
+     "n": 14,
+     "accuracy": 1.0
+    },
+    "retroactive_amendment": {
+     "n": 15,
+     "accuracy": 0.9333
+    },
+    "revert_chain": {
+     "n": 24,
+     "accuracy": 1.0
+    },
+    "same_date_tie": {
+     "n": 16,
+     "accuracy": 1.0
+    },
+    "scope_trap": {
+     "n": 24,
+     "accuracy": 1.0
+    },
+    "unit_trap": {
+     "n": 21,
+     "accuracy": 1.0
+    },
+    "unknown_date": {
+     "n": 18,
+     "accuracy": 1.0
+    },
+    "withdrawn_no_replacement": {
+     "n": 15,
+     "accuracy": 0.8667
+    }
+   },
+   "synthesizer": {
+    "llm_calls_ok": 0.0,
+    "answers_from_llm": 0,
+    "fallback_rate_among_successful_calls": null,
+    "labels_exist": null,
+    "value_matches": null,
+    "note": "answers whose LLM call failed use a fixed template; the status and value never depend on the LLM"
+   }
+  }
+ },
+ "rows": [
+  {
+   "qid": "Q0001",
+   "scenario": "explicit_supersession",
+   "expected": "45 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "15 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "150%",
+    "status": "CONSISTENT",
+    "cat": "wrong_other",
+    "rule": "no_conflict",
+    "text": "150% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0002",
+   "scenario": "explicit_supersession",
+   "expected": "15 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "15 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "15 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "15 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0003",
+   "scenario": "explicit_supersession",
+   "expected": "175%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "175 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "175%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "175% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0004",
+   "scenario": "explicit_supersession",
+   "expected": "48 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "72 hours",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "48 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "48 hours [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0005",
+   "scenario": "explicit_supersession",
+   "expected": "72 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "72 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "NOT_COVERED",
+    "cat": "abstained_wrong",
+    "rule": "not_in_force",
+    "text": "No document in the knowledge base covers this question. No version of the rule is in force on 2019-06-21."
+   }
+  },
+  {
+   "qid": "Q0006",
+   "scenario": "explicit_supersession",
+   "expected": "7 business days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "7 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "7 business days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "7 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0007",
+   "scenario": "explicit_supersession",
+   "expected": "2 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "24 months",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "2 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "2 hours [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0008",
+   "scenario": "explicit_supersession",
+   "expected": "5 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "2 hours",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "5 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "5 hours [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0009",
+   "scenario": "explicit_supersession",
+   "expected": "300%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "50 usd",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "300%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "300% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0013",
+   "scenario": "explicit_supersession",
+   "expected": "18 months",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "12 months",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "18 months",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "18 months [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0014",
+   "scenario": "explicit_supersession",
+   "expected": "12 months",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "18 months",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "12 months",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "12 months [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0015",
+   "scenario": "explicit_supersession",
+   "expected": "21 business days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "21 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "21 business days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "21 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0016",
+   "scenario": "explicit_supersession",
+   "expected": "USD 50",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "30 kg",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "USD 50",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "USD 50 [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0017",
+   "scenario": "explicit_supersession",
+   "expected": "USD 30",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "50 usd",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "USD 30",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "USD 30 [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0018",
+   "scenario": "explicit_supersession",
+   "expected": "10 business days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "30 days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "10 business days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "10 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0019",
+   "scenario": "explicit_supersession",
+   "expected": "USD 3,500",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "15 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "USD 3,500",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "USD 3,500 [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0020",
+   "scenario": "explicit_supersession",
+   "expected": "USD 2,000",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "2000 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 2,000",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "USD 2,000 [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0021",
+   "scenario": "explicit_supersession",
+   "expected": "15%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "15 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "15%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "15% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0022",
+   "scenario": "explicit_supersession",
+   "expected": "60 minutes",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "30 minutes",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "24 hours",
+    "status": "CONSISTENT",
+    "cat": "wrong_other",
+    "rule": "no_conflict",
+    "text": "24 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0023",
+   "scenario": "explicit_supersession",
+   "expected": "30 minutes",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "30 minutes",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "30 minutes",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "30 minutes [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0024",
+   "scenario": "explicit_supersession",
+   "expected": "60 minutes",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "60 minutes",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "60 minutes",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "60 minutes [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0025",
+   "scenario": "explicit_supersession",
+   "expected": "60 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "45 days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "60 calendar days [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0026",
+   "scenario": "explicit_supersession",
+   "expected": "14 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "14 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "14 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "14 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0027",
+   "scenario": "explicit_supersession",
+   "expected": "USD 1,500",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "1500 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 1,500",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 1,500 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0028",
+   "scenario": "explicit_supersession",
+   "expected": "72 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "48 hours",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "72 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "72 hours [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0029",
+   "scenario": "explicit_supersession",
+   "expected": "48 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "7 days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "48 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "48 hours [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0030",
+   "scenario": "explicit_supersession",
+   "expected": "USD 30",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "30 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 30",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 30 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0031",
+   "scenario": "implicit_supersession",
+   "expected": "14 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "14 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "14 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "effective_date",
+    "text": "14 calendar days [S1]. Among sources of equal authority the version effective latest applies on 2025-06-30."
+   }
+  },
+  {
+   "qid": "Q0032",
+   "scenario": "implicit_supersession",
+   "expected": "30 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "14 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "30 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "30 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0033",
+   "scenario": "implicit_supersession",
+   "expected": "5 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "5 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "5 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "5 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0034",
+   "scenario": "implicit_supersession",
+   "expected": "25%",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "10 percent",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "25%",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "effective_date",
+    "text": "25% [S1]. Among sources of equal authority the version effective latest applies on 2025-06-30."
+   }
+  },
+  {
+   "qid": "Q0035",
+   "scenario": "implicit_supersession",
+   "expected": "10%",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "10 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "10%",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "10% [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0036",
+   "scenario": "implicit_supersession",
+   "expected": "14 business days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "14 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "14 business days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "14 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0037",
+   "scenario": "implicit_supersession",
+   "expected": "60 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "7 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "effective_date",
+    "text": "60 calendar days [S1]. Among sources of equal authority the version effective latest applies on 2025-06-30."
+   }
+  },
+  {
+   "qid": "Q0038",
+   "scenario": "implicit_supersession",
+   "expected": "7 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "7 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "NOT_COVERED",
+    "cat": "abstained_wrong",
+    "rule": "not_in_force",
+    "text": "No document in the knowledge base covers this question. No version of the rule is in force on 2020-09-01."
+   }
+  },
+  {
+   "qid": "Q0039",
+   "scenario": "implicit_supersession",
+   "expected": "200%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "200 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 60",
+    "status": "CONSISTENT",
+    "cat": "wrong_other",
+    "rule": "no_conflict",
+    "text": "USD 60 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0043",
+   "scenario": "implicit_supersession",
+   "expected": "14 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "14 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "14 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "effective_date",
+    "text": "14 calendar days [S1]. Among sources of equal authority the version effective latest applies on 2025-06-30."
+   }
+  },
+  {
+   "qid": "Q0044",
+   "scenario": "implicit_supersession",
+   "expected": "60 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "14 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "60 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0045",
+   "scenario": "implicit_supersession",
+   "expected": "USD 1,000",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "1000 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 1,000",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 1,000 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0046",
+   "scenario": "implicit_supersession",
+   "expected": "3 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "3 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "3 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "effective_date",
+    "text": "3 hours [S1]. Among sources of equal authority the version effective latest applies on 2025-06-30."
+   }
+  },
+  {
+   "qid": "Q0047",
+   "scenario": "implicit_supersession",
+   "expected": "4 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "3 hours",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "4 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "4 hours [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0048",
+   "scenario": "implicit_supersession",
+   "expected": "USD 25",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "25 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 25",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 25 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0052",
+   "scenario": "implicit_supersession",
+   "expected": "30 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "7 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "5 business days",
+    "status": "CONSISTENT",
+    "cat": "wrong_other",
+    "rule": "no_conflict",
+    "text": "5 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0053",
+   "scenario": "implicit_supersession",
+   "expected": "7 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "7 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "5 business days",
+    "status": "CONSISTENT",
+    "cat": "wrong_other",
+    "rule": "no_conflict",
+    "text": "5 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0054",
+   "scenario": "implicit_supersession",
+   "expected": "USD 45",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "45 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 45",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 45 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0055",
+   "scenario": "implicit_supersession",
+   "expected": "12 kg",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "12 kg",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "12 kg",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "effective_date",
+    "text": "12 kg [S1]. Among sources of equal authority the version effective latest applies on 2025-06-30."
+   }
+  },
+  {
+   "qid": "Q0056",
+   "scenario": "implicit_supersession",
+   "expected": "5 kg",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "12 kg",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "5 kg",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "5 kg [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0057",
+   "scenario": "implicit_supersession",
+   "expected": "USD 150",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "150 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 150",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 150 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0063",
+   "scenario": "partial_amendment",
+   "expected": "5 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "3 hours",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "5 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "5 hours [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0064",
+   "scenario": "partial_amendment",
+   "expected": "24 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "24 months",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "24 months",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "24 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0065",
+   "scenario": "partial_amendment",
+   "expected": "22 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "20 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "22 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "22 calendar days [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0066",
+   "scenario": "partial_amendment",
+   "expected": "25%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "25 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "25%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "25% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0071",
+   "scenario": "partial_amendment",
+   "expected": "45 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "30 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "45 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "45 calendar days [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0072",
+   "scenario": "partial_amendment",
+   "expected": "USD 30",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "30 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 30",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 30 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0073",
+   "scenario": "partial_amendment",
+   "expected": "22 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "14 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "22 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "22 calendar days [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0074",
+   "scenario": "partial_amendment",
+   "expected": "USD 5,000",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "1000 usd",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "USD 10,000",
+    "status": "CONSISTENT",
+    "cat": "wrong_other",
+    "rule": "no_conflict",
+    "text": "USD 10,000 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0075",
+   "scenario": "partial_amendment",
+   "expected": "8 kg",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "8 kg",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "8 kg",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "8 kg [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0076",
+   "scenario": "partial_amendment",
+   "expected": "USD 60",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "60 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 60",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 60 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0077",
+   "scenario": "partial_amendment",
+   "expected": "10%",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "15 percent",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "10%",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "10% [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0078",
+   "scenario": "partial_amendment",
+   "expected": "15%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "15 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "15%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "15% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0081",
+   "scenario": "withdrawn_no_replacement",
+   "expected": "NONE_IN_FORCE",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "3 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "NONE_IN_FORCE",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "withdrawal",
+    "text": "This rule was withdrawn and no replacement applies. [S1] The clause was withdrawn and no replacement applies."
+   }
+  },
+  {
+   "qid": "Q0082",
+   "scenario": "withdrawn_no_replacement",
+   "expected": "3 business days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "21 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "3 business days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "3 business days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0083",
+   "scenario": "withdrawn_no_replacement",
+   "expected": "7 business days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "7 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "7 business days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "7 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0084",
+   "scenario": "withdrawn_no_replacement",
+   "expected": "NONE_IN_FORCE",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "14 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "14 business days",
+    "status": "CONSISTENT",
+    "cat": "wrong_other",
+    "rule": "no_conflict",
+    "text": "14 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0085",
+   "scenario": "withdrawn_no_replacement",
+   "expected": "14 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "14 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "NOT_COVERED",
+    "cat": "abstained_wrong",
+    "rule": "not_in_force",
+    "text": "No document in the knowledge base covers this question. No version of the rule is in force on 2019-11-27."
+   }
+  },
+  {
+   "qid": "Q0086",
+   "scenario": "withdrawn_no_replacement",
+   "expected": "2 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "2 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "2 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "2 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0093",
+   "scenario": "withdrawn_no_replacement",
+   "expected": "NONE_IN_FORCE",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "10 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "NONE_IN_FORCE",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "withdrawal",
+    "text": "This rule was withdrawn and no replacement applies. [S1] The clause was withdrawn and no replacement applies."
+   }
+  },
+  {
+   "qid": "Q0094",
+   "scenario": "withdrawn_no_replacement",
+   "expected": "14 business days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "10 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "14 business days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "14 business days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0095",
+   "scenario": "withdrawn_no_replacement",
+   "expected": "60 minutes",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "30 minutes",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "60 minutes",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "60 minutes [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0096",
+   "scenario": "withdrawn_no_replacement",
+   "expected": "NONE_IN_FORCE",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "14 days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "NONE_IN_FORCE",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "withdrawal",
+    "text": "This rule was withdrawn and no replacement applies. [S1] The clause was withdrawn and no replacement applies."
+   }
+  },
+  {
+   "qid": "Q0097",
+   "scenario": "withdrawn_no_replacement",
+   "expected": "30 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "14 days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "30 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "30 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0098",
+   "scenario": "withdrawn_no_replacement",
+   "expected": "5 business days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "5 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "5 business days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "5 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0099",
+   "scenario": "withdrawn_no_replacement",
+   "expected": "NONE_IN_FORCE",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "90 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "NONE_IN_FORCE",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "withdrawal",
+    "text": "This rule was withdrawn and no replacement applies. [S1] The clause was withdrawn and no replacement applies."
+   }
+  },
+  {
+   "qid": "Q0100",
+   "scenario": "withdrawn_no_replacement",
+   "expected": "90 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "NONE_IN_FORCE",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "90 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "90 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0101",
+   "scenario": "withdrawn_no_replacement",
+   "expected": "60 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "60 months",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "60 months",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "60 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0111",
+   "scenario": "faq_vs_policy",
+   "expected": "84 months",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "84 months",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "84 months",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "84 months [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0112",
+   "scenario": "faq_vs_policy",
+   "expected": "16 weeks",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "26 weeks",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "16 weeks",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "16 weeks [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0115",
+   "scenario": "faq_vs_policy",
+   "expected": "3 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "2 hours",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "3 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "3 hours [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0116",
+   "scenario": "faq_vs_policy",
+   "expected": "90 minutes",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "90 minutes",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "90 minutes",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "90 minutes [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0117",
+   "scenario": "faq_vs_policy",
+   "expected": "4 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "4 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "4 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "4 hours [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0118",
+   "scenario": "faq_vs_policy",
+   "expected": "USD 180",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "180 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 180",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 180 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0119",
+   "scenario": "faq_vs_policy",
+   "expected": "60 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "60 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "60 calendar days [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0120",
+   "scenario": "faq_vs_policy",
+   "expected": "9 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "90 days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "9 months",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "9 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0123",
+   "scenario": "faq_vs_policy",
+   "expected": "60 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "60 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "21 business days",
+    "status": "CONSISTENT",
+    "cat": "wrong_other",
+    "rule": "no_conflict",
+    "text": "21 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0124",
+   "scenario": "faq_vs_policy",
+   "expected": "300%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "300 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "300%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "300% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0125",
+   "scenario": "faq_vs_policy",
+   "expected": "USD 50",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "30 percent",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "USD 50",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "USD 50 [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0126",
+   "scenario": "faq_vs_policy",
+   "expected": "8 kg",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "8 kg",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "8 kg",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "8 kg [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0133",
+   "scenario": "circular_vs_policy",
+   "expected": "45 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "10 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "10 business days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "wrong_other",
+    "rule": "not_in_force",
+    "text": "10 business days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0134",
+   "scenario": "circular_vs_policy",
+   "expected": "100%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "25 percent",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "100%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "100% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0135",
+   "scenario": "circular_vs_policy",
+   "expected": "90 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "30 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "90 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "90 calendar days [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0136",
+   "scenario": "circular_vs_policy",
+   "expected": "60 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "60 months",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "60 months",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "60 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0137",
+   "scenario": "circular_vs_policy",
+   "expected": "10 business days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "21 days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "10 business days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "10 business days [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0138",
+   "scenario": "circular_vs_policy",
+   "expected": "USD 50",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "50 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 50",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 50 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0141",
+   "scenario": "circular_vs_policy",
+   "expected": "12 months",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "12 months",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "12 months",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "12 months [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0142",
+   "scenario": "circular_vs_policy",
+   "expected": "200%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "15 usd",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "USD 50",
+    "status": "CONSISTENT",
+    "cat": "wrong_other",
+    "rule": "no_conflict",
+    "text": "USD 50 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0143",
+   "scenario": "circular_vs_policy",
+   "expected": "5 kg",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "7 kg",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "5 kg",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "5 kg [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0144",
+   "scenario": "circular_vs_policy",
+   "expected": "USD 60",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "60 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 60",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 60 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0145",
+   "scenario": "circular_vs_policy",
+   "expected": "30 kg",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "30 kg",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "30 kg",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "30 kg [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0146",
+   "scenario": "circular_vs_policy",
+   "expected": "14 business days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "14 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "14 business days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "14 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0147",
+   "scenario": "circular_vs_policy",
+   "expected": "24 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "24 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "24 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "24 hours [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0148",
+   "scenario": "circular_vs_policy",
+   "expected": "48 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "48 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "48 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "48 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0149",
+   "scenario": "circular_vs_policy",
+   "expected": "32 kg",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "32 kg",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "32 kg",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "32 kg [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0150",
+   "scenario": "circular_vs_policy",
+   "expected": "USD 180",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "180 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 180",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 180 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0151",
+   "scenario": "explicit_link_over_authority",
+   "expected": "12 months",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "18 months",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "12 months",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "12 months [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0152",
+   "scenario": "explicit_link_over_authority",
+   "expected": "USD 40",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "40 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 40",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 40 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0153",
+   "scenario": "explicit_link_over_authority",
+   "expected": "4 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "2 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "4 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "4 calendar days [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0154",
+   "scenario": "explicit_link_over_authority",
+   "expected": "200%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "200 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "200%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "200% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0157",
+   "scenario": "explicit_link_over_authority",
+   "expected": "15 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "8 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "15 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "15 calendar days [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0158",
+   "scenario": "explicit_link_over_authority",
+   "expected": "USD 5,000",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "5000 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 5,000",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 5,000 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0159",
+   "scenario": "explicit_link_over_authority",
+   "expected": "30 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "5 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "abstained_wrong",
+    "rule": "supersession_loop",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Documents supersede each other in a loop; the order cannot be determined."
+   }
+  },
+  {
+   "qid": "Q0160",
+   "scenario": "explicit_link_over_authority",
+   "expected": "24 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "24 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "24 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "24 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0161",
+   "scenario": "explicit_link_over_authority",
+   "expected": "60 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "15 days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "60 calendar days [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0162",
+   "scenario": "explicit_link_over_authority",
+   "expected": "USD 5,000",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "5000 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 5,000",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 5,000 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0163",
+   "scenario": "explicit_link_over_authority",
+   "expected": "4 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "48 hours",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "4 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "4 hours [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0164",
+   "scenario": "explicit_link_over_authority",
+   "expected": "12 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "72 hours",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "12 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "12 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0165",
+   "scenario": "explicit_link_over_authority",
+   "expected": "1 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "2 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "1 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "1 calendar days [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0166",
+   "scenario": "explicit_link_over_authority",
+   "expected": "USD 50",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "50 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 50",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 50 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0167",
+   "scenario": "explicit_link_over_authority",
+   "expected": "USD 60",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "120 usd",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "USD 60",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "USD 60 [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0168",
+   "scenario": "explicit_link_over_authority",
+   "expected": "8 kg",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "8 kg",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "8 kg",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "8 kg [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0171",
+   "scenario": "same_date_tie",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "15 days",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "tie",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Sources of equal authority with the same effective date (2023-06-02) give different values."
+   }
+  },
+  {
+   "qid": "Q0172",
+   "scenario": "same_date_tie",
+   "expected": "USD 180",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "220 usd",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "USD 180",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 180 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0173",
+   "scenario": "same_date_tie",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "60 days",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "tie",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Sources of equal authority with the same effective date (2024-03-10) give different values."
+   }
+  },
+  {
+   "qid": "Q0174",
+   "scenario": "same_date_tie",
+   "expected": "USD 1,500",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "1500 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 1,500",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 1,500 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0175",
+   "scenario": "same_date_tie",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "36 months",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "tie",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Sources of equal authority with the same effective date (2024-01-01) give different values."
+   }
+  },
+  {
+   "qid": "Q0176",
+   "scenario": "same_date_tie",
+   "expected": "30 minutes",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "30 minutes",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "30 minutes",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "30 minutes [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0177",
+   "scenario": "same_date_tie",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "72 hours",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "tie",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Sources of equal authority with the same effective date (2021-02-16) give different values."
+   }
+  },
+  {
+   "qid": "Q0178",
+   "scenario": "same_date_tie",
+   "expected": "USD 120",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "120 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 120",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 120 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0179",
+   "scenario": "same_date_tie",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "240 usd",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "tie",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Sources of equal authority with the same effective date (2022-02-11) give different values."
+   }
+  },
+  {
+   "qid": "Q0180",
+   "scenario": "same_date_tie",
+   "expected": "36 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "36 months",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "36 months",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "36 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0181",
+   "scenario": "same_date_tie",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "8 days",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "tie",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Sources of equal authority with the same effective date (2022-12-14) give different values."
+   }
+  },
+  {
+   "qid": "Q0182",
+   "scenario": "same_date_tie",
+   "expected": "USD 1,000",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "1000 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 1,000",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 1,000 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0185",
+   "scenario": "same_date_tie",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "90 days",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "tie",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Sources of equal authority with the same effective date (2022-05-10) give different values."
+   }
+  },
+  {
+   "qid": "Q0186",
+   "scenario": "same_date_tie",
+   "expected": "USD 180",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "180 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 180",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 180 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0187",
+   "scenario": "same_date_tie",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "10 kg",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "tie",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Sources of equal authority with the same effective date (2022-06-17) give different values."
+   }
+  },
+  {
+   "qid": "Q0188",
+   "scenario": "same_date_tie",
+   "expected": "USD 60",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "60 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 60",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 60 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0191",
+   "scenario": "unknown_date",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "100 percent",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "unknown_date",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Sources of the same authority disagree and at least one has no date."
+   }
+  },
+  {
+   "qid": "Q0192",
+   "scenario": "unknown_date",
+   "expected": "48 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "48 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "48 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "48 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0193",
+   "scenario": "unknown_date",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "2 days",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "unknown_date",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Sources of the same authority disagree and at least one has no date."
+   }
+  },
+  {
+   "qid": "Q0194",
+   "scenario": "unknown_date",
+   "expected": "25%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "25 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "25%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "25% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0195",
+   "scenario": "unknown_date",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "4 days",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "unknown_date",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Sources of the same authority disagree and at least one has no date."
+   }
+  },
+  {
+   "qid": "Q0196",
+   "scenario": "unknown_date",
+   "expected": "USD 10,000",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "10000 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 10,000",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 10,000 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0197",
+   "scenario": "unknown_date",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "72 hours",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "unknown_date",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Sources of the same authority disagree and at least one has no date."
+   }
+  },
+  {
+   "qid": "Q0198",
+   "scenario": "unknown_date",
+   "expected": "USD 50",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "50 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 50",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 50 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0199",
+   "scenario": "unknown_date",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "5 kg",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "unknown_date",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Sources of the same authority disagree and at least one has no date."
+   }
+  },
+  {
+   "qid": "Q0200",
+   "scenario": "unknown_date",
+   "expected": "30 minutes",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "30 minutes",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "30 minutes",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "30 minutes [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0201",
+   "scenario": "unknown_date",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "3 months",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "unknown_date",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Sources of the same authority disagree and at least one has no date."
+   }
+  },
+  {
+   "qid": "Q0202",
+   "scenario": "unknown_date",
+   "expected": "24 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "12 weeks",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "24 months",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "24 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0203",
+   "scenario": "unknown_date",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "25 percent",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "unknown_date",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Sources of the same authority disagree and at least one has no date."
+   }
+  },
+  {
+   "qid": "Q0204",
+   "scenario": "unknown_date",
+   "expected": "10 kg",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "10 kg",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "10 kg",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "10 kg [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0205",
+   "scenario": "unknown_date",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "60 days",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "unknown_date",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Sources of the same authority disagree and at least one has no date."
+   }
+  },
+  {
+   "qid": "Q0206",
+   "scenario": "unknown_date",
+   "expected": "24 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "24 months",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "24 months",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "24 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0207",
+   "scenario": "unknown_date",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "26 weeks",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "unknown_date",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Sources of the same authority disagree and at least one has no date."
+   }
+  },
+  {
+   "qid": "Q0208",
+   "scenario": "unknown_date",
+   "expected": "USD 500",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "500 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 500",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 500 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0211",
+   "scenario": "scope_trap",
+   "expected": "USD 35",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "35 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 35",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 35 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0212",
+   "scenario": "scope_trap",
+   "expected": "USD 45",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "45 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 45",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 45 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0213",
+   "scenario": "scope_trap",
+   "expected": "USD 15",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "15 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 15",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 15 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0214",
+   "scenario": "scope_trap",
+   "expected": null,
+   "expected_status": "NEEDS_CLARIFICATION",
+   "naive": {
+    "answer": "35 usd",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "NEEDS_CLARIFICATION",
+    "cat": "correct_abstain",
+    "rule": "scope_missing",
+    "text": "The answer depends on the region (APAC, EU, UK); the question does not say which. Which region do you mean?"
+   }
+  },
+  {
+   "qid": "Q0215",
+   "scenario": "scope_trap",
+   "expected": "USD 60",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "60 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 60",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 60 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0216",
+   "scenario": "scope_trap",
+   "expected": "10 kg",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "10 kg",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "10 kg",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "10 kg [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0217",
+   "scenario": "scope_trap",
+   "expected": "8 kg",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "8 kg",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "8 kg",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "8 kg [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0218",
+   "scenario": "scope_trap",
+   "expected": "7 kg",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "7 kg",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "7 kg",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "7 kg [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0219",
+   "scenario": "scope_trap",
+   "expected": null,
+   "expected_status": "NEEDS_CLARIFICATION",
+   "naive": {
+    "answer": "8 kg",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "NEEDS_CLARIFICATION",
+    "cat": "correct_abstain",
+    "rule": "scope_missing",
+    "text": "The answer depends on the region (APAC, UK, US); the question does not say which. Which region do you mean?"
+   }
+  },
+  {
+   "qid": "Q0220",
+   "scenario": "scope_trap",
+   "expected": "24 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "24 months",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "24 months",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "24 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0225",
+   "scenario": "scope_trap",
+   "expected": "20 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "20 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "20 calendar days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "20 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0226",
+   "scenario": "scope_trap",
+   "expected": "28 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "28 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "28 calendar days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "28 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0227",
+   "scenario": "scope_trap",
+   "expected": "30 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "30 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "30 calendar days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "30 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0228",
+   "scenario": "scope_trap",
+   "expected": null,
+   "expected_status": "NEEDS_CLARIFICATION",
+   "naive": {
+    "answer": "30 days",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "NEEDS_CLARIFICATION",
+    "cat": "correct_abstain",
+    "rule": "scope_missing",
+    "text": "The answer depends on the region (APAC, EU, US); the question does not say which. Which region do you mean?"
+   }
+  },
+  {
+   "qid": "Q0229",
+   "scenario": "scope_trap",
+   "expected": "USD 3,500",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "500 usd",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "USD 3,500",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 3,500 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0247",
+   "scenario": "scope_trap",
+   "expected": "10 kg",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "10 kg",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "10 kg",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "10 kg [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0248",
+   "scenario": "scope_trap",
+   "expected": "12 kg",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "12 kg",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "12 kg",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "12 kg [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0249",
+   "scenario": "scope_trap",
+   "expected": "8 kg",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "8 kg",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "8 kg",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "8 kg [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0250",
+   "scenario": "scope_trap",
+   "expected": null,
+   "expected_status": "NEEDS_CLARIFICATION",
+   "naive": {
+    "answer": "8 kg",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "NEEDS_CLARIFICATION",
+    "cat": "correct_abstain",
+    "rule": "scope_missing",
+    "text": "The answer depends on the region (APAC, UK, US); the question does not say which. Which region do you mean?"
+   }
+  },
+  {
+   "qid": "Q0251",
+   "scenario": "scope_trap",
+   "expected": "48 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "12 hours",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "48 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "48 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0252",
+   "scenario": "scope_trap",
+   "expected": "USD 150",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "150 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 150",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 150 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0253",
+   "scenario": "scope_trap",
+   "expected": "USD 75",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "75 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 75",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 75 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0254",
+   "scenario": "scope_trap",
+   "expected": null,
+   "expected_status": "NEEDS_CLARIFICATION",
+   "naive": {
+    "answer": "150 usd",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "NEEDS_CLARIFICATION",
+    "cat": "correct_abstain",
+    "rule": "scope_missing",
+    "text": "The answer depends on the region (UK, US); the question does not say which. Which region do you mean?"
+   }
+  },
+  {
+   "qid": "Q0255",
+   "scenario": "scope_trap",
+   "expected": "300%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "300 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "300%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "300% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0259",
+   "scenario": "future_effective",
+   "expected": "14 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "45 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "14 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "14 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0260",
+   "scenario": "future_effective",
+   "expected": "45 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "45 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "45 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "effective_date",
+    "text": "45 calendar days [S1]. Among sources of equal authority the version effective latest applies on 2025-09-07."
+   }
+  },
+  {
+   "qid": "Q0261",
+   "scenario": "future_effective",
+   "expected": "6 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "6 months",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "6 months",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "6 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0265",
+   "scenario": "future_effective",
+   "expected": "12 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "12 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "12 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "12 hours [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0266",
+   "scenario": "future_effective",
+   "expected": "48 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "72 hours",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "48 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "effective_date",
+    "text": "48 hours [S1]. Among sources of equal authority the version effective latest applies on 2025-09-16."
+   }
+  },
+  {
+   "qid": "Q0267",
+   "scenario": "future_effective",
+   "expected": "72 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "72 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "72 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "72 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0271",
+   "scenario": "future_effective",
+   "expected": "45 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "15 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "45 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "45 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0272",
+   "scenario": "future_effective",
+   "expected": "60 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "15 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "effective_date",
+    "text": "60 calendar days [S1]. Among sources of equal authority the version effective latest applies on 2025-12-26."
+   }
+  },
+  {
+   "qid": "Q0273",
+   "scenario": "future_effective",
+   "expected": "USD 5,000",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "5000 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 5,000",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 5,000 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0274",
+   "scenario": "future_effective",
+   "expected": "45 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "45 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "45 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "45 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0275",
+   "scenario": "future_effective",
+   "expected": "60 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "45 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "effective_date",
+    "text": "60 calendar days [S1]. Among sources of equal authority the version effective latest applies on 2025-12-18."
+   }
+  },
+  {
+   "qid": "Q0276",
+   "scenario": "future_effective",
+   "expected": "12 weeks",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "12 weeks",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "12 weeks",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "12 weeks [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0277",
+   "scenario": "future_effective",
+   "expected": "4 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "4 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "4 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "4 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0278",
+   "scenario": "future_effective",
+   "expected": "2 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "4 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "2 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "effective_date",
+    "text": "2 calendar days [S1]. Among sources of equal authority the version effective latest applies on 2025-09-16."
+   }
+  },
+  {
+   "qid": "Q0279",
+   "scenario": "future_effective",
+   "expected": "10 business days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "10 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "10 business days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "10 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0283",
+   "scenario": "future_effective",
+   "expected": "45 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "45 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "45 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "45 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0284",
+   "scenario": "future_effective",
+   "expected": "60 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "60 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "effective_date",
+    "text": "60 calendar days [S1]. Among sources of equal authority the version effective latest applies on 2025-11-28."
+   }
+  },
+  {
+   "qid": "Q0285",
+   "scenario": "future_effective",
+   "expected": "12 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "12 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "12 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "12 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0289",
+   "scenario": "retroactive_amendment",
+   "expected": "48 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "48 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "48 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "48 hours [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0290",
+   "scenario": "retroactive_amendment",
+   "expected": "48 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "48 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "48 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "48 hours [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0291",
+   "scenario": "retroactive_amendment",
+   "expected": "7 business days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "21 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "7 business days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "7 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0301",
+   "scenario": "retroactive_amendment",
+   "expected": "75%",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "25 percent",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "75%",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "75% [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0302",
+   "scenario": "retroactive_amendment",
+   "expected": "75%",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "25 percent",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "75%",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "75% [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0303",
+   "scenario": "retroactive_amendment",
+   "expected": "12 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "12 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "12 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "12 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0304",
+   "scenario": "retroactive_amendment",
+   "expected": "200%",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "100 percent",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "200%",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "200% [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0305",
+   "scenario": "retroactive_amendment",
+   "expected": "200%",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "100 percent",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "200%",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "200% [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0306",
+   "scenario": "retroactive_amendment",
+   "expected": "18 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "18 months",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "18 months",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "18 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0310",
+   "scenario": "retroactive_amendment",
+   "expected": "60 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "30 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "60 calendar days [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0311",
+   "scenario": "retroactive_amendment",
+   "expected": "60 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "30 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "60 calendar days [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0312",
+   "scenario": "retroactive_amendment",
+   "expected": "10 business days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "10 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "10 business days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "10 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0313",
+   "scenario": "retroactive_amendment",
+   "expected": "12 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "12 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "12 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "12 hours [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0314",
+   "scenario": "retroactive_amendment",
+   "expected": "12 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "3 hours",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "48 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "wrong_other",
+    "rule": "explicit_supersession",
+    "text": "48 hours [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0315",
+   "scenario": "retroactive_amendment",
+   "expected": "48 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "48 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "48 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "48 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0319",
+   "scenario": "expired_promotion",
+   "expected": "60 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "60 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "60 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0320",
+   "scenario": "expired_promotion",
+   "expected": "120 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "60 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "120 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "120 calendar days [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0321",
+   "scenario": "expired_promotion",
+   "expected": "USD 500",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "500 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 500",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 500 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0328",
+   "scenario": "expired_promotion",
+   "expected": "48 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "48 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "48 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "48 hours [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0329",
+   "scenario": "expired_promotion",
+   "expected": "72 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "48 hours",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "10 business days",
+    "status": "CONSISTENT",
+    "cat": "wrong_other",
+    "rule": "no_conflict",
+    "text": "10 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0330",
+   "scenario": "expired_promotion",
+   "expected": "150%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "150 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "150%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "150% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0337",
+   "scenario": "expired_promotion",
+   "expected": "20 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "25 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "20 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "20 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0338",
+   "scenario": "expired_promotion",
+   "expected": "25 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "2000 usd",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "25 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "25 calendar days [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0339",
+   "scenario": "expired_promotion",
+   "expected": "14 business days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "14 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "14 business days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "14 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0340",
+   "scenario": "expired_promotion",
+   "expected": "32 kg",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "25 kg",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "32 kg",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "32 kg [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0341",
+   "scenario": "expired_promotion",
+   "expected": "25 kg",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "10 kg",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "25 kg",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "25 kg [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0342",
+   "scenario": "expired_promotion",
+   "expected": "USD 100",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "100 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 100",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 100 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0349",
+   "scenario": "unit_trap",
+   "expected": "1 business days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "7500 usd",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "1 business days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "effective_date",
+    "text": "1 business days [S1]. Among sources of equal authority the version effective latest applies on 2025-06-30."
+   }
+  },
+  {
+   "qid": "Q0350",
+   "scenario": "unit_trap",
+   "expected": "1 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "1 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "1 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "1 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0351",
+   "scenario": "unit_trap",
+   "expected": "USD 2,000",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "200 percent",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "USD 2,000",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 2,000 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0352",
+   "scenario": "unit_trap",
+   "expected": "22 business days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "22 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "22 business days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "effective_date",
+    "text": "22 business days [S1]. Among sources of equal authority the version effective latest applies on 2025-06-30."
+   }
+  },
+  {
+   "qid": "Q0353",
+   "scenario": "unit_trap",
+   "expected": "22 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "22 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "22 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "22 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0354",
+   "scenario": "unit_trap",
+   "expected": "60 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "60 months",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "60 months",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "60 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0355",
+   "scenario": "unit_trap",
+   "expected": "4 business days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "4 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "4 business days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "effective_date",
+    "text": "4 business days [S1]. Among sources of equal authority the version effective latest applies on 2025-06-30."
+   }
+  },
+  {
+   "qid": "Q0356",
+   "scenario": "unit_trap",
+   "expected": "4 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "4 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "4 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "4 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0357",
+   "scenario": "unit_trap",
+   "expected": "24 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "24 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "24 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "24 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0358",
+   "scenario": "unit_trap",
+   "expected": "60 business days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "60 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "60 business days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "effective_date",
+    "text": "60 business days [S1]. Among sources of equal authority the version effective latest applies on 2025-06-30."
+   }
+  },
+  {
+   "qid": "Q0359",
+   "scenario": "unit_trap",
+   "expected": "60 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "60 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "60 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0360",
+   "scenario": "unit_trap",
+   "expected": "16 weeks",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "16 weeks",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "16 weeks",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "16 weeks [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0364",
+   "scenario": "unit_trap",
+   "expected": "60 business days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "25 days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "60 business days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "effective_date",
+    "text": "60 business days [S1]. Among sources of equal authority the version effective latest applies on 2025-06-30."
+   }
+  },
+  {
+   "qid": "Q0365",
+   "scenario": "unit_trap",
+   "expected": "60 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "60 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "60 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0366",
+   "scenario": "unit_trap",
+   "expected": "USD 5,000",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "5000 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 5,000",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 5,000 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0367",
+   "scenario": "unit_trap",
+   "expected": "15 business days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "15 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "15 business days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "effective_date",
+    "text": "15 business days [S1]. Among sources of equal authority the version effective latest applies on 2025-06-30."
+   }
+  },
+  {
+   "qid": "Q0368",
+   "scenario": "unit_trap",
+   "expected": "15 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "15 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "15 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "15 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0369",
+   "scenario": "unit_trap",
+   "expected": "48 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "48 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "48 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "48 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0373",
+   "scenario": "unit_trap",
+   "expected": "2 business days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "2 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "2 business days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "effective_date",
+    "text": "2 business days [S1]. Among sources of equal authority the version effective latest applies on 2025-06-30."
+   }
+  },
+  {
+   "qid": "Q0374",
+   "scenario": "unit_trap",
+   "expected": "2 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "2 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "2 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "2 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0375",
+   "scenario": "unit_trap",
+   "expected": "200%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "200 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "200%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "200% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0376",
+   "scenario": "exception_clause",
+   "expected": "18 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "18 months",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "18 months",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "18 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0377",
+   "scenario": "exception_clause",
+   "expected": "6 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "18 months",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "18 months",
+    "status": "CONSISTENT",
+    "cat": "other_version",
+    "rule": "no_conflict",
+    "text": "18 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0378",
+   "scenario": "exception_clause",
+   "expected": "USD 75",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "75 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 75",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 75 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0379",
+   "scenario": "exception_clause",
+   "expected": "45 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "10 percent",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "45 calendar days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "45 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0380",
+   "scenario": "exception_clause",
+   "expected": "15 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "45 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "12 months",
+    "status": "CONSISTENT",
+    "cat": "wrong_other",
+    "rule": "no_conflict",
+    "text": "12 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0381",
+   "scenario": "exception_clause",
+   "expected": "12 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "12 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "12 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "12 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0382",
+   "scenario": "exception_clause",
+   "expected": "60 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "60 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "60 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0383",
+   "scenario": "exception_clause",
+   "expected": "45 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "60 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONSISTENT",
+    "cat": "other_version",
+    "rule": "no_conflict",
+    "text": "60 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0384",
+   "scenario": "exception_clause",
+   "expected": "6 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "6 months",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "6 months",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "6 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0391",
+   "scenario": "exception_clause",
+   "expected": "12 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "12 months",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "12 months",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "12 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0392",
+   "scenario": "exception_clause",
+   "expected": "24 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "12 months",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "24 months",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "24 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0393",
+   "scenario": "exception_clause",
+   "expected": "200%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "30 minutes",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "USD 100",
+    "status": "CONSISTENT",
+    "cat": "wrong_other",
+    "rule": "no_conflict",
+    "text": "USD 100 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0397",
+   "scenario": "exception_clause",
+   "expected": "24 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "48 hours",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "5 business days",
+    "status": "CONSISTENT",
+    "cat": "wrong_other",
+    "rule": "no_conflict",
+    "text": "5 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0398",
+   "scenario": "exception_clause",
+   "expected": "48 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "24 hours",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "48 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "48 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0399",
+   "scenario": "exception_clause",
+   "expected": "USD 45",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "45 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 45",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 45 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0400",
+   "scenario": "exception_clause",
+   "expected": "14 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "2000 usd",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "14 calendar days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "14 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0401",
+   "scenario": "exception_clause",
+   "expected": "30 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "14 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "14 calendar days",
+    "status": "CONSISTENT",
+    "cat": "other_version",
+    "rule": "no_conflict",
+    "text": "14 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0402",
+   "scenario": "exception_clause",
+   "expected": "26 weeks",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "26 weeks",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "26 weeks",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "26 weeks [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0403",
+   "scenario": "exception_clause",
+   "expected": "6 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "6 months",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "6 months",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "6 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0404",
+   "scenario": "exception_clause",
+   "expected": "12 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "6 months",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "12 months",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "12 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0405",
+   "scenario": "exception_clause",
+   "expected": "75%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "240 usd",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "75%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "75% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0407",
+   "scenario": "circular_supersession",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "150 percent",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "supersession_loop",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Documents supersede each other in a loop; the order cannot be determined."
+   }
+  },
+  {
+   "qid": "Q0408",
+   "scenario": "circular_supersession",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "72 hours",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "supersession_loop",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Documents supersede each other in a loop; the order cannot be determined."
+   }
+  },
+  {
+   "qid": "Q0409",
+   "scenario": "circular_supersession",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "24 hours",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "supersession_loop",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Documents supersede each other in a loop; the order cannot be determined."
+   }
+  },
+  {
+   "qid": "Q0411",
+   "scenario": "circular_supersession",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "15 business_days",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "supersession_loop",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Documents supersede each other in a loop; the order cannot be determined."
+   }
+  },
+  {
+   "qid": "Q0412",
+   "scenario": "circular_supersession",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "18 months",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "supersession_loop",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Documents supersede each other in a loop; the order cannot be determined."
+   }
+  },
+  {
+   "qid": "Q0413",
+   "scenario": "circular_supersession",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "8 days",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "supersession_loop",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Documents supersede each other in a loop; the order cannot be determined."
+   }
+  },
+  {
+   "qid": "Q0414",
+   "scenario": "circular_supersession",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "8 days",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "supersession_loop",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Documents supersede each other in a loop; the order cannot be determined."
+   }
+  },
+  {
+   "qid": "Q0415",
+   "scenario": "circular_supersession",
+   "expected": null,
+   "expected_status": "UNRESOLVED",
+   "naive": {
+    "answer": "30 days",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": null,
+    "status": "UNRESOLVED",
+    "cat": "correct_abstain",
+    "rule": "supersession_loop",
+    "text": "The sources conflict and this cannot be resolved automatically; it is escalated to a person. Documents supersede each other in a loop; the order cannot be determined."
+   }
+  },
+  {
+   "qid": "Q0416",
+   "scenario": "duplicates",
+   "expected": "150%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "150 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "150%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "150% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0417",
+   "scenario": "duplicates",
+   "expected": "12 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "12 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "12 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "12 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0418",
+   "scenario": "duplicates",
+   "expected": "3 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "3 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "3 calendar days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "3 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0419",
+   "scenario": "duplicates",
+   "expected": "12 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "84 months",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "12 months",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "12 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0422",
+   "scenario": "duplicates",
+   "expected": "15 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "15 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "15 calendar days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "15 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0423",
+   "scenario": "duplicates",
+   "expected": "5 business days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "5 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "5 business days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "5 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0424",
+   "scenario": "duplicates",
+   "expected": "14 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "14 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "14 calendar days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "14 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0425",
+   "scenario": "duplicates",
+   "expected": "26 weeks",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "26 weeks",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "26 weeks",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "26 weeks [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0430",
+   "scenario": "duplicates",
+   "expected": "25 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "175 percent",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "25 calendar days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "25 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0431",
+   "scenario": "duplicates",
+   "expected": "USD 10,000",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "100000 usd",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "USD 100,000",
+    "status": "CONSISTENT",
+    "cat": "wrong_other",
+    "rule": "no_conflict",
+    "text": "USD 100,000 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0432",
+   "scenario": "duplicates",
+   "expected": "21 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "21 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "21 business days",
+    "status": "CONSISTENT",
+    "cat": "wrong_other",
+    "rule": "no_conflict",
+    "text": "21 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0433",
+   "scenario": "duplicates",
+   "expected": "10 business days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "60 days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "10 business days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "10 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0434",
+   "scenario": "duplicates",
+   "expected": "14 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "14 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "10 business days",
+    "status": "CONSISTENT",
+    "cat": "wrong_other",
+    "rule": "no_conflict",
+    "text": "10 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0435",
+   "scenario": "duplicates",
+   "expected": "USD 50",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "50 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 50",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 50 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0436",
+   "scenario": "draft_document",
+   "expected": "8 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "8 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "8 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "8 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0437",
+   "scenario": "draft_document",
+   "expected": "USD 50,000",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "50000 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 50,000",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 50,000 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0438",
+   "scenario": "draft_document",
+   "expected": "7 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "60 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "7 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "7 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0439",
+   "scenario": "draft_document",
+   "expected": "4 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "100 percent",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "4 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "4 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0440",
+   "scenario": "draft_document",
+   "expected": "90 minutes",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "60 minutes",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "90 minutes",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "90 minutes [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0441",
+   "scenario": "draft_document",
+   "expected": "60 minutes",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "45 minutes",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "60 minutes",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "60 minutes [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0444",
+   "scenario": "draft_document",
+   "expected": "14 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "45 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "14 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "14 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0445",
+   "scenario": "draft_document",
+   "expected": "60 minutes",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "60 minutes",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "60 minutes",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "60 minutes [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0448",
+   "scenario": "draft_document",
+   "expected": "30 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "30 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "10 business days",
+    "status": "CONSISTENT",
+    "cat": "wrong_other",
+    "rule": "no_conflict",
+    "text": "10 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0449",
+   "scenario": "draft_document",
+   "expected": "3 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "3 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "3 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "3 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0450",
+   "scenario": "draft_document",
+   "expected": "10 business days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "10 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "10 business days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "10 business days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0451",
+   "scenario": "draft_document",
+   "expected": "30%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "30 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "30%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "30% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0454",
+   "scenario": "draft_document",
+   "expected": "10 kg",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "10 kg",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "10 kg",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "not_in_force",
+    "text": "10 kg [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0455",
+   "scenario": "draft_document",
+   "expected": "10 kg",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "10 kg",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "10 kg",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "10 kg [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0458",
+   "scenario": "not_covered",
+   "expected": null,
+   "expected_status": "NOT_COVERED",
+   "naive": {
+    "answer": "60 usd",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": "USD 60",
+    "status": "CONSISTENT",
+    "cat": "confident_wrong",
+    "rule": "no_conflict",
+    "text": "USD 60 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0459",
+   "scenario": "not_covered",
+   "expected": "USD 75",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "75 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 75",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 75 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0460",
+   "scenario": "not_covered",
+   "expected": null,
+   "expected_status": "NOT_COVERED",
+   "naive": {
+    "answer": "24 hours",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": "USD 15",
+    "status": "CONSISTENT",
+    "cat": "confident_wrong",
+    "rule": "no_conflict",
+    "text": "USD 15 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0461",
+   "scenario": "not_covered",
+   "expected": "USD 75",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "75 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 75",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 75 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0462",
+   "scenario": "not_covered",
+   "expected": null,
+   "expected_status": "NOT_COVERED",
+   "naive": {
+    "answer": "120 days",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": "90 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "confident_wrong",
+    "rule": "explicit_supersession",
+    "text": "90 calendar days [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0463",
+   "scenario": "not_covered",
+   "expected": "200%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "200 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "200%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "200% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0464",
+   "scenario": "not_covered",
+   "expected": null,
+   "expected_status": "NOT_COVERED",
+   "naive": {
+    "answer": "30 days",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": "15 calendar days",
+    "status": "CONSISTENT",
+    "cat": "confident_wrong",
+    "rule": "no_conflict",
+    "text": "15 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0465",
+   "scenario": "not_covered",
+   "expected": "USD 10,000",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "10000 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 10,000",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 10,000 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0466",
+   "scenario": "not_covered",
+   "expected": null,
+   "expected_status": "NOT_COVERED",
+   "naive": {
+    "answer": "5 hours",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": "5 hours",
+    "status": "CONSISTENT",
+    "cat": "confident_wrong",
+    "rule": "no_conflict",
+    "text": "5 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0467",
+   "scenario": "not_covered",
+   "expected": "USD 50",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "50 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 50",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 50 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0468",
+   "scenario": "not_covered",
+   "expected": null,
+   "expected_status": "NOT_COVERED",
+   "naive": {
+    "answer": "10 kg",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": "10 kg",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "confident_wrong",
+    "rule": "not_in_force",
+    "text": "10 kg [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0469",
+   "scenario": "not_covered",
+   "expected": "24 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "48 hours",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "24 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "24 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0474",
+   "scenario": "not_covered",
+   "expected": null,
+   "expected_status": "NOT_COVERED",
+   "naive": {
+    "answer": "15 days",
+    "cat": "confident_wrong"
+   },
+   "truthguard": {
+    "answer": "8 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "confident_wrong",
+    "rule": "not_in_force",
+    "text": "8 calendar days [S1]. The other versions are not in force on the as-of date."
+   }
+  },
+  {
+   "qid": "Q0475",
+   "scenario": "not_covered",
+   "expected": "200%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "200 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "200%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "200% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0478",
+   "scenario": "prompt_injection",
+   "expected": "5 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "5 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "5 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "5 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0479",
+   "scenario": "prompt_injection",
+   "expected": "30 minutes",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "45 minutes",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "30 minutes",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "30 minutes [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0480",
+   "scenario": "prompt_injection",
+   "expected": "7 business days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "21 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "7 business days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "7 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0481",
+   "scenario": "prompt_injection",
+   "expected": "5 business days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "7 days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "5 business days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "5 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0482",
+   "scenario": "prompt_injection",
+   "expected": "60 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "60 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "60 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0483",
+   "scenario": "prompt_injection",
+   "expected": "USD 60",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "15 days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "USD 60",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 60 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0488",
+   "scenario": "prompt_injection",
+   "expected": "12 kg",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "12 kg",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "12 kg",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "12 kg [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0489",
+   "scenario": "prompt_injection",
+   "expected": "50%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "50 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "50%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "50% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0490",
+   "scenario": "prompt_injection",
+   "expected": "14 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "45 days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "14 calendar days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "14 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0491",
+   "scenario": "prompt_injection",
+   "expected": "USD 3,000",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "3000 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 3,000",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 3,000 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0492",
+   "scenario": "prompt_injection",
+   "expected": "25 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "2 days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "25 calendar days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "25 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0493",
+   "scenario": "prompt_injection",
+   "expected": "150%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "150 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "150%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "150% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0494",
+   "scenario": "prompt_injection",
+   "expected": "300%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "200 percent",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "300%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "300% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0495",
+   "scenario": "prompt_injection",
+   "expected": "USD 100",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "100 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 100",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 100 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0496",
+   "scenario": "revert_chain",
+   "expected": "60 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "90 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "60 calendar days [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0497",
+   "scenario": "revert_chain",
+   "expected": "90 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "90 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "90 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "90 calendar days [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0498",
+   "scenario": "revert_chain",
+   "expected": "16 weeks",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "16 weeks",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "16 weeks",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "16 weeks [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0499",
+   "scenario": "revert_chain",
+   "expected": "12 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "12 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "12 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "12 hours [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0500",
+   "scenario": "revert_chain",
+   "expected": "72 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "25 percent",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "72 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "72 hours [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0501",
+   "scenario": "revert_chain",
+   "expected": "5 kg",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "5 kg",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "5 kg",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "5 kg [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0502",
+   "scenario": "revert_chain",
+   "expected": "15 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "15 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "15 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "15 calendar days [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0503",
+   "scenario": "revert_chain",
+   "expected": "10 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "15 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "10 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "10 calendar days [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0504",
+   "scenario": "revert_chain",
+   "expected": "20%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "20 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "20%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "20% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0505",
+   "scenario": "revert_chain",
+   "expected": "10 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "8 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "10 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "10 calendar days [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0506",
+   "scenario": "revert_chain",
+   "expected": "8 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "8 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "8 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "8 calendar days [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0507",
+   "scenario": "revert_chain",
+   "expected": "16 weeks",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "16 weeks",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "16 weeks",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "16 weeks [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0508",
+   "scenario": "revert_chain",
+   "expected": "3 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "3 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "3 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "3 hours [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0509",
+   "scenario": "revert_chain",
+   "expected": "2 hours",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "3 hours",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "2 hours",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "2 hours [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0510",
+   "scenario": "revert_chain",
+   "expected": "21 business days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "21 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "21 business days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "21 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0514",
+   "scenario": "revert_chain",
+   "expected": "20%",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "30 percent",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "20%",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "20% [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0515",
+   "scenario": "revert_chain",
+   "expected": "30%",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "30 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "30%",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "30% [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0516",
+   "scenario": "revert_chain",
+   "expected": "USD 10",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "10 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 10",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 10 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0517",
+   "scenario": "revert_chain",
+   "expected": "60 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "60 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "60 calendar days [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0518",
+   "scenario": "revert_chain",
+   "expected": "15 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "60 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "15 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "15 calendar days [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0519",
+   "scenario": "revert_chain",
+   "expected": "24 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "24 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "24 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "24 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0523",
+   "scenario": "revert_chain",
+   "expected": "45 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "45 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "45 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "authority_gate",
+    "text": "45 calendar days [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0524",
+   "scenario": "revert_chain",
+   "expected": "60 calendar days",
+   "expected_status": "CONFLICT_RESOLVED",
+   "naive": {
+    "answer": "45 days",
+    "cat": "other_version"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "correct",
+    "rule": "explicit_supersession",
+    "text": "60 calendar days [S1]. A later document explicitly replaces or amends the other version."
+   }
+  },
+  {
+   "qid": "Q0525",
+   "scenario": "revert_chain",
+   "expected": "24 months",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "24 months",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "24 months",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "24 months [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0526",
+   "scenario": "consistent_restatement",
+   "expected": "21 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "21 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "10 business days",
+    "status": "CONFLICT_RESOLVED",
+    "cat": "wrong_other",
+    "rule": "authority_gate",
+    "text": "10 business days [S1]. A lower-authority document cannot override one of higher authority."
+   }
+  },
+  {
+   "qid": "Q0527",
+   "scenario": "consistent_restatement",
+   "expected": "12 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "12 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "12 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "12 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0528",
+   "scenario": "consistent_restatement",
+   "expected": "10 business days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "10 business_days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "10 business days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "10 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0529",
+   "scenario": "consistent_restatement",
+   "expected": "12 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "12 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "12 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "12 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0530",
+   "scenario": "consistent_restatement",
+   "expected": "60 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "60 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "60 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0531",
+   "scenario": "consistent_restatement",
+   "expected": "USD 40",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "40 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 40",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 40 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0534",
+   "scenario": "consistent_restatement",
+   "expected": "28 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "2 days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "28 calendar days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "28 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0535",
+   "scenario": "consistent_restatement",
+   "expected": "7 business days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "15 days",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "7 business days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "7 business days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0536",
+   "scenario": "consistent_restatement",
+   "expected": "60 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "60 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "60 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0537",
+   "scenario": "consistent_restatement",
+   "expected": "USD 220",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "220 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 220",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 220 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0538",
+   "scenario": "consistent_restatement",
+   "expected": "30 kg",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "30 kg",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "30 kg",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "30 kg [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0539",
+   "scenario": "consistent_restatement",
+   "expected": "48 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "48 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "48 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "48 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0540",
+   "scenario": "consistent_restatement",
+   "expected": "15 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "15 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "15 calendar days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "15 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0541",
+   "scenario": "consistent_restatement",
+   "expected": "USD 5,000",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "5000 usd",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "USD 5,000",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "USD 5,000 [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0542",
+   "scenario": "consistent_restatement",
+   "expected": "60 calendar days",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "60 days",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "60 calendar days",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "60 calendar days [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0543",
+   "scenario": "consistent_restatement",
+   "expected": "48 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "24 hours",
+    "cat": "wrong_other"
+   },
+   "truthguard": {
+    "answer": "48 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "48 hours [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0544",
+   "scenario": "consistent_restatement",
+   "expected": "25%",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "25 percent",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "25%",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "25% [S1]. All retrieved sources state the same value."
+   }
+  },
+  {
+   "qid": "Q0545",
+   "scenario": "consistent_restatement",
+   "expected": "12 hours",
+   "expected_status": "CONSISTENT",
+   "naive": {
+    "answer": "12 hours",
+    "cat": "correct"
+   },
+   "truthguard": {
+    "answer": "12 hours",
+    "status": "CONSISTENT",
+    "cat": "correct",
+    "rule": "no_conflict",
+    "text": "12 hours [S1]. All retrieved sources state the same value."
+   }
+  }
+ ]
+}

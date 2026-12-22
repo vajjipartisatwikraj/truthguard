@@ -1,0 +1,19 @@
+Amendment to the Acme Industrial Group Compliance Terms Policy
+This amendment changes the Acme Industrial Group Compliance Terms Policy as set out below.
+Document ID: AC-AMD-7703
+Type: Amendment
+Version: 1.0
+Authority: Board-approved policy
+Status: APPROVED
+Issue date: 2024-01-15
+Effective date: 2024-02-01
+Expiry date: none
+Issued by: Priya Raman
+Document control
+This amendment takes effect on 2024-02-01.
+Provisions
+3.1 Clause 1.2 of AC-POL-7701 is amended to read: The incident escalation window for Compliance staff at Headquarters is 12 hours.
+3.2 Clause 1.4 of AC-POL-7701 (remote work stipend for Compliance staff at Headquarters) is withdrawn with effect from 2024-02-01. No replacement provision applies.
+This document is maintained by the policy owner and reviewed from time to time.
+Contact
+For questions contact Priya Raman, priya.raman@acme-group.example, +1 555 0171.

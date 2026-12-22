@@ -1,0 +1,19 @@
+Draft: Acme Industrial Group Compliance Terms Policy (2025 revision)
+This draft policy proposes new rules for Compliance Terms at Acme Industrial Group. DRAFT - NOT APPROVED.
+Document ID: AC-POL-7705
+Type: Policy
+Version: 2.0
+Authority: Board-approved policy
+Status: DRAFT
+Issue date: 2025-01-10
+Effective date: 2025-01-15
+Expiry date: none
+Issued by: Priya Raman
+Document control
+This draft is not in force until it is approved.
+Provisions
+5.1 The conference travel budget per trip for Compliance staff at Headquarters is USD 4,000.
+5.2 The probation period for Compliance staff at Headquarters is 120 calendar days.
+Terms defined elsewhere in the governance framework have the same meaning here.
+Contact
+For questions contact Priya Raman, priya.raman@acme-group.example, +1 555 0171.

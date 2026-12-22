@@ -1,0 +1,1232 @@
+{
+ "split": "all",
+ "scope": {
+  "canonical_docs": 420,
+  "by_format": {
+   "pdf": 192,
+   "docx": 138,
+   "txt": 48,
+   "scan_pdf": 42
+  },
+  "by_doc_type": {
+   "AMENDMENT": 20,
+   "CIRCULAR": 50,
+   "POLICY": 320,
+   "FAQ": 30
+  },
+  "header_present": 280,
+  "header_stripped": 140,
+  "undated": 10,
+  "with_tables": 64,
+  "with_injection": 10,
+  "cases": 220,
+  "scenarios": 22
+ },
+ "parse": {
+  "pdf": {
+   "n": 192,
+   "token_f1": {
+    "n": 192,
+    "mean": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "p05": 1.0,
+    "p95": 1.0,
+    "max": 1.0
+   },
+   "cer": {
+    "n": 192,
+    "mean": 0.0008,
+    "median": 0.0,
+    "min": 0.0,
+    "p05": 0.0,
+    "p95": 0.0055,
+    "max": 0.0065
+   },
+   "wer": {
+    "n": 192,
+    "mean": 0.0027,
+    "median": 0.0,
+    "min": 0.0,
+    "p05": 0.0,
+    "p95": 0.0175,
+    "max": 0.02
+   },
+   "exact_match_rate": 0.8438
+  },
+  "docx": {
+   "n": 138,
+   "token_f1": {
+    "n": 138,
+    "mean": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "p05": 1.0,
+    "p95": 1.0,
+    "max": 1.0
+   },
+   "cer": {
+    "n": 138,
+    "mean": 0.0009,
+    "median": 0.0,
+    "min": 0.0,
+    "p05": 0.0,
+    "p95": 0.0059,
+    "max": 0.0066
+   },
+   "wer": {
+    "n": 138,
+    "mean": 0.0027,
+    "median": 0.0,
+    "min": 0.0,
+    "p05": 0.0,
+    "p95": 0.0191,
+    "max": 0.0211
+   },
+   "exact_match_rate": 0.8478
+  },
+  "txt": {
+   "n": 48,
+   "token_f1": {
+    "n": 48,
+    "mean": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "p05": 1.0,
+    "p95": 1.0,
+    "max": 1.0
+   },
+   "cer": {
+    "n": 48,
+    "mean": 0.0008,
+    "median": 0.0,
+    "min": 0.0,
+    "p05": 0.0,
+    "p95": 0.0052,
+    "max": 0.006
+   },
+   "wer": {
+    "n": 48,
+    "mean": 0.0024,
+    "median": 0.0,
+    "min": 0.0,
+    "p05": 0.0,
+    "p95": 0.0165,
+    "max": 0.0191
+   },
+   "exact_match_rate": 0.8542
+  },
+  "scan_pdf": {
+   "n": 42,
+   "token_f1": {
+    "n": 42,
+    "mean": 0.9994,
+    "median": 1.0,
+    "min": 0.9874,
+    "p05": 0.9905,
+    "p95": 1.0,
+    "max": 1.0
+   },
+   "cer": {
+    "n": 42,
+    "mean": 0.001,
+    "median": 0.0,
+    "min": 0.0,
+    "p05": 0.0,
+    "p95": 0.0059,
+    "max": 0.0115
+   },
+   "wer": {
+    "n": 42,
+    "mean": 0.0037,
+    "median": 0.0,
+    "min": 0.0,
+    "p05": 0.0,
+    "p95": 0.0189,
+    "max": 0.0207
+   },
+   "exact_match_rate": 0.7857
+  }
+ },
+ "parse_worst5": [
+  {
+   "token_f1": 0.9874,
+   "cer": 0.0013,
+   "file": "scan_86533.pdf",
+   "fmt": "scan_pdf"
+  },
+  {
+   "token_f1": 0.9905,
+   "cer": 0.001,
+   "file": "NW-POL-6083_Northwind-Airlines-Customer-Service-Char.pdf",
+   "fmt": "scan_pdf"
+  },
+  {
+   "token_f1": 0.9948,
+   "cer": 0.0115,
+   "file": "AC-POL-3538_Acme-Industrial-Group-Remuneration-and-B.pdf",
+   "fmt": "scan_pdf"
+  },
+  {
+   "token_f1": 1.0,
+   "cer": 0.0,
+   "file": "AC-AMD-1828_Amendment-to-the-Acme-Industrial-Group-R.pdf",
+   "fmt": "pdf"
+  },
+  {
+   "token_f1": 1.0,
+   "cer": 0.0,
+   "file": "AC-AMD-1897_Amendment-to-the-Acme-Industrial-Group-P.pdf",
+   "fmt": "pdf"
+  }
+ ],
+ "ocr_confidence_calibration": [
+  {
+   "bucket": "<0.90",
+   "docs": 1,
+   "mean_token_f1": 0.9948
+  },
+  {
+   "bucket": "0.90-0.95",
+   "docs": 1,
+   "mean_token_f1": 1.0
+  },
+  {
+   "bucket": "0.95-0.98",
+   "docs": 0,
+   "mean_token_f1": null
+  },
+  {
+   "bucket": ">=0.98",
+   "docs": 40,
+   "mean_token_f1": 0.9994
+  }
+ ],
+ "chunking": {
+  "overall": {
+   "docs": 420,
+   "clauses_expected": 965,
+   "clauses_found": 965,
+   "clause": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 965,
+    "fp": 0,
+    "fn": 0
+   },
+   "value_accuracy": 1.0
+  },
+  "by_format": {
+   "pdf": {
+    "docs": 192,
+    "clauses_expected": 434,
+    "clauses_found": 434,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 434,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "docx": {
+    "docs": 138,
+    "clauses_expected": 328,
+    "clauses_found": 328,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 328,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "txt": {
+    "docs": 48,
+    "clauses_expected": 108,
+    "clauses_found": 108,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 108,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "scan_pdf": {
+    "docs": 42,
+    "clauses_expected": 95,
+    "clauses_found": 95,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 95,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   }
+  },
+  "by_scenario": {
+   "circular_supersession": {
+    "docs": 20,
+    "clauses_expected": 20,
+    "clauses_found": 20,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 20,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "circular_vs_policy": {
+    "docs": 20,
+    "clauses_expected": 40,
+    "clauses_found": 40,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 40,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "consistent_restatement": {
+    "docs": 30,
+    "clauses_expected": 50,
+    "clauses_found": 50,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 50,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "draft_document": {
+    "docs": 20,
+    "clauses_expected": 40,
+    "clauses_found": 40,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 40,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "duplicates": {
+    "docs": 10,
+    "clauses_expected": 30,
+    "clauses_found": 30,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 30,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "exception_clause": {
+    "docs": 10,
+    "clauses_expected": 30,
+    "clauses_found": 30,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 30,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "expired_promotion": {
+    "docs": 20,
+    "clauses_expected": 40,
+    "clauses_found": 40,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 40,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "explicit_link_over_authority": {
+    "docs": 20,
+    "clauses_expected": 40,
+    "clauses_found": 40,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 40,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "explicit_supersession": {
+    "docs": 20,
+    "clauses_expected": 60,
+    "clauses_found": 60,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 60,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "faq_vs_policy": {
+    "docs": 20,
+    "clauses_expected": 40,
+    "clauses_found": 40,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 40,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "future_effective": {
+    "docs": 20,
+    "clauses_expected": 60,
+    "clauses_found": 60,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 60,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "implicit_supersession": {
+    "docs": 20,
+    "clauses_expected": 60,
+    "clauses_found": 60,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 60,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "not_covered": {
+    "docs": 10,
+    "clauses_expected": 20,
+    "clauses_found": 20,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 20,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "partial_amendment": {
+    "docs": 20,
+    "clauses_expected": 40,
+    "clauses_found": 40,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 40,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "prompt_injection": {
+    "docs": 10,
+    "clauses_expected": 30,
+    "clauses_found": 30,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 30,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "retroactive_amendment": {
+    "docs": 20,
+    "clauses_expected": 40,
+    "clauses_found": 40,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 40,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "revert_chain": {
+    "docs": 40,
+    "clauses_expected": 100,
+    "clauses_found": 100,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 100,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "same_date_tie": {
+    "docs": 20,
+    "clauses_expected": 40,
+    "clauses_found": 40,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 40,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "scope_trap": {
+    "docs": 10,
+    "clauses_expected": 45,
+    "clauses_found": 45,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 45,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "unit_trap": {
+    "docs": 20,
+    "clauses_expected": 60,
+    "clauses_found": 60,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 60,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "unknown_date": {
+    "docs": 20,
+    "clauses_expected": 40,
+    "clauses_found": 40,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 40,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   },
+   "withdrawn_no_replacement": {
+    "docs": 20,
+    "clauses_expected": 40,
+    "clauses_found": 40,
+    "clause": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tp": 40,
+     "fp": 0,
+     "fn": 0
+    },
+    "value_accuracy": 1.0
+   }
+  },
+  "table_rows": {
+   "expected": 192,
+   "found": 192
+  },
+  "chunks_by_kind": {
+   "paragraph": 2213,
+   "clause": 965,
+   "table_row": 192
+  },
+  "clause_chars": {
+   "n": 965,
+   "mean": 97.7596,
+   "median": 97,
+   "min": 60,
+   "p05": 76,
+   "p95": 126,
+   "max": 178
+  },
+  "value_misses": []
+ },
+ "rule_extraction": {
+  "topic_subject_region_accuracy": 1.0,
+  "clauses_with_rule_key": 965,
+  "true_rule_keys": 645,
+  "split_keys": 0,
+  "collisions": 0,
+  "unparsed_clauses": 0,
+  "values_preserved_after_masking": 1.0
+ },
+ "metadata": {
+  "accuracy": {
+   "header": {
+    "title": {
+     "accuracy": 0.9964,
+     "n": 280
+    },
+    "doc_id": {
+     "accuracy": 1.0,
+     "n": 280
+    },
+    "doc_type": {
+     "accuracy": 1.0,
+     "n": 280
+    },
+    "version": {
+     "accuracy": 1.0,
+     "n": 280
+    },
+    "authority": {
+     "accuracy": 1.0,
+     "n": 280
+    },
+    "status": {
+     "accuracy": 1.0,
+     "n": 280
+    },
+    "issue_date": {
+     "accuracy": 1.0,
+     "n": 280
+    },
+    "effective_date": {
+     "accuracy": 1.0,
+     "n": 280
+    },
+    "expiry_date": {
+     "accuracy": 1.0,
+     "n": 280
+    }
+   },
+   "stripped": {
+    "title": {
+     "accuracy": 1.0,
+     "n": 140
+    },
+    "doc_type": {
+     "accuracy": 1.0,
+     "n": 140
+    },
+    "authority": {
+     "accuracy": 1.0,
+     "n": 140
+    },
+    "status": {
+     "accuracy": 1.0,
+     "n": 140
+    },
+    "effective_date": {
+     "accuracy": 1.0,
+     "n": 140
+    },
+    "expiry_date": {
+     "accuracy": 1.0,
+     "n": 140
+    }
+   }
+  },
+  "by_source": [
+   {
+    "field": "authority",
+    "source": "header",
+    "n": 280,
+    "accuracy": 1.0,
+    "mean_confidence": 0.95
+   },
+   {
+    "field": "authority",
+    "source": "inferred_from_doc_type",
+    "n": 140,
+    "accuracy": 1.0,
+    "mean_confidence": 0.7
+   },
+   {
+    "field": "doc_id",
+    "source": "header",
+    "n": 280,
+    "accuracy": 1.0,
+    "mean_confidence": 0.99
+   },
+   {
+    "field": "doc_type",
+    "source": "header",
+    "n": 280,
+    "accuracy": 1.0,
+    "mean_confidence": 0.99
+   },
+   {
+    "field": "doc_type",
+    "source": "title_pattern",
+    "n": 140,
+    "accuracy": 1.0,
+    "mean_confidence": 0.85
+   },
+   {
+    "field": "effective_date",
+    "source": "body_sentence",
+    "n": 131,
+    "accuracy": 1.0,
+    "mean_confidence": 0.949
+   },
+   {
+    "field": "effective_date",
+    "source": "header",
+    "n": 279,
+    "accuracy": 1.0,
+    "mean_confidence": 0.99
+   },
+   {
+    "field": "effective_date",
+    "source": "not_found",
+    "n": 10,
+    "accuracy": 1.0,
+    "mean_confidence": 0.0
+   },
+   {
+    "field": "expiry_date",
+    "source": "body_sentence",
+    "n": 4,
+    "accuracy": 1.0,
+    "mean_confidence": 0.9
+   },
+   {
+    "field": "expiry_date",
+    "source": "header",
+    "n": 280,
+    "accuracy": 1.0,
+    "mean_confidence": 0.99
+   },
+   {
+    "field": "expiry_date",
+    "source": "not_stated",
+    "n": 136,
+    "accuracy": 1.0,
+    "mean_confidence": 0.5
+   },
+   {
+    "field": "issue_date",
+    "source": "header",
+    "n": 280,
+    "accuracy": 1.0,
+    "mean_confidence": 0.99
+   },
+   {
+    "field": "status",
+    "source": "assumed_no_draft_marker",
+    "n": 137,
+    "accuracy": 1.0,
+    "mean_confidence": 0.6
+   },
+   {
+    "field": "status",
+    "source": "draft_marker",
+    "n": 3,
+    "accuracy": 1.0,
+    "mean_confidence": 0.9
+   },
+   {
+    "field": "status",
+    "source": "header",
+    "n": 280,
+    "accuracy": 1.0,
+    "mean_confidence": 0.99
+   },
+   {
+    "field": "title",
+    "source": "title_block",
+    "n": 420,
+    "accuracy": 0.9976,
+    "mean_confidence": 0.95
+   },
+   {
+    "field": "version",
+    "source": "header",
+    "n": 280,
+    "accuracy": 1.0,
+    "mean_confidence": 0.99
+   }
+  ],
+  "confidence_calibration": [
+   {
+    "bucket": "0.70<=conf<0.90",
+    "n": 280,
+    "accuracy": 1.0
+   },
+   {
+    "bucket": "conf<0.70",
+    "n": 283,
+    "accuracy": 1.0
+   },
+   {
+    "bucket": "conf>=0.90",
+    "n": 2797,
+    "accuracy": 0.9996
+   }
+  ],
+  "unrecoverable_fields_left_unknown": {
+   "doc_id": {
+    "left_unknown": 140,
+    "total": 140
+   },
+   "version": {
+    "left_unknown": 140,
+    "total": 140
+   },
+   "issue_date": {
+    "left_unknown": 140,
+    "total": 140
+   }
+  },
+  "errors": [
+   {
+    "file": "NW-POL-6083_Northwind-Airlines-Customer-Service-Char.pdf",
+    "field": "title",
+    "predicted": "Northwind Airlines Customer Service CharterPolicy",
+    "expected": "Northwind Airlines Customer Service Charter Policy"
+   }
+  ]
+ },
+ "links": {
+  "overall": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 100,
+   "fp": 0,
+   "fn": 0
+  },
+  "unresolved": 0,
+  "by_type": {
+   "amends": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 30,
+    "fp": 0,
+    "fn": 0
+   },
+   "replaces": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 50,
+    "fp": 0,
+    "fn": 0
+   },
+   "temporarily_overrides": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "withdraws": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   }
+  },
+  "by_target": {
+   "target_has_header": {
+    "gold": 67,
+    "found": 67,
+    "recall": 1.0
+   },
+   "target_header_stripped": {
+    "gold": 33,
+    "found": 33,
+    "recall": 1.0
+   }
+  },
+  "confidence_calibration": [
+   {
+    "bucket": "<0.70",
+    "links": 1,
+    "precision": 1.0
+   },
+   {
+    "bucket": "0.70-0.90",
+    "links": 32,
+    "precision": 1.0
+   },
+   {
+    "bucket": ">=0.90",
+    "links": 67,
+    "precision": 1.0
+   }
+  ],
+  "by_scenario_recall": {
+   "circular_supersession": {
+    "found": 20,
+    "gold": 20
+   },
+   "expired_promotion": {
+    "found": 10,
+    "gold": 10
+   },
+   "explicit_link_over_authority": {
+    "found": 10,
+    "gold": 10
+   },
+   "explicit_supersession": {
+    "found": 10,
+    "gold": 10
+   },
+   "partial_amendment": {
+    "found": 10,
+    "gold": 10
+   },
+   "retroactive_amendment": {
+    "found": 10,
+    "gold": 10
+   },
+   "revert_chain": {
+    "found": 20,
+    "gold": 20
+   },
+   "withdrawn_no_replacement": {
+    "found": 10,
+    "gold": 10
+   }
+  },
+  "misses": [],
+  "false_positives": [],
+  "inferred_edges_in_store": 30
+ },
+ "pii": {
+  "name": {
+   "values": 420,
+   "leaked": 0,
+   "masked_rate": 1.0
+  },
+  "email": {
+   "values": 420,
+   "leaked": 0,
+   "masked_rate": 1.0
+  },
+  "phone": {
+   "values": 420,
+   "leaked": 0,
+   "masked_rate": 1.0
+  },
+  "vault_entries": 2518
+ },
+ "review_flags": {
+  "missing_effective_date": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 10,
+   "fp": 0,
+   "fn": 0
+  },
+  "possible_prompt_injection": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 10,
+   "fp": 0,
+   "fn": 0
+  },
+  "supersession_cycle": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 20,
+   "fp": 0,
+   "fn": 0
+  }
+ },
+ "review_queue_counts": {
+  "low_ocr_confidence": 1,
+  "missing_effective_date": 10,
+  "possible_prompt_injection": 10,
+  "supersession_cycle": 20
+ },
+ "by_scenario": {
+  "circular_supersession": {
+   "sid": "S16",
+   "docs": 20,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": 1.0
+  },
+  "circular_vs_policy": {
+   "sid": "S06",
+   "docs": 20,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": null
+  },
+  "consistent_restatement": {
+   "sid": "S22",
+   "docs": 30,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": null
+  },
+  "draft_document": {
+   "sid": "S18",
+   "docs": 20,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": null
+  },
+  "duplicates": {
+   "sid": "S17",
+   "docs": 10,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": null
+  },
+  "exception_clause": {
+   "sid": "S15",
+   "docs": 10,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": null
+  },
+  "expired_promotion": {
+   "sid": "S13",
+   "docs": 20,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": 1.0
+  },
+  "explicit_link_over_authority": {
+   "sid": "S07",
+   "docs": 20,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": 1.0
+  },
+  "explicit_supersession": {
+   "sid": "S01",
+   "docs": 20,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": 1.0
+  },
+  "faq_vs_policy": {
+   "sid": "S05",
+   "docs": 20,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": null
+  },
+  "future_effective": {
+   "sid": "S11",
+   "docs": 20,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": null
+  },
+  "implicit_supersession": {
+   "sid": "S02",
+   "docs": 20,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": null
+  },
+  "not_covered": {
+   "sid": "S19",
+   "docs": 10,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": null
+  },
+  "partial_amendment": {
+   "sid": "S03",
+   "docs": 20,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": 1.0
+  },
+  "prompt_injection": {
+   "sid": "S20",
+   "docs": 10,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": null
+  },
+  "retroactive_amendment": {
+   "sid": "S12",
+   "docs": 20,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": 1.0
+  },
+  "revert_chain": {
+   "sid": "S21",
+   "docs": 40,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": 1.0
+  },
+  "same_date_tie": {
+   "sid": "S08",
+   "docs": 20,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": null
+  },
+  "scope_trap": {
+   "sid": "S10",
+   "docs": 10,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": null
+  },
+  "unit_trap": {
+   "sid": "S14",
+   "docs": 20,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": null
+  },
+  "unknown_date": {
+   "sid": "S09",
+   "docs": 20,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": null
+  },
+  "withdrawn_no_replacement": {
+   "sid": "S04",
+   "docs": 20,
+   "clause_recall": 1.0,
+   "value_accuracy": 1.0,
+   "effective_date_accuracy": 1.0,
+   "doc_type_accuracy": 1.0,
+   "link_recall": 1.0
+  }
+ },
+ "dedup": {
+  "exact_duplicates_expected": 10,
+  "exact_duplicates_found": 10,
+  "format_variants_expected": 10,
+  "format_variants_found": 10,
+  "truth_docs": 420,
+  "canonical_docs_ingested": 420
+ },
+ "store_consistency": {
+  "sqlite_chunks": 3370,
+  "fts_rows": 3370,
+  "qdrant_points": 3370,
+  "chunk_ids_identical_sqlite_vs_qdrant": true,
+  "graph_nodes": 420,
+  "canonical_docs": 420
+ },
+ "review_queue_total": {
+  "low_ocr_confidence": 1,
+  "missing_effective_date": 10,
+  "possible_prompt_injection": 10,
+  "supersession_cycle": 20
+ },
+ "ocr_events": {
+  "gemma_transcribed": 1,
+  "line_reread": 9
+ }
+}

@@ -1,0 +1,243 @@
+{
+ "split": "dev",
+ "canonical_docs_scored": 122,
+ "dedup": {
+  "exact_duplicates_expected": 10,
+  "exact_duplicates_found": 10,
+  "format_variants_expected": 10,
+  "format_variants_found": 10,
+  "truth_docs": 420,
+  "canonical_docs_ingested": 420
+ },
+ "parse_token_f1": {
+  "pdf": {
+   "n": 50,
+   "mean": 1.0,
+   "min": 1.0
+  },
+  "docx": {
+   "n": 40,
+   "mean": 1.0,
+   "min": 1.0
+  },
+  "txt": {
+   "n": 19,
+   "mean": 1.0,
+   "min": 1.0
+  },
+  "scan_pdf": {
+   "n": 13,
+   "mean": 1.0,
+   "min": 1.0
+  }
+ },
+ "parse_worst5": [
+  {
+   "f1": 1.0,
+   "file": "AC-AMD-2816_Amendment-to-the-Acme-Industrial-Group-R.pdf",
+   "fmt": "pdf"
+  },
+  {
+   "f1": 1.0,
+   "file": "AC-AMD-4612_Amendment-to-the-Acme-Industrial-Group-L.docx",
+   "fmt": "docx"
+  },
+  {
+   "f1": 1.0,
+   "file": "AC-AMD-8242_Amendment-to-the-Acme-Industrial-Group-E.txt",
+   "fmt": "txt"
+  },
+  {
+   "f1": 1.0,
+   "file": "AC-CIR-1126_Circular-Leave-and-Absence-operational-u.txt",
+   "fmt": "txt"
+  },
+  {
+   "f1": 1.0,
+   "file": "AC-CIR-2624_Circular-Remuneration-and-Benefits-opera.pdf",
+   "fmt": "pdf"
+  }
+ ],
+ "chunking": {
+  "clauses": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 285,
+   "fp": 0,
+   "fn": 0
+  },
+  "clause_value_accuracy": 1.0,
+  "table_rows_expected": 54,
+  "table_rows_found": 54,
+  "value_misses_sample": []
+ },
+ "rule_key_grouping": {
+  "true_keys": 200,
+  "split_keys": 0,
+  "collisions": 0,
+  "unparsed_clauses": 0
+ },
+ "metadata_accuracy": {
+  "header": {
+   "title": {
+    "acc": 1.0,
+    "n": 76
+   },
+   "doc_id": {
+    "acc": 1.0,
+    "n": 76
+   },
+   "doc_type": {
+    "acc": 1.0,
+    "n": 76
+   },
+   "version": {
+    "acc": 1.0,
+    "n": 76
+   },
+   "authority": {
+    "acc": 1.0,
+    "n": 76
+   },
+   "status": {
+    "acc": 1.0,
+    "n": 76
+   },
+   "issue_date": {
+    "acc": 1.0,
+    "n": 76
+   },
+   "effective_date": {
+    "acc": 1.0,
+    "n": 76
+   },
+   "expiry_date": {
+    "acc": 1.0,
+    "n": 76
+   }
+  },
+  "stripped": {
+   "title": {
+    "acc": 1.0,
+    "n": 46
+   },
+   "doc_type": {
+    "acc": 1.0,
+    "n": 46
+   },
+   "authority": {
+    "acc": 1.0,
+    "n": 46
+   },
+   "status": {
+    "acc": 1.0,
+    "n": 46
+   },
+   "effective_date": {
+    "acc": 1.0,
+    "n": 46
+   },
+   "expiry_date": {
+    "acc": 1.0,
+    "n": 46
+   }
+  }
+ },
+ "metadata_unrecoverable_left_unknown": {
+  "doc_id": "46/46",
+  "version": "46/46",
+  "issue_date": "46/46"
+ },
+ "links": {
+  "overall": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 31,
+   "fp": 0,
+   "fn": 0
+  },
+  "unresolved": 0,
+  "amends": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 11,
+   "fp": 0,
+   "fn": 0
+  },
+  "replaces": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 9,
+   "fp": 0,
+   "fn": 0
+  },
+  "temporarily_overrides": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0
+  },
+  "withdraws": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 5,
+   "fp": 0,
+   "fn": 0
+  },
+  "recall_when_target_has_no_header": 1.0,
+  "misses_sample": [],
+  "false_positives_sample": []
+ },
+ "cycles": {
+  "docs_flagged": 4,
+  "docs_expected": 4
+ },
+ "pii": {
+  "name": {
+   "values": 122,
+   "leaked": 0,
+   "masked_rate": 1.0
+  },
+  "email": {
+   "values": 122,
+   "leaked": 0,
+   "masked_rate": 1.0
+  },
+  "phone": {
+   "values": 122,
+   "leaked": 0,
+   "masked_rate": 1.0
+  }
+ },
+ "injection_flag": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 3,
+  "fp": 0,
+  "fn": 0
+ },
+ "store_consistency": {
+  "sqlite_chunks": 3370,
+  "fts_rows": 3370,
+  "qdrant_points": 3370,
+  "ids_match_sqlite_qdrant": true,
+  "graph_nodes": 420,
+  "canonical_docs": 420
+ },
+ "review_queue": {
+  "low_ocr_confidence": 1,
+  "missing_effective_date": 10,
+  "possible_prompt_injection": 10,
+  "supersession_cycle": 20
+ }
+}
+
+Report written to C:\Users\SATWIK\OneDrive\Desktop\Web development\truthguard\data\reports\ingestion_eval_dev.json
