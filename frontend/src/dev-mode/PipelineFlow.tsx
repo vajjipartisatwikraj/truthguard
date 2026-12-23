@@ -51,10 +51,12 @@ export interface FlowDetail { title: string; body: ReactNode; onClose: () => voi
  * An arrow joins each step to the one that ran next; a dashed arrow is a revision (back up) or a later pass (in from the left).
  * The canvas scrolls and follows the selected step. With `detail`, a bar slides in over the right side of the workspace.
  */
-export function PipelineFlow({ nodes, selected, onSelect, label, groups, detail, fill, links }: {
+export function PipelineFlow({ nodes, selected, onSelect, label, groups, detail, fill, links, linkLabels }: {
   nodes: FlowNode[]; selected: number | null; onSelect: (i: number) => void; label: string; groups?: FlowGroup[]; detail?: FlowDetail | null; fill?: boolean;
   /** The arrows as [from, to] node pairs. Without them each node is joined to the next one. */
   links?: [number, number][];
+  /** A word for each arrow in `links` that loops (default: "revise" going back, "skips ahead" coming in from the side). */
+  linkLabels?: (string | undefined)[];
 }) {
   const columns = useMemo(() => {
     if (!groups) return nodes.map((n, i) => ({ key: n.key, items: [i] }));
@@ -126,7 +128,7 @@ export function PipelineFlow({ nodes, selected, onSelect, label, groups, detail,
           })}
 
           <svg className={s.edges} width={layout.width} height={layout.height} aria-hidden focusable="false">
-            {layout.edges.map((e) => {
+            {layout.edges.map((e, ei) => {
               const state = isDone(nodes[e.from]) ? 'done' : nodes[e.to].state === 'running' ? 'active' : 'idle';
               const loop = e.kind === 'loopBack' || e.kind === 'loopAhead';
               return (
@@ -134,7 +136,7 @@ export function PipelineFlow({ nodes, selected, onSelect, label, groups, detail,
                   <path className={s.line} d={e.d} fill="none" />
                   <polygon className={s.arrow} points={e.arrow} />
                   <circle className={s.port} cx={e.start.x} cy={e.start.y} r={3.5} />
-                  {loop ? <text className={s.edgeLabel} x={e.mid.x + (e.kind === 'loopBack' ? 8 : -8)} y={e.mid.y} textAnchor={e.kind === 'loopBack' ? 'start' : 'end'} dominantBaseline="middle">{e.kind === 'loopBack' ? 'revise' : 'skips ahead'}</text> : null}
+                  {loop ? <text className={s.edgeLabel} x={e.mid.x + (e.kind === 'loopBack' ? 8 : -8)} y={e.mid.y} textAnchor={e.kind === 'loopBack' ? 'start' : 'end'} dominantBaseline="middle">{linkLabels?.[ei] ?? (e.kind === 'loopBack' ? 'revise' : 'skips ahead')}</text> : null}
                 </g>
               );
             })}

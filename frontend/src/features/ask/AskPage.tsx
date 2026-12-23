@@ -9,15 +9,6 @@ import { fmtDateTime } from '@/lib/format';
 import { useAuth } from '@/auth/AuthProvider';
 import s from './AskPage.module.css';
 
-const EXAMPLES = [
-  'How much notice do Data staff at Headquarters have to give before they quit?',
-  'What is the hotel expense cap per night for Finance staff at regional offices?',
-  'How much is the daily food allowance for Sales staff at Headquarters currently?',
-  'How much time do I have to ask for money back on First Class fares on domestic routes?',
-  'What deposit is needed for group bookings on Economy Saver fares on international routes?',
-  'What was the deadline to ask for a refund for Student fares on domestic routes on 18 June 2019?',
-];
-
 export function AskPage() {
   const { me } = useAuth();
   const qc = useQueryClient();
@@ -56,12 +47,6 @@ export function AskPage() {
               {ask.isPending ? <span className={s.wait}>Checking the documents…</span> : null}
             </div>
           </form>
-          <div className={s.examples}>
-            <p className={s.exLabel}>Examples from the synthetic corpus</p>
-            <ul className={s.exList} role="list">
-              {EXAMPLES.map((x) => <li key={x}><button type="button" className={s.ex} onClick={() => setText(x)}>{x}</button></li>)}
-            </ul>
-          </div>
         </Panel>
 
         {ask.isError ? <Alert tone="danger" title="The question could not be answered">{ask.error.message}</Alert> : null}

@@ -1,0 +1,68 @@
+/* A run as a story: numbered stage entries on a rail. The marker matches the step tiles of the diagram (PipelineFlow). */
+.story { display: grid; gap: var(--s-6); }
+.part { display: grid; gap: var(--s-3); }
+.partHead { display: grid; gap: var(--s-1); margin: 0; font-size: var(--t-sm); font-weight: var(--w-bold); color: var(--c-text); }
+.partQ { font-weight: var(--w-regular); color: var(--c-text-2); }
+.list { list-style: none; margin: 0; padding: 0; display: grid; }
+
+.entry { position: relative; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--s-4); padding-bottom: var(--s-5); }
+.entry:last-child { padding-bottom: 0; }
+/* the rail joins each marker to the next */
+.entry:not(:last-child)::before { content: ''; position: absolute; left: calc(1rem - var(--bw)); top: 2.25rem; bottom: 0.25rem; width: calc(var(--bw) * 2); border-radius: var(--r-full); background: var(--c-border-strong); transition: background-color var(--dur-3) var(--ease-out); }
+.entry[data-state='ok']:not(:last-child)::before, .entry[data-state='warn']:not(:last-child)::before, .entry[data-state='skipped']:not(:last-child)::before { background: var(--c-ink); }
+
+.marker { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: var(--r-2); background: var(--c-surface); border: var(--bw) solid var(--c-border-strong); color: var(--c-text-3); font-size: var(--t-sm); font-weight: var(--w-semibold); font-variant-numeric: tabular-nums; transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out); }
+.entry[data-state='ok'] .marker { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-text-inverse); }
+.entry[data-state='warn'] .marker { background: var(--c-warn-bg); border-color: var(--c-warn-line); color: var(--c-warn); }
+.entry[data-state='fail'] .marker { background: var(--c-danger-bg); border-color: var(--c-danger-line); color: var(--c-danger); }
+.entry[data-state='skipped'] .marker { border-style: dashed; color: var(--c-text-3); }
+.entry[data-state='running'] .marker { background: var(--c-accent-soft); border-color: var(--c-accent); color: var(--c-accent); animation: beat 1.2s var(--ease-out) infinite; }
+@keyframes beat { 0% { box-shadow: 0 0 0 0 var(--c-accent-soft); } 70% { box-shadow: 0 0 0 0.5rem transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+.body { display: grid; gap: var(--s-2); min-width: 0; padding-top: 0.3rem; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-1) var(--s-3); }
+.title { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2); margin: 0; font-size: var(--t-base); font-weight: var(--w-bold); line-height: var(--lh-snug); color: var(--c-text); }
+.entry[data-state='pending'] .title { color: var(--c-text-3); font-weight: var(--w-semibold); }
+.entry[data-state='running'] .title { color: var(--c-accent); }
+.round { font-size: var(--t-xs); font-weight: var(--w-semibold); color: var(--c-warn); }
+.meta { font-size: var(--t-xs); color: var(--c-text-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.entry[data-state='warn'] .meta { color: var(--c-warn); font-weight: var(--w-semibold); }
+.entry[data-state='fail'] .meta { color: var(--c-danger); font-weight: var(--w-semibold); }
+
+.lines { display: grid; gap: var(--s-1); max-width: var(--measure); }
+.lead { margin: 0; font-size: var(--t-sm); color: var(--c-text); overflow-wrap: anywhere; }
+.line { margin: 0; font-size: var(--t-sm); color: var(--c-text-2); overflow-wrap: anywhere; }
+.loop { display: inline-flex; align-items: center; gap: var(--s-2); justify-self: start; margin: var(--s-1) 0 0; padding: var(--s-1) var(--s-2); border-radius: var(--r-1); background: var(--c-warn-bg); color: var(--c-warn); font-size: var(--t-xs); font-weight: var(--w-semibold); }
+
+/* the steps behind an entry */
+.how { justify-self: stretch; }
+.howSum { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 1.75rem; cursor: pointer; list-style: none; font-size: var(--t-xs); font-weight: var(--w-semibold); color: var(--c-text-2); border-radius: var(--r-1); }
+.howSum::-webkit-details-marker { display: none; }
+.howSum:hover { color: var(--c-text); }
+.howSum:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.howSum svg { transition: transform var(--dur-2) var(--ease-out); }
+.how[open] > .howSum svg { transform: rotate(90deg); }
+.steps { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; border: var(--bw) solid var(--c-border); border-radius: var(--r-2); overflow: hidden; }
+.step + .step { border-top: var(--bw) solid var(--c-border); }
+.stepRow { width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); padding: var(--s-2) var(--s-3); border: 0; background: var(--c-surface); color: var(--c-text); text-align: left; cursor: pointer; font: inherit; }
+.stepRow:hover { background: var(--c-surface-2); }
+.stepRow:focus-visible { outline: 2px solid var(--c-focus); outline-offset: -2px; }
+.stepRow[aria-expanded='true'] { background: var(--c-surface-2); }
+.stepMain { display: grid; gap: 2px; min-width: 0; }
+.stepTitle { font-size: var(--t-sm); font-weight: var(--w-semibold); }
+.step[data-status='warn'] .stepTitle { color: var(--c-warn); }
+.step[data-status='fail'] .stepTitle { color: var(--c-danger); }
+.step[data-status='skipped'] .stepTitle { color: var(--c-text-3); }
+.stepSay { font-size: var(--t-xs); color: var(--c-text-2); overflow-wrap: anywhere; }
+.stepSide { flex: none; display: inline-flex; align-items: center; gap: var(--s-2); color: var(--c-text-3); padding-top: 1px; }
+.stepMs { font-size: var(--t-xs); font-variant-numeric: tabular-nums; }
+.stepDetail { padding: var(--s-4); background: var(--c-surface); border-top: var(--bw) solid var(--c-border); }
+
+@media (max-width: 40rem) {
+  .entry { gap: var(--s-3); }
+  .stepRow { flex-direction: column; gap: var(--s-1); }
+  .stepSide { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entry[data-state='running'] .marker { animation: none; }
+}

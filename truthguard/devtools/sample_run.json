@@ -1,0 +1,1853 @@
+{
+ "id": "sample",
+ "kind": "ask",
+ "ref": "sample",
+ "title": "I am booking a 7-hour international flight for business next week. Can I book Business Class?",
+ "status": "ok",
+ "started_at": "2026-12-22T23:45:26.127+00:00",
+ "updated_at": "2026-12-22T23:45:26.127+00:00",
+ "summary": {
+  "status": "CONFLICT_RESOLVED",
+  "value": "Economy Class",
+  "asked_by": "end_user"
+ },
+ "steps": [
+  {
+   "idx": 0,
+   "key": "analyze",
+   "title": "Analyze the question",
+   "status": "ok",
+   "duration_ms": 915.9,
+   "detail": {
+    "question": "I am booking a 7-hour international flight for business next week. Can I book Business Class?",
+    "search_text": "Can international flights for business be booked in Business Class?",
+    "as_of": "2026-12-29",
+    "date_in_question": true,
+    "region": null,
+    "asks_for": "a value",
+    "supported": true,
+    "parts": [
+     {
+      "question": "Can international flights for business be booked in Business Class?",
+      "answer": "yes_no"
+     }
+    ],
+    "facts": [
+     {
+      "name": "trip_duration",
+      "value": "7-hour",
+      "quote": "7-hour"
+     },
+     {
+      "name": "trip_type",
+      "value": "international flight for business",
+      "quote": "international flight for business"
+     }
+    ],
+    "understood_by": "language model",
+    "note": null,
+    "did": "Read the question for its date, its region, the policy question it asks and the facts the person states about themselves.",
+    "happened": "As-of date 2026-12-29 (named in the question). Region: not named. The question asks for: a value. The language model separated what is asked from what the person says about themselves. Asked: Can international flights for business be booked in Business Class? (yes_no). About the person: trip_duration: 7-hour, trip_type: international flight for business.",
+    "passes": "The policy question (without the personal details), the date and the region, to the Retriever."
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 1,
+   "key": "search_keywords",
+   "title": "Keyword search",
+   "status": "ok",
+   "duration_ms": 0.9,
+   "detail": {
+    "did": "Looked for the question's words in every rule card (BM25).",
+    "happened": "6 rule cards came back. The best match is \"flight class for all employees\".",
+    "passes": "The ranked rule cards, to the merge step.",
+    "items": [
+     {
+      "label": "flight class for all employees",
+      "note": "#1"
+     },
+     {
+      "label": "flight class for all full-time employees",
+      "note": "#2"
+     },
+     {
+      "label": "international remote work duration for all employees",
+      "note": "#3"
+     }
+    ]
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 2,
+   "key": "search_meaning",
+   "title": "Meaning search",
+   "status": "ok",
+   "duration_ms": 2.2,
+   "detail": {
+    "did": "Turned the question into a vector and looked for the rule cards closest in meaning (Qdrant).",
+    "happened": "10 rule cards came back. The best match is \"flight class for all employees\".",
+    "passes": "The ranked rule cards, to the merge step.",
+    "items": [
+     {
+      "label": "flight class for all employees",
+      "note": "#1"
+     },
+     {
+      "label": "flight class for all full-time employees",
+      "note": "#2"
+     },
+     {
+      "label": "daily meal per diem for all employees",
+      "note": "#3"
+     }
+    ]
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 3,
+   "key": "search_merge",
+   "title": "Merge and rerank",
+   "status": "ok",
+   "duration_ms": 617.6,
+   "detail": {
+    "did": "Combined the two lists. Then a cross-encoder read the question next to each rule card and scored how well the rule answers it.",
+    "happened": "Best rule: \"flight class for all employees\". Both searches ranked it first.",
+    "passes": "The 8 best rules, with their scores, to the relevance check.",
+    "items": [
+     {
+      "label": "flight class for all employees",
+      "note": "score 3.94"
+     },
+     {
+      "label": "flight class for all full-time employees",
+      "note": "score -1.20"
+     },
+     {
+      "label": "daily meal per diem for all employees",
+      "note": "score -10.21"
+     }
+    ]
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 4,
+   "key": "relevance",
+   "title": "Relevance check",
+   "status": "ok",
+   "duration_ms": 153.3,
+   "detail": {
+    "did": "Took the staff group and region out of the question, then compared what is left with the topic of the best rule.",
+    "happened": "Topic match 94% for \"flight class\". It is about the same thing.",
+    "passes": "The best rule, to the scope check.",
+    "topic": "flight class",
+    "match": 94,
+    "passed": true
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 5,
+   "key": "applies",
+   "title": "Who the rule applies to",
+   "status": "ok",
+   "duration_ms": 1863.3,
+   "detail": {
+    "did": "Compared the facts you stated with the group and conditions of every rule on the topic. Numbers and dates were compared in code.",
+    "happened": "2 clause(s) of \"flight class for all employees\" apply to you; they are compared as versions.",
+    "passes": "That rule, to the Synthesizer.",
+    "rules": [
+     {
+      "rule": "all full-time employees [ED-2026-07]",
+      "value": "Economy Class",
+      "state": "yes",
+      "conditions": [
+       {
+        "attribute": "flight duration",
+        "relation": "less than",
+        "value": "10 hours"
+       }
+      ]
+     },
+     {
+      "rule": "all full-time employees [ED-2026-07]",
+      "value": "$65 USD/day",
+      "state": "no",
+      "conditions": [
+       {
+        "attribute": "location",
+        "relation": "equals",
+        "value": "domestic"
+       }
+      ]
+     },
+     {
+      "rule": "all full-time employees [ED-2026-07]",
+      "value": "$95 USD/day",
+      "state": "no",
+      "conditions": [
+       {
+        "attribute": "location",
+        "relation": "equals",
+        "value": "international"
+       }
+      ]
+     },
+     {
+      "rule": "all employees [HR-POL-2025-004]",
+      "value": "Economy class",
+      "state": "no",
+      "conditions": [
+       {
+        "attribute": "flight duration",
+        "relation": "less than",
+        "value": "6 hours"
+       }
+      ]
+     },
+     {
+      "rule": "all employees [HR-POL-2025-004]",
+      "value": "Premium Economy or Business Class",
+      "state": "yes",
+      "conditions": [
+       {
+        "attribute": "flight duration",
+        "relation": "more than",
+        "value": "6 hours"
+       }
+      ]
+     },
+     {
+      "rule": "all employees [HR-POL-2025-004]",
+      "value": "$75 USD/day",
+      "state": "no",
+      "conditions": [
+       {
+        "attribute": "travel type",
+        "relation": "equals",
+        "value": "Domestic travel"
+       }
+      ]
+     },
+     {
+      "rule": "all employees [HR-POL-2025-004]",
+      "value": "$110 USD/day",
+      "state": "no",
+      "conditions": [
+       {
+        "attribute": "travel type",
+        "relation": "equals",
+        "value": "International travel"
+       }
+      ]
+     },
+     {
+      "rule": "all employees [HR-POL-2024-001]",
+      "value": "Economy class",
+      "state": "possible",
+      "conditions": [
+       {
+        "attribute": "flight type",
+        "relation": "equals",
+        "value": "domestic flights"
+       }
+      ]
+     },
+     {
+      "rule": "all employees [HR-POL-2024-001]",
+      "value": "Economy class",
+      "state": "possible",
+      "conditions": [
+       {
+        "attribute": "flight type",
+        "relation": "equals",
+        "value": "international flights"
+       },
+       {
+        "attribute": "scheduled flight duration",
+        "relation": "less than",
+        "value": "8 hours"
+       }
+      ]
+     },
+     {
+      "rule": "all employees [HR-POL-2024-001]",
+      "value": "Business class",
+      "state": "no",
+      "conditions": [
+       {
+        "attribute": "scheduled flight duration",
+        "relation": "more than",
+        "value": "8 hours"
+       }
+      ]
+     },
+     {
+      "rule": "all employees [HR-POL-2024-001]",
+      "value": "$60 USD/day",
+      "state": "no",
+      "conditions": [
+       {
+        "attribute": "travel type",
+        "relation": "equals",
+        "value": "Domestic travel"
+       }
+      ]
+     },
+     {
+      "rule": "all employees [HR-POL-2024-001]",
+      "value": "$90 USD/day",
+      "state": "no",
+      "conditions": [
+       {
+        "attribute": "travel type",
+        "relation": "equals",
+        "value": "International travel"
+       }
+      ]
+     }
+    ],
+    "caveats": [
+     "D-54777f65cd29:c7.1",
+     "D-54777f65cd29:c7.1:f2"
+    ],
+    "facts": [
+     {
+      "name": "trip_duration",
+      "value": "7-hour",
+      "quote": "7-hour"
+     },
+     {
+      "name": "trip_type",
+      "value": "international flight for business",
+      "quote": "international flight for business"
+     }
+    ]
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 6,
+   "key": "scope",
+   "title": "Scope check",
+   "status": "ok",
+   "duration_ms": 1864.4,
+   "detail": {
+    "did": "Checked that the rule fits who and where the question is about: its region, and its staff group or product.",
+    "happened": "The rule \"flight class for all employees\" applies.",
+    "passes": "The rule, to the fetch step."
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 7,
+   "key": "fetch_versions",
+   "title": "Fetch every version",
+   "status": "ok",
+   "duration_ms": null,
+   "detail": {
+    "did": "Collected every clause that states this rule, from every document. Drafts, amended and expired ones are kept for now.",
+    "happened": "2 clauses from 2 documents.",
+    "passes": "All of them, with document, date and authority, to the Synthesizer. Nothing is filtered yet.",
+    "items": [
+     {
+      "label": "ED-2026-07 clause P9",
+      "note": "DIRECTIVE, APPROVED"
+     },
+     {
+      "label": "HR-POL-2025-004 clause P3",
+      "note": "POLICY, APPROVED"
+     }
+    ],
+    "more": 0
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 8,
+   "key": "synthesize",
+   "title": "Synthesize the draft",
+   "status": "ok",
+   "duration_ms": 1125.9,
+   "detail": {
+    "writer": "Gemini (gemini-3.5-flash-lite)",
+    "answer": "Economy Class is mandatory for all flights under 10 hours (tightened from 6 hours). Because your flight is 7 hours, you are booking a flight under 10 hours, meaning Economy Class is mandatory and Business class requires both VP and CFO dual sign-off according to DIRECTIVE ED-2026-07 [S1], which prevails over POLICY HR-POL-2025-004 [S2] due to a later effective date of 2026-08-10 and higher authority level 0.",
+    "claims": [
+     {
+      "id": "C1",
+      "kind": "fact",
+      "text": "Economy Class is mandatory for all flights under 10 hours (tightened from 6 hours).",
+      "cites": [
+       "S1"
+      ],
+      "role": "applies"
+     },
+     {
+      "id": "C2",
+      "kind": "fact",
+      "text": "Premium Economy or Business Class is permitted for flights exceeding 6 hours.",
+      "cites": [
+       "S2"
+      ],
+      "role": "not_used"
+     },
+     {
+      "id": "C3",
+      "kind": "ruling",
+      "text": "DIRECTIVE ED-2026-07 [S1] prevails over POLICY HR-POL-2025-004 [S2] because it has a later effective date and higher authority level (level 0 versus level 1).",
+      "cites": [],
+      "prevails": [
+       "S1"
+      ],
+      "superseded": [
+       "S2"
+      ],
+      "basis": "effective_date"
+     }
+    ],
+    "fixing": null,
+    "written_with": "the passages only; no trust rule has decided yet",
+    "did": "Gemini (gemini-3.5-flash-lite) read every version of the rule and wrote an answer made of claims, each citing a source, plus a ruling on which source should win. No trust rule had decided yet, so this ruling is only a proposal.",
+    "happened": "Wrote 3 claims. The draft says: Economy Class is mandatory for all flights under 10 hours (tightened from 6 hours). Because your flight is 7 hours, you are booking a flight under 10 hours, meaning Economy Class is mandatory and Business class requires both VP and CFO dual sign-off according ",
+    "passes": "The draft and its claims, to the Critic for checking.",
+    "items": [
+     {
+      "label": "Economy Class is mandatory for all flights under 10 hours (tightened from 6 hours).",
+      "note": "C1 · fact"
+     },
+     {
+      "label": "Premium Economy or Business Class is permitted for flights exceeding 6 hours.",
+      "note": "C2 · fact"
+     },
+     {
+      "label": "DIRECTIVE ED-2026-07 [S1] prevails over POLICY HR-POL-2025-004 [S2] because it has a later effective date and higher authority level (level 0 versus level 1).",
+      "note": "C3 · ruling"
+     }
+    ]
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 9,
+   "key": "critic_citation_check",
+   "title": "Citation check",
+   "status": "ok",
+   "duration_ms": 0.5,
+   "detail": {
+    "claims_checked": 3,
+    "problems": [],
+    "did": "Checked that every source the draft cites exists, and that each value it states appears in the passage it cites.",
+    "happened": "All 3 claims cite real sources, and every value appears in them.",
+    "passes": "The claims, to the cross-check.",
+    "items": []
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 10,
+   "key": "critic_cross_check",
+   "title": "Cross-check passages (NLI)",
+   "status": "warn",
+   "duration_ms": 2367.8,
+   "detail": {
+    "passages": 11,
+    "retrieved": [
+     {
+      "chunk_id": "D-5c43592d252a:p09",
+      "doc_uid": "D-5c43592d252a",
+      "doc_id": "ED-2026-07",
+      "title": "CONFIDENTIAL • EXECUTIVE DIRECTIVE NO. ED-2026-07 • IMMEDIATE EFFECT",
+      "doc_type": "DIRECTIVE",
+      "clause_no": "P9",
+      "authority": 0,
+      "effective_date": "2026-08-10",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "[ED-4.1] Reverting Section 7.1 of v3.0, Economy Class is mandatory for all flights under 10 hours (tightened from 6 hours). Business class requires both VP and CFO dual sign-off.",
+      "kind": "clause",
+      "label": "S1",
+      "in_force": true,
+      "why": "in force",
+      "compared": false
+     },
+     {
+      "chunk_id": "D-c944464f3c70:p03",
+      "doc_uid": "D-c944464f3c70",
+      "doc_id": "HR-POL-2025-004",
+      "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+      "doc_type": "POLICY",
+      "clause_no": "P3",
+      "authority": 1,
+      "effective_date": "2025-02-01",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "Premium Economy or Business Class is permitted for flights exceeding 6 hours.",
+      "kind": "clause",
+      "label": "S2",
+      "in_force": true,
+      "why": "in force",
+      "compared": true
+     },
+     {
+      "chunk_id": "D-5c43592d252a:t17",
+      "doc_uid": "D-5c43592d252a",
+      "doc_id": "ED-2026-07",
+      "title": "CONFIDENTIAL • EXECUTIVE DIRECTIVE NO. ED-2026-07 • IMMEDIATE EFFECT",
+      "doc_type": "DIRECTIVE",
+      "clause_no": null,
+      "authority": 0,
+      "effective_date": "2026-08-10",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "Flight Business Class Threshold | > 6 hours | > 10 hours (VP + CFO approval) | Binding Override",
+      "kind": "table_row",
+      "label": "S3",
+      "in_force": true,
+      "why": "in force",
+      "compared": false
+     },
+     {
+      "chunk_id": "D-54777f65cd29:c7.1",
+      "doc_uid": "D-54777f65cd29",
+      "doc_id": "HR-POL-2024-001",
+      "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+      "doc_type": "POLICY",
+      "clause_no": "7.1",
+      "authority": 1,
+      "effective_date": "2024-01-15",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "Economy class is mandatory for all domestic flights and international flights with a scheduled flight duration under 8 hours.",
+      "kind": "clause",
+      "label": "S4",
+      "in_force": true,
+      "why": "in force",
+      "compared": true
+     },
+     {
+      "chunk_id": "D-54777f65cd29:c7.1:f2",
+      "doc_uid": "D-54777f65cd29",
+      "doc_id": "HR-POL-2024-001",
+      "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+      "doc_type": "POLICY",
+      "clause_no": "7.1(2)",
+      "authority": 1,
+      "effective_date": "2024-01-15",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "Economy class is mandatory for all domestic flights and international flights with a scheduled flight duration under 8 hours.",
+      "kind": "clause",
+      "label": "S5",
+      "in_force": true,
+      "why": "in force",
+      "compared": true
+     },
+     {
+      "chunk_id": "D-54777f65cd29:c7.1:f3",
+      "doc_uid": "D-54777f65cd29",
+      "doc_id": "HR-POL-2024-001",
+      "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+      "doc_type": "POLICY",
+      "clause_no": "7.1(3)",
+      "authority": 1,
+      "effective_date": "2024-01-15",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "Business class may be booked with VP approval for flights exceeding 8 hours.",
+      "kind": "clause",
+      "label": null,
+      "in_force": true,
+      "why": "in force",
+      "compared": true
+     },
+     {
+      "chunk_id": "D-c944464f3c70:c7.1",
+      "doc_uid": "D-c944464f3c70",
+      "doc_id": "HR-POL-2025-004",
+      "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+      "doc_type": "POLICY",
+      "clause_no": "7.1",
+      "authority": 1,
+      "effective_date": "2025-02-01",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "Air Travel: Economy class is mandatory for all flights under 6 hours (reduced from 8 hours).",
+      "kind": "clause",
+      "label": null,
+      "in_force": true,
+      "why": "in force",
+      "compared": true
+     },
+     {
+      "chunk_id": "D-54777f65cd29:c7.2:f2",
+      "doc_uid": "D-54777f65cd29",
+      "doc_id": "HR-POL-2024-001",
+      "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+      "doc_type": "POLICY",
+      "clause_no": "7.2(2)",
+      "authority": 1,
+      "effective_date": "2024-01-15",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "International travel per diem is $90 USD/day.",
+      "kind": "clause",
+      "label": null,
+      "in_force": true,
+      "why": "in force",
+      "compared": true
+     },
+     {
+      "chunk_id": "D-c944464f3c70:c7.2:f2",
+      "doc_uid": "D-c944464f3c70",
+      "doc_id": "HR-POL-2025-004",
+      "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+      "doc_type": "POLICY",
+      "clause_no": "7.2(2)",
+      "authority": 1,
+      "effective_date": "2025-02-01",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "International travel per diem increases to $110 USD/day.",
+      "kind": "clause",
+      "label": null,
+      "in_force": true,
+      "why": "in force",
+      "compared": true
+     },
+     {
+      "chunk_id": "D-c944464f3c70:c7.2",
+      "doc_uid": "D-c944464f3c70",
+      "doc_id": "HR-POL-2025-004",
+      "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+      "doc_type": "POLICY",
+      "clause_no": "7.2",
+      "authority": 1,
+      "effective_date": "2025-02-01",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "Daily Meal Per Diem: Domestic travel per diem increases to $75 USD/day (₹2,500 INR/day in India). International travel per diem increases to $110 USD/day.",
+      "kind": "clause",
+      "label": null,
+      "in_force": true,
+      "why": "in force",
+      "compared": true
+     },
+     {
+      "chunk_id": "D-54777f65cd29:c7.2",
+      "doc_uid": "D-54777f65cd29",
+      "doc_id": "HR-POL-2024-001",
+      "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+      "doc_type": "POLICY",
+      "clause_no": "7.2",
+      "authority": 1,
+      "effective_date": "2024-01-15",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "Domestic travel per diem is $60 USD/day (₹2,000 INR/day in India).",
+      "kind": "clause",
+      "label": null,
+      "in_force": true,
+      "why": "in force",
+      "compared": true
+     }
+    ],
+    "related_pairs": 16,
+    "contradictions": [
+     {
+      "a": {
+       "chunk_id": "D-54777f65cd29:c7.2:f2",
+       "doc_uid": "D-54777f65cd29",
+       "doc_id": "HR-POL-2024-001",
+       "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+       "doc_type": "POLICY",
+       "clause_no": "7.2(2)",
+       "authority": 1,
+       "effective_date": "2024-01-15",
+       "expiry_date": null,
+       "status": "APPROVED",
+       "text": "International travel per diem is $90 USD/day.",
+       "kind": "clause",
+       "in_force": true,
+       "why": "in force"
+      },
+      "b": {
+       "chunk_id": "D-c944464f3c70:c7.2:f2",
+       "doc_uid": "D-c944464f3c70",
+       "doc_id": "HR-POL-2025-004",
+       "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+       "doc_type": "POLICY",
+       "clause_no": "7.2(2)",
+       "authority": 1,
+       "effective_date": "2025-02-01",
+       "expiry_date": null,
+       "status": "APPROVED",
+       "text": "International travel per diem increases to $110 USD/day.",
+       "kind": "clause",
+       "in_force": true,
+       "why": "in force"
+      },
+      "contradiction": 0.995
+     },
+     {
+      "a": {
+       "chunk_id": "D-54777f65cd29:c7.2:f2",
+       "doc_uid": "D-54777f65cd29",
+       "doc_id": "HR-POL-2024-001",
+       "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+       "doc_type": "POLICY",
+       "clause_no": "7.2(2)",
+       "authority": 1,
+       "effective_date": "2024-01-15",
+       "expiry_date": null,
+       "status": "APPROVED",
+       "text": "International travel per diem is $90 USD/day.",
+       "kind": "clause",
+       "in_force": true,
+       "why": "in force"
+      },
+      "b": {
+       "chunk_id": "D-c944464f3c70:c7.2",
+       "doc_uid": "D-c944464f3c70",
+       "doc_id": "HR-POL-2025-004",
+       "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+       "doc_type": "POLICY",
+       "clause_no": "7.2",
+       "authority": 1,
+       "effective_date": "2025-02-01",
+       "expiry_date": null,
+       "status": "APPROVED",
+       "text": "Daily Meal Per Diem: Domestic travel per diem increases to $75 USD/day (₹2,500 INR/day in India). International travel per diem increases to $110 USD/day.",
+       "kind": "clause",
+       "in_force": true,
+       "why": "in force"
+      },
+      "contradiction": 0.996
+     },
+     {
+      "a": {
+       "chunk_id": "D-c944464f3c70:c7.2",
+       "doc_uid": "D-c944464f3c70",
+       "doc_id": "HR-POL-2025-004",
+       "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+       "doc_type": "POLICY",
+       "clause_no": "7.2",
+       "authority": 1,
+       "effective_date": "2025-02-01",
+       "expiry_date": null,
+       "status": "APPROVED",
+       "text": "Daily Meal Per Diem: Domestic travel per diem increases to $75 USD/day (₹2,500 INR/day in India). International travel per diem increases to $110 USD/day.",
+       "kind": "clause",
+       "in_force": true,
+       "why": "in force"
+      },
+      "b": {
+       "chunk_id": "D-54777f65cd29:c7.2",
+       "doc_uid": "D-54777f65cd29",
+       "doc_id": "HR-POL-2024-001",
+       "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+       "doc_type": "POLICY",
+       "clause_no": "7.2",
+       "authority": 1,
+       "effective_date": "2024-01-15",
+       "expiry_date": null,
+       "status": "APPROVED",
+       "text": "Domestic travel per diem is $60 USD/day (₹2,000 INR/day in India).",
+       "kind": "clause",
+       "in_force": true,
+       "why": "in force"
+      },
+      "contradiction": 0.984
+     }
+    ],
+    "nli_threshold": 0.8,
+    "for_the_resolver": 3,
+    "note": "Contradictions between passages that are both still current go to the Resolver, which decides by the trust rules.",
+    "did": "Used NLI to compare the retrieved passages that are about the same rule, looking for two that contradict each other.",
+    "happened": "11 passages were retrieved and 16 pairs were compared. 3 pairs contradict each other (NLI confidence at or above 80%).",
+    "passes": "The conflict between sources that are both in force, to the Resolver, which decides which one applies.",
+    "items": [
+     {
+      "label": "HR-POL-2024-001 (clause 7.2(2)) and HR-POL-2025-004 (clause 7.2(2))",
+      "note": "100%"
+     },
+     {
+      "label": "HR-POL-2024-001 (clause 7.2(2)) and HR-POL-2025-004 (clause 7.2)",
+      "note": "100%"
+     },
+     {
+      "label": "HR-POL-2025-004 (clause 7.2) and HR-POL-2024-001 (clause 7.2)",
+      "note": "98%"
+     }
+    ]
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 11,
+   "key": "critic_split_claims",
+   "title": "Split into claims",
+   "status": "ok",
+   "duration_ms": 0.1,
+   "detail": {
+    "claims": [
+     {
+      "id": "C1",
+      "kind": "fact",
+      "text": "Economy Class is mandatory for all flights under 10 hours (tightened from 6 hours).",
+      "cites": [
+       "S1"
+      ]
+     },
+     {
+      "id": "C2",
+      "kind": "fact",
+      "text": "Premium Economy or Business Class is permitted for flights exceeding 6 hours.",
+      "cites": [
+       "S2"
+      ]
+     },
+     {
+      "id": "C3",
+      "kind": "ruling",
+      "text": "DIRECTIVE ED-2026-07 [S1] prevails over POLICY HR-POL-2025-004 [S2] because it has a later effective date and higher authority level (level 0 versus level 1).",
+      "cites": []
+     }
+    ],
+    "did": "Checked that each claim states one fact, so each can be checked on its own.",
+    "happened": "Read 3 claims.",
+    "passes": "The claims, to the pro and con check.",
+    "items": [
+     {
+      "label": "Economy Class is mandatory for all flights under 10 hours (tightened from 6 hours).",
+      "note": "C1 · fact"
+     },
+     {
+      "label": "Premium Economy or Business Class is permitted for flights exceeding 6 hours.",
+      "note": "C2 · fact"
+     },
+     {
+      "label": "DIRECTIVE ED-2026-07 [S1] prevails over POLICY HR-POL-2025-004 [S2] because it has a later effective date and higher authority level (level 0 versus level 1).",
+      "note": "C3 · ruling"
+     }
+    ]
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 12,
+   "key": "critic_argue_claims",
+   "title": "Argue each claim (pro and con)",
+   "status": "ok",
+   "duration_ms": 1076.3,
+   "detail": {
+    "claims": [
+     {
+      "id": "C1",
+      "checked": 7,
+      "supporting": 1,
+      "contradicting": 3,
+      "pro": [
+       {
+        "chunk_id": "D-5c43592d252a:p09",
+        "doc_uid": "D-5c43592d252a",
+        "doc_id": "ED-2026-07",
+        "title": "CONFIDENTIAL • EXECUTIVE DIRECTIVE NO. ED-2026-07 • IMMEDIATE EFFECT",
+        "doc_type": "DIRECTIVE",
+        "clause_no": "P9",
+        "authority": 0,
+        "effective_date": "2026-08-10",
+        "expiry_date": null,
+        "status": "APPROVED",
+        "text": "[ED-4.1] Reverting Section 7.1 of v3.0, Economy Class is mandatory for all flights under 10 hours (tightened from 6 hours). Business class requires both VP and CFO dual sign-off.",
+        "kind": "clause",
+        "via": "cited",
+        "entailment": 1.0,
+        "contradiction": 0.0,
+        "in_force": true,
+        "why": "in force",
+        "label": "S1"
+       }
+      ],
+      "con": [
+       {
+        "chunk_id": "D-5c43592d252a:t17",
+        "doc_uid": "D-5c43592d252a",
+        "doc_id": "ED-2026-07",
+        "title": "CONFIDENTIAL • EXECUTIVE DIRECTIVE NO. ED-2026-07 • IMMEDIATE EFFECT",
+        "doc_type": "DIRECTIVE",
+        "clause_no": null,
+        "authority": 0,
+        "effective_date": "2026-08-10",
+        "expiry_date": null,
+        "status": "APPROVED",
+        "text": "Flight Business Class Threshold | > 6 hours | > 10 hours (VP + CFO approval) | Binding Override",
+        "kind": "table_row",
+        "via": "same rule",
+        "entailment": 0.0001,
+        "contradiction": 0.9825,
+        "in_force": true,
+        "why": "in force",
+        "label": "S3"
+       },
+       {
+        "chunk_id": "D-c944464f3c70:c7.1",
+        "doc_uid": "D-c944464f3c70",
+        "doc_id": "HR-POL-2025-004",
+        "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+        "doc_type": "POLICY",
+        "clause_no": "7.1",
+        "authority": 1,
+        "effective_date": "2025-02-01",
+        "expiry_date": null,
+        "status": "APPROVED",
+        "text": "Air Travel: Economy class is mandatory for all flights under 6 hours (reduced from 8 hours).",
+        "kind": "clause",
+        "via": "search",
+        "entailment": 0.0068,
+        "contradiction": 0.8718,
+        "in_force": true,
+        "why": "in force",
+        "label": null
+       },
+       {
+        "chunk_id": "D-54777f65cd29:c7.1:f3",
+        "doc_uid": "D-54777f65cd29",
+        "doc_id": "HR-POL-2024-001",
+        "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+        "doc_type": "POLICY",
+        "clause_no": "7.1(3)",
+        "authority": 1,
+        "effective_date": "2024-01-15",
+        "expiry_date": null,
+        "status": "APPROVED",
+        "text": "Business class may be booked with VP approval for flights exceeding 8 hours.",
+        "kind": "clause",
+        "via": "search",
+        "entailment": 0.0001,
+        "contradiction": 0.9818,
+        "in_force": true,
+        "why": "in force",
+        "label": null
+       }
+      ]
+     },
+     {
+      "id": "C2",
+      "checked": 7,
+      "supporting": 1,
+      "contradicting": 0,
+      "pro": [
+       {
+        "chunk_id": "D-c944464f3c70:p03",
+        "doc_uid": "D-c944464f3c70",
+        "doc_id": "HR-POL-2025-004",
+        "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+        "doc_type": "POLICY",
+        "clause_no": "P3",
+        "authority": 1,
+        "effective_date": "2025-02-01",
+        "expiry_date": null,
+        "status": "APPROVED",
+        "text": "Premium Economy or Business Class is permitted for flights exceeding 6 hours.",
+        "kind": "clause",
+        "via": "cited",
+        "entailment": 1.0,
+        "contradiction": 0.0,
+        "in_force": true,
+        "why": "in force",
+        "label": "S2"
+       }
+      ],
+      "con": []
+     }
+    ],
+    "entail_threshold": 0.8,
+    "contradict_threshold": 0.8,
+    "did": "For each claim, asked NLI whether each passage supports it or contradicts it. It looked at the cited passages, the other versions and a fresh search of the corpus.",
+    "happened": "C1: 7 passages checked, 1 support it, 3 contradict it. C2: 7 passages checked, 1 support it, 0 contradict it.",
+    "passes": "The evidence for and against each claim, to the date and scope check."
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 13,
+   "key": "critic_date_scope",
+   "title": "Date and scope",
+   "status": "ok",
+   "duration_ms": 0.0,
+   "detail": {
+    "as_of": "2026-12-29",
+    "region": null,
+    "notes": [],
+    "out_of_date": {},
+    "claims": [
+     {
+      "id": "C1",
+      "role": "applies",
+      "in_force": true
+     },
+     {
+      "id": "C2",
+      "role": "not_used",
+      "in_force": true
+     }
+    ],
+    "did": "Checked that each cited source is in force on the as-of date, and that the rule's region and any group named in the question fit.",
+    "happened": "Every cited source is in force. Nothing about region or group needed attention.",
+    "passes": "Which claims rest on a source in force, to the Judge."
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 14,
+   "key": "critic_judge",
+   "title": "Judge",
+   "status": "ok",
+   "duration_ms": 0.0,
+   "detail": {
+    "route": "pass",
+    "verdicts": {
+     "SUPPORTED": 3
+    },
+    "issues": [],
+    "goes_to": "Resolver",
+    "passed_on": {
+     "conflicts_between_current_versions": 3,
+     "current_passages_outside_the_rule": 2,
+     "exception_group": null
+    },
+    "did": "Gave each claim a verdict (supported, unsupported or stale) from the evidence, and decided whether the draft can go on.",
+    "happened": "Verdicts: 3 supported. The draft holds up against the sources.",
+    "passes": "The draft, with what the Critic found (3 conflicts between current versions), to the Resolver."
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 15,
+   "key": "resolve",
+   "title": "Resolver: apply the trust rules",
+   "status": "ok",
+   "duration_ms": 0.6,
+   "detail": {
+    "status": "CONFLICT_RESOLVED",
+    "final_value": "Economy Class",
+    "rule_applied": "authority_gate",
+    "reason": "A lower-authority document cannot override one of higher authority.",
+    "policy": "authority_gate",
+    "steps": [
+     "authority: POLICY HR-POL-2025-004 cannot override a higher-authority source"
+    ],
+    "winners": [
+     {
+      "chunk_id": "D-5c43592d252a:p09",
+      "doc_uid": "D-5c43592d252a",
+      "doc_id": "ED-2026-07",
+      "title": "CONFIDENTIAL • EXECUTIVE DIRECTIVE NO. ED-2026-07 • IMMEDIATE EFFECT",
+      "doc_type": "DIRECTIVE",
+      "text": "[ED-4.1] Reverting Section 7.1 of v3.0, Economy Class is mandatory for all flights under 10 hours (tightened from 6 hours). Business class requires both VP and CFO dual sign-off.",
+      "authority": 0,
+      "clause_no": "P9",
+      "value": "Economy Class",
+      "effective_date": "2026-08-10",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "why": "applies",
+      "exception": null,
+      "rule_key": "flight class|all full-time employees|"
+     }
+    ],
+    "not_used": [
+     {
+      "chunk_id": "D-c944464f3c70:p03",
+      "doc_uid": "D-c944464f3c70",
+      "doc_id": "HR-POL-2025-004",
+      "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+      "doc_type": "POLICY",
+      "text": "Premium Economy or Business Class is permitted for flights exceeding 6 hours.",
+      "authority": 1,
+      "clause_no": "P3",
+      "value": "Premium Economy or Business Class",
+      "effective_date": "2025-02-01",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "why": "lower authority than another source in force",
+      "exception": null,
+      "rule_key": "flight class|all employees|"
+     }
+    ],
+    "received_from_critic": {
+     "exception_group": null,
+     "contradictions": 3,
+     "current_passages_outside_the_rule": 2
+    },
+    "did": "Applied the trust rules to the sources the Critic passed on: drop drafts and out-of-date versions, follow replace and amend links, then compare authority, then effective date.",
+    "happened": "Status conflict resolved, value Economy Class. Decided by: the source with the higher authority. A lower-authority document cannot override one of higher authority.",
+    "passes": "The decision (value, and which sources win and why), to the Route step.",
+    "items": [
+     {
+      "label": "authority: POLICY HR-POL-2025-004 cannot override a higher-authority source"
+     }
+    ]
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 16,
+   "key": "route",
+   "title": "Route",
+   "status": "warn",
+   "duration_ms": 0.0,
+   "detail": {
+    "route": "revise",
+    "goes_to": "Synthesizer",
+    "issues": [
+     "C3: the reason given is 'effective_date'; the trust rules' reason is ['authority_gate']."
+    ],
+    "note": "The draft's ruling is compared with the Resolver's decision.",
+    "did": "Compared the draft's ruling (which sources win, and why) with the Resolver's decision.",
+    "happened": "The Resolver decided Economy Class (the source with the higher authority). The draft's ruling disagrees with it. The Resolver's decision always wins, so the draft has to be rewritten to match.",
+    "passes": "The draft goes back to the Synthesizer together with the decision, for another round. What differed is listed below.",
+    "items": [
+     {
+      "label": "C3: the reason given is 'effective_date'; the trust rules' reason is authority_gate."
+     }
+    ]
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 17,
+   "key": "synthesize",
+   "title": "Synthesize the draft (round 2)",
+   "status": "ok",
+   "duration_ms": 998.5,
+   "detail": {
+    "writer": "Gemini (gemini-3.5-flash-lite)",
+    "answer": "Economy Class is mandatory for all flights under 10 hours [S1]. Executive Directive ED-2026-07 applies over the Human Resources & Hiring Policy Handbook because a lower-authority document cannot override one of higher authority [S2, S1]. Therefore, you cannot book Business Class for your 7-hour flight.",
+    "claims": [
+     {
+      "id": "C1",
+      "kind": "fact",
+      "text": "Economy Class is mandatory for all flights under 10 hours.",
+      "cites": [
+       "S1"
+      ],
+      "role": "applies"
+     },
+     {
+      "id": "C2",
+      "kind": "fact",
+      "text": "Premium Economy or Business Class is permitted for flights exceeding 6 hours.",
+      "cites": [
+       "S2"
+      ],
+      "role": "not_used"
+     },
+     {
+      "id": "C3",
+      "kind": "ruling",
+      "text": "Executive Directive ED-2026-07 prevails over the Human Resources & Hiring Policy Handbook because a lower-authority document cannot override one of higher authority.",
+      "cites": [],
+      "prevails": [
+       "S1"
+      ],
+      "superseded": [
+       "S2"
+      ],
+      "basis": "authority_gate"
+     }
+    ],
+    "fixing": [
+     "C3: the reason given is 'effective_date'; the trust rules' reason is ['authority_gate']."
+    ],
+    "written_with": "the Resolver's decision",
+    "did": "Gemini (gemini-3.5-flash-lite) read every version of the rule and wrote an answer made of claims, each citing a source, plus a ruling on which source should win. This is a rewrite: it was told what was wrong with the previous draft.",
+    "happened": "Wrote 3 claims. The draft says: Economy Class is mandatory for all flights under 10 hours [S1]. Executive Directive ED-2026-07 applies over the Human Resources & Hiring Policy Handbook because a lower-authority document cannot override one of higher authority [S2, S1]. Therefore, you cannot ",
+    "passes": "The draft and its claims, to the Critic for checking.",
+    "items": [
+     {
+      "label": "Economy Class is mandatory for all flights under 10 hours.",
+      "note": "C1 · fact"
+     },
+     {
+      "label": "Premium Economy or Business Class is permitted for flights exceeding 6 hours.",
+      "note": "C2 · fact"
+     },
+     {
+      "label": "Executive Directive ED-2026-07 prevails over the Human Resources & Hiring Policy Handbook because a lower-authority document cannot override one of higher authority.",
+      "note": "C3 · ruling"
+     }
+    ]
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 18,
+   "key": "critic_citation_check",
+   "title": "Citation check (round 2)",
+   "status": "ok",
+   "duration_ms": 0.4,
+   "detail": {
+    "claims_checked": 3,
+    "problems": [],
+    "did": "Checked that every source the draft cites exists, and that each value it states appears in the passage it cites.",
+    "happened": "All 3 claims cite real sources, and every value appears in them.",
+    "passes": "The claims, to the cross-check.",
+    "items": []
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 19,
+   "key": "critic_cross_check",
+   "title": "Cross-check passages (NLI) (round 2)",
+   "status": "warn",
+   "duration_ms": 2.9,
+   "detail": {
+    "passages": 11,
+    "retrieved": [
+     {
+      "chunk_id": "D-5c43592d252a:p09",
+      "doc_uid": "D-5c43592d252a",
+      "doc_id": "ED-2026-07",
+      "title": "CONFIDENTIAL • EXECUTIVE DIRECTIVE NO. ED-2026-07 • IMMEDIATE EFFECT",
+      "doc_type": "DIRECTIVE",
+      "clause_no": "P9",
+      "authority": 0,
+      "effective_date": "2026-08-10",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "[ED-4.1] Reverting Section 7.1 of v3.0, Economy Class is mandatory for all flights under 10 hours (tightened from 6 hours). Business class requires both VP and CFO dual sign-off.",
+      "kind": "clause",
+      "label": "S1",
+      "in_force": true,
+      "why": "in force",
+      "compared": false
+     },
+     {
+      "chunk_id": "D-c944464f3c70:p03",
+      "doc_uid": "D-c944464f3c70",
+      "doc_id": "HR-POL-2025-004",
+      "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+      "doc_type": "POLICY",
+      "clause_no": "P3",
+      "authority": 1,
+      "effective_date": "2025-02-01",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "Premium Economy or Business Class is permitted for flights exceeding 6 hours.",
+      "kind": "clause",
+      "label": "S2",
+      "in_force": true,
+      "why": "in force",
+      "compared": true
+     },
+     {
+      "chunk_id": "D-5c43592d252a:t17",
+      "doc_uid": "D-5c43592d252a",
+      "doc_id": "ED-2026-07",
+      "title": "CONFIDENTIAL • EXECUTIVE DIRECTIVE NO. ED-2026-07 • IMMEDIATE EFFECT",
+      "doc_type": "DIRECTIVE",
+      "clause_no": null,
+      "authority": 0,
+      "effective_date": "2026-08-10",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "Flight Business Class Threshold | > 6 hours | > 10 hours (VP + CFO approval) | Binding Override",
+      "kind": "table_row",
+      "label": "S3",
+      "in_force": true,
+      "why": "in force",
+      "compared": false
+     },
+     {
+      "chunk_id": "D-54777f65cd29:c7.1",
+      "doc_uid": "D-54777f65cd29",
+      "doc_id": "HR-POL-2024-001",
+      "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+      "doc_type": "POLICY",
+      "clause_no": "7.1",
+      "authority": 1,
+      "effective_date": "2024-01-15",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "Economy class is mandatory for all domestic flights and international flights with a scheduled flight duration under 8 hours.",
+      "kind": "clause",
+      "label": "S4",
+      "in_force": true,
+      "why": "in force",
+      "compared": true
+     },
+     {
+      "chunk_id": "D-54777f65cd29:c7.1:f2",
+      "doc_uid": "D-54777f65cd29",
+      "doc_id": "HR-POL-2024-001",
+      "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+      "doc_type": "POLICY",
+      "clause_no": "7.1(2)",
+      "authority": 1,
+      "effective_date": "2024-01-15",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "Economy class is mandatory for all domestic flights and international flights with a scheduled flight duration under 8 hours.",
+      "kind": "clause",
+      "label": "S5",
+      "in_force": true,
+      "why": "in force",
+      "compared": true
+     },
+     {
+      "chunk_id": "D-54777f65cd29:c7.1:f3",
+      "doc_uid": "D-54777f65cd29",
+      "doc_id": "HR-POL-2024-001",
+      "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+      "doc_type": "POLICY",
+      "clause_no": "7.1(3)",
+      "authority": 1,
+      "effective_date": "2024-01-15",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "Business class may be booked with VP approval for flights exceeding 8 hours.",
+      "kind": "clause",
+      "label": null,
+      "in_force": true,
+      "why": "in force",
+      "compared": true
+     },
+     {
+      "chunk_id": "D-c944464f3c70:c7.1",
+      "doc_uid": "D-c944464f3c70",
+      "doc_id": "HR-POL-2025-004",
+      "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+      "doc_type": "POLICY",
+      "clause_no": "7.1",
+      "authority": 1,
+      "effective_date": "2025-02-01",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "Air Travel: Economy class is mandatory for all flights under 6 hours (reduced from 8 hours).",
+      "kind": "clause",
+      "label": null,
+      "in_force": true,
+      "why": "in force",
+      "compared": true
+     },
+     {
+      "chunk_id": "D-54777f65cd29:c7.2:f2",
+      "doc_uid": "D-54777f65cd29",
+      "doc_id": "HR-POL-2024-001",
+      "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+      "doc_type": "POLICY",
+      "clause_no": "7.2(2)",
+      "authority": 1,
+      "effective_date": "2024-01-15",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "International travel per diem is $90 USD/day.",
+      "kind": "clause",
+      "label": null,
+      "in_force": true,
+      "why": "in force",
+      "compared": true
+     },
+     {
+      "chunk_id": "D-c944464f3c70:c7.2:f2",
+      "doc_uid": "D-c944464f3c70",
+      "doc_id": "HR-POL-2025-004",
+      "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+      "doc_type": "POLICY",
+      "clause_no": "7.2(2)",
+      "authority": 1,
+      "effective_date": "2025-02-01",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "International travel per diem increases to $110 USD/day.",
+      "kind": "clause",
+      "label": null,
+      "in_force": true,
+      "why": "in force",
+      "compared": true
+     },
+     {
+      "chunk_id": "D-c944464f3c70:c7.2",
+      "doc_uid": "D-c944464f3c70",
+      "doc_id": "HR-POL-2025-004",
+      "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+      "doc_type": "POLICY",
+      "clause_no": "7.2",
+      "authority": 1,
+      "effective_date": "2025-02-01",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "Daily Meal Per Diem: Domestic travel per diem increases to $75 USD/day (₹2,500 INR/day in India). International travel per diem increases to $110 USD/day.",
+      "kind": "clause",
+      "label": null,
+      "in_force": true,
+      "why": "in force",
+      "compared": true
+     },
+     {
+      "chunk_id": "D-54777f65cd29:c7.2",
+      "doc_uid": "D-54777f65cd29",
+      "doc_id": "HR-POL-2024-001",
+      "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+      "doc_type": "POLICY",
+      "clause_no": "7.2",
+      "authority": 1,
+      "effective_date": "2024-01-15",
+      "expiry_date": null,
+      "status": "APPROVED",
+      "text": "Domestic travel per diem is $60 USD/day (₹2,000 INR/day in India).",
+      "kind": "clause",
+      "label": null,
+      "in_force": true,
+      "why": "in force",
+      "compared": true
+     }
+    ],
+    "related_pairs": 16,
+    "contradictions": [
+     {
+      "a": {
+       "chunk_id": "D-54777f65cd29:c7.2:f2",
+       "doc_uid": "D-54777f65cd29",
+       "doc_id": "HR-POL-2024-001",
+       "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+       "doc_type": "POLICY",
+       "clause_no": "7.2(2)",
+       "authority": 1,
+       "effective_date": "2024-01-15",
+       "expiry_date": null,
+       "status": "APPROVED",
+       "text": "International travel per diem is $90 USD/day.",
+       "kind": "clause",
+       "in_force": true,
+       "why": "in force"
+      },
+      "b": {
+       "chunk_id": "D-c944464f3c70:c7.2:f2",
+       "doc_uid": "D-c944464f3c70",
+       "doc_id": "HR-POL-2025-004",
+       "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+       "doc_type": "POLICY",
+       "clause_no": "7.2(2)",
+       "authority": 1,
+       "effective_date": "2025-02-01",
+       "expiry_date": null,
+       "status": "APPROVED",
+       "text": "International travel per diem increases to $110 USD/day.",
+       "kind": "clause",
+       "in_force": true,
+       "why": "in force"
+      },
+      "contradiction": 0.995
+     },
+     {
+      "a": {
+       "chunk_id": "D-54777f65cd29:c7.2:f2",
+       "doc_uid": "D-54777f65cd29",
+       "doc_id": "HR-POL-2024-001",
+       "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+       "doc_type": "POLICY",
+       "clause_no": "7.2(2)",
+       "authority": 1,
+       "effective_date": "2024-01-15",
+       "expiry_date": null,
+       "status": "APPROVED",
+       "text": "International travel per diem is $90 USD/day.",
+       "kind": "clause",
+       "in_force": true,
+       "why": "in force"
+      },
+      "b": {
+       "chunk_id": "D-c944464f3c70:c7.2",
+       "doc_uid": "D-c944464f3c70",
+       "doc_id": "HR-POL-2025-004",
+       "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+       "doc_type": "POLICY",
+       "clause_no": "7.2",
+       "authority": 1,
+       "effective_date": "2025-02-01",
+       "expiry_date": null,
+       "status": "APPROVED",
+       "text": "Daily Meal Per Diem: Domestic travel per diem increases to $75 USD/day (₹2,500 INR/day in India). International travel per diem increases to $110 USD/day.",
+       "kind": "clause",
+       "in_force": true,
+       "why": "in force"
+      },
+      "contradiction": 0.996
+     },
+     {
+      "a": {
+       "chunk_id": "D-c944464f3c70:c7.2",
+       "doc_uid": "D-c944464f3c70",
+       "doc_id": "HR-POL-2025-004",
+       "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+       "doc_type": "POLICY",
+       "clause_no": "7.2",
+       "authority": 1,
+       "effective_date": "2025-02-01",
+       "expiry_date": null,
+       "status": "APPROVED",
+       "text": "Daily Meal Per Diem: Domestic travel per diem increases to $75 USD/day (₹2,500 INR/day in India). International travel per diem increases to $110 USD/day.",
+       "kind": "clause",
+       "in_force": true,
+       "why": "in force"
+      },
+      "b": {
+       "chunk_id": "D-54777f65cd29:c7.2",
+       "doc_uid": "D-54777f65cd29",
+       "doc_id": "HR-POL-2024-001",
+       "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+       "doc_type": "POLICY",
+       "clause_no": "7.2",
+       "authority": 1,
+       "effective_date": "2024-01-15",
+       "expiry_date": null,
+       "status": "APPROVED",
+       "text": "Domestic travel per diem is $60 USD/day (₹2,000 INR/day in India).",
+       "kind": "clause",
+       "in_force": true,
+       "why": "in force"
+      },
+      "contradiction": 0.984
+     }
+    ],
+    "nli_threshold": 0.8,
+    "for_the_resolver": 3,
+    "note": "Contradictions between passages that are both still current go to the Resolver, which decides by the trust rules.",
+    "did": "Used NLI to compare the retrieved passages that are about the same rule, looking for two that contradict each other.",
+    "happened": "11 passages were retrieved and 16 pairs were compared. 3 pairs contradict each other (NLI confidence at or above 80%).",
+    "passes": "The conflict between sources that are both in force, to the Resolver, which decides which one applies.",
+    "items": [
+     {
+      "label": "HR-POL-2024-001 (clause 7.2(2)) and HR-POL-2025-004 (clause 7.2(2))",
+      "note": "100%"
+     },
+     {
+      "label": "HR-POL-2024-001 (clause 7.2(2)) and HR-POL-2025-004 (clause 7.2)",
+      "note": "100%"
+     },
+     {
+      "label": "HR-POL-2025-004 (clause 7.2) and HR-POL-2024-001 (clause 7.2)",
+      "note": "98%"
+     }
+    ]
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 20,
+   "key": "critic_split_claims",
+   "title": "Split into claims (round 2)",
+   "status": "ok",
+   "duration_ms": 0.2,
+   "detail": {
+    "claims": [
+     {
+      "id": "C1",
+      "kind": "fact",
+      "text": "Economy Class is mandatory for all flights under 10 hours.",
+      "cites": [
+       "S1"
+      ]
+     },
+     {
+      "id": "C2",
+      "kind": "fact",
+      "text": "Premium Economy or Business Class is permitted for flights exceeding 6 hours.",
+      "cites": [
+       "S2"
+      ]
+     },
+     {
+      "id": "C3",
+      "kind": "ruling",
+      "text": "Executive Directive ED-2026-07 prevails over the Human Resources & Hiring Policy Handbook because a lower-authority document cannot override one of higher authority.",
+      "cites": []
+     }
+    ],
+    "did": "Checked that each claim states one fact, so each can be checked on its own.",
+    "happened": "Read 3 claims.",
+    "passes": "The claims, to the pro and con check.",
+    "items": [
+     {
+      "label": "Economy Class is mandatory for all flights under 10 hours.",
+      "note": "C1 · fact"
+     },
+     {
+      "label": "Premium Economy or Business Class is permitted for flights exceeding 6 hours.",
+      "note": "C2 · fact"
+     },
+     {
+      "label": "Executive Directive ED-2026-07 prevails over the Human Resources & Hiring Policy Handbook because a lower-authority document cannot override one of higher authority.",
+      "note": "C3 · ruling"
+     }
+    ]
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 21,
+   "key": "critic_argue_claims",
+   "title": "Argue each claim (pro and con) (round 2)",
+   "status": "ok",
+   "duration_ms": 543.5,
+   "detail": {
+    "claims": [
+     {
+      "id": "C1",
+      "checked": 7,
+      "supporting": 1,
+      "contradicting": 4,
+      "pro": [
+       {
+        "chunk_id": "D-5c43592d252a:p09",
+        "doc_uid": "D-5c43592d252a",
+        "doc_id": "ED-2026-07",
+        "title": "CONFIDENTIAL • EXECUTIVE DIRECTIVE NO. ED-2026-07 • IMMEDIATE EFFECT",
+        "doc_type": "DIRECTIVE",
+        "clause_no": "P9",
+        "authority": 0,
+        "effective_date": "2026-08-10",
+        "expiry_date": null,
+        "status": "APPROVED",
+        "text": "[ED-4.1] Reverting Section 7.1 of v3.0, Economy Class is mandatory for all flights under 10 hours (tightened from 6 hours). Business class requires both VP and CFO dual sign-off.",
+        "kind": "clause",
+        "via": "cited",
+        "entailment": 1.0,
+        "contradiction": 0.0,
+        "in_force": true,
+        "why": "in force",
+        "label": "S1"
+       }
+      ],
+      "con": [
+       {
+        "chunk_id": "D-c944464f3c70:p03",
+        "doc_uid": "D-c944464f3c70",
+        "doc_id": "HR-POL-2025-004",
+        "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+        "doc_type": "POLICY",
+        "clause_no": "P3",
+        "authority": 1,
+        "effective_date": "2025-02-01",
+        "expiry_date": null,
+        "status": "APPROVED",
+        "text": "Premium Economy or Business Class is permitted for flights exceeding 6 hours.",
+        "kind": "clause",
+        "via": "same rule",
+        "entailment": 0.0004,
+        "contradiction": 0.896,
+        "in_force": true,
+        "why": "in force",
+        "label": "S2"
+       },
+       {
+        "chunk_id": "D-5c43592d252a:t17",
+        "doc_uid": "D-5c43592d252a",
+        "doc_id": "ED-2026-07",
+        "title": "CONFIDENTIAL • EXECUTIVE DIRECTIVE NO. ED-2026-07 • IMMEDIATE EFFECT",
+        "doc_type": "DIRECTIVE",
+        "clause_no": null,
+        "authority": 0,
+        "effective_date": "2026-08-10",
+        "expiry_date": null,
+        "status": "APPROVED",
+        "text": "Flight Business Class Threshold | > 6 hours | > 10 hours (VP + CFO approval) | Binding Override",
+        "kind": "table_row",
+        "via": "same rule",
+        "entailment": 0.0001,
+        "contradiction": 0.989,
+        "in_force": true,
+        "why": "in force",
+        "label": "S3"
+       },
+       {
+        "chunk_id": "D-c944464f3c70:c7.1",
+        "doc_uid": "D-c944464f3c70",
+        "doc_id": "HR-POL-2025-004",
+        "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+        "doc_type": "POLICY",
+        "clause_no": "7.1",
+        "authority": 1,
+        "effective_date": "2025-02-01",
+        "expiry_date": null,
+        "status": "APPROVED",
+        "text": "Air Travel: Economy class is mandatory for all flights under 6 hours (reduced from 8 hours).",
+        "kind": "clause",
+        "via": "search",
+        "entailment": 0.0018,
+        "contradiction": 0.9847,
+        "in_force": true,
+        "why": "in force",
+        "label": null
+       },
+       {
+        "chunk_id": "D-54777f65cd29:c7.1:f3",
+        "doc_uid": "D-54777f65cd29",
+        "doc_id": "HR-POL-2024-001",
+        "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+        "doc_type": "POLICY",
+        "clause_no": "7.1(3)",
+        "authority": 1,
+        "effective_date": "2024-01-15",
+        "expiry_date": null,
+        "status": "APPROVED",
+        "text": "Business class may be booked with VP approval for flights exceeding 8 hours.",
+        "kind": "clause",
+        "via": "search",
+        "entailment": 0.0,
+        "contradiction": 0.9972,
+        "in_force": true,
+        "why": "in force",
+        "label": null
+       }
+      ]
+     },
+     {
+      "id": "C2",
+      "checked": 7,
+      "supporting": 1,
+      "contradicting": 0,
+      "pro": [
+       {
+        "chunk_id": "D-c944464f3c70:p03",
+        "doc_uid": "D-c944464f3c70",
+        "doc_id": "HR-POL-2025-004",
+        "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+        "doc_type": "POLICY",
+        "clause_no": "P3",
+        "authority": 1,
+        "effective_date": "2025-02-01",
+        "expiry_date": null,
+        "status": "APPROVED",
+        "text": "Premium Economy or Business Class is permitted for flights exceeding 6 hours.",
+        "kind": "clause",
+        "via": "cited",
+        "entailment": 1.0,
+        "contradiction": 0.0,
+        "in_force": true,
+        "why": "in force",
+        "label": "S2"
+       }
+      ],
+      "con": []
+     }
+    ],
+    "entail_threshold": 0.8,
+    "contradict_threshold": 0.8,
+    "did": "For each claim, asked NLI whether each passage supports it or contradicts it. It looked at the cited passages, the other versions and a fresh search of the corpus.",
+    "happened": "C1: 7 passages checked, 1 support it, 4 contradict it. C2: 7 passages checked, 1 support it, 0 contradict it.",
+    "passes": "The evidence for and against each claim, to the date and scope check."
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 22,
+   "key": "critic_date_scope",
+   "title": "Date and scope (round 2)",
+   "status": "ok",
+   "duration_ms": 0.0,
+   "detail": {
+    "as_of": "2026-12-29",
+    "region": null,
+    "notes": [],
+    "out_of_date": {},
+    "claims": [
+     {
+      "id": "C1",
+      "role": "applies",
+      "in_force": true
+     },
+     {
+      "id": "C2",
+      "role": "not_used",
+      "in_force": true
+     }
+    ],
+    "did": "Checked that each cited source is in force on the as-of date, and that the rule's region and any group named in the question fit.",
+    "happened": "Every cited source is in force. Nothing about region or group needed attention.",
+    "passes": "Which claims rest on a source in force, to the Judge."
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 23,
+   "key": "critic_judge",
+   "title": "Judge (round 2)",
+   "status": "ok",
+   "duration_ms": 0.0,
+   "detail": {
+    "route": "pass",
+    "verdicts": {
+     "SUPPORTED": 3
+    },
+    "issues": [],
+    "goes_to": "Resolver",
+    "passed_on": {
+     "conflicts_between_current_versions": 3,
+     "current_passages_outside_the_rule": 2,
+     "exception_group": null
+    },
+    "did": "Gave each claim a verdict (supported, unsupported or stale) from the evidence, and decided whether the draft can go on.",
+    "happened": "Verdicts: 3 supported. The draft holds up against the sources.",
+    "passes": "The draft, with what the Critic found (3 conflicts between current versions), to the Resolver."
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 24,
+   "key": "route",
+   "title": "Route (round 2)",
+   "status": "ok",
+   "duration_ms": 0.0,
+   "detail": {
+    "route": "pass",
+    "goes_to": "Finalize",
+    "issues": [],
+    "note": "The draft's ruling is compared with the Resolver's decision.",
+    "did": "Compared the draft's ruling (which sources win, and why) with the Resolver's decision.",
+    "happened": "The Resolver decided Economy Class (the source with the higher authority). The draft agrees with the decision.",
+    "passes": "The draft, to Finalize."
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 25,
+   "key": "finalize",
+   "title": "Finalize: cite and set the status",
+   "status": "ok",
+   "duration_ms": 0.4,
+   "detail": {
+    "status": "CONFLICT_RESOLVED",
+    "outcome": "verified",
+    "escalated": false,
+    "cited": 5,
+    "checked_numbers": "every number in the answer is in a source",
+    "did": "Fixed the status, the value and the sources shown to the user.",
+    "happened": "Status conflict resolved. Outcome: verified. 5 sources cited.",
+    "passes": "The answer, to the user, and the record, to the Passport."
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  },
+  {
+   "idx": 26,
+   "key": "passport",
+   "title": "Passport: write the hash-chained record",
+   "status": "ok",
+   "duration_ms": 1.2,
+   "detail": {
+    "hash": "fdcddcecbdeeb56c85be599b5251141466f04996fa20a37e7e103c7e465c205b",
+    "trust_config_version": 1,
+    "did": "Wrote the question, the sources, the claim verdicts and the decision into the hash-chained audit log.",
+    "happened": "Record fdcddcecbdee… written under trust rules v1.",
+    "passes": "Nothing. This is the end of the run."
+   },
+   "at": "2026-12-22T23:45:26.127+00:00"
+  }
+ ]
+}

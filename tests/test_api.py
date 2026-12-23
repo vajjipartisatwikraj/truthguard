@@ -210,3 +210,14 @@ def test_dev_mode_is_read_only_and_records_the_ask(client):
     assert client.post("/api/dev/workflows", json={}, headers=CSRF).status_code == 405
     assert client.delete(f"/api/dev/workflows/{items[0]['id']}", headers=CSRF).status_code == 405
     assert "ask" in client.get("/api/dev/pipelines").json()["pipelines"]
+    # the catalog names every step the pipeline records, and ships a sample run (same login: the sign-in is rate limited)
+    cat = client.get("/api/dev/pipelines").json()
+    ask = cat["pipelines"]["ask"]
+    stage = {s["key"]: s.get("agent") for s in ask["steps"]}
+    assert stage["applies"] == "retriever"                       # "who the rule applies to" sits with the other retrieval steps
+    assert {s.get("agent") for s in ask["steps"]} <= {a["key"] for a in ask["agents"]}
+    sample = client.get("/api/dev/sample").json()
+    assert sample["kind"] == "ask" and sample["summary"]["status"] == "CONFLICT_RESOLVED"
+    recorded = {s["key"] for s in sample["steps"]}
+    assert recorded <= set(stage)                                  # every step the sample recorded has a stage and a description
+    assert {"delete", "ingest"} <= set(cat["pipelines"]) and set(cat["by"]) == {"code", "llm", "model", "search"}

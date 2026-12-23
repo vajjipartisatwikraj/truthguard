@@ -1,25 +1,27 @@
 import type { ReactNode } from 'react';
 import { Badge, CodeBlock, KeyValue, StatusBadge, Table, type Column } from '@/ui';
 import { fmtMs, ruleLabel } from '@/lib/format';
-import type { CatalogStep, Step } from './types';
+import { BY_LABEL, type CatalogStep, type Step } from './types';
 import s from './StepDetail.module.css';
 
 const STATUS_BADGE = { ok: ['ok', 'Done'], warn: ['warn', 'Needs attention'], fail: ['danger', 'Failed'], skipped: ['neutral', 'Skipped'] } as const;
 
-/** Everything recorded about one step, in plain words first and raw data last. */
-export function StepDetail({ step, info }: { step: Step; info?: CatalogStep }) {
+/** Everything recorded about one step, in plain words first and raw data last. `bare` leaves out the heading, for a list that already shows it. */
+export function StepDetail({ step, info, bare }: { step: Step; info?: CatalogStep; bare?: boolean }) {
   const [tone, word] = STATUS_BADGE[step.status];
   return (
     <div className={s.wrap}>
-      <header className={s.head}>
-        <h3 className={s.title}>{step.title}</h3>
-        <Badge tone={tone} size="sm">{word}</Badge>
-        {step.duration_ms != null ? <span className={s.time}>{fmtMs(step.duration_ms)}</span> : null}
-      </header>
+      {bare ? null : (
+        <header className={s.head}>
+          <h3 className={s.title}>{step.title}</h3>
+          <Badge tone={tone} size="sm">{word}</Badge>
+          {step.duration_ms != null ? <span className={s.time}>{fmtMs(step.duration_ms)}</span> : null}
+        </header>
+      )}
       {info ? (
         <div className={s.info}>
           {step.detail?.did ? null : <p>{info.does}</p>}
-          <p className={s.where}>Code: <code>{info.where}</code></p>
+          <p className={s.where}>{info.by ? <>{BY_LABEL[info.by]} · </> : null}Code: <code>{info.where}</code></p>
         </div>
       ) : null}
       <Body step={step} />
@@ -67,6 +69,7 @@ function Record({ step }: { step: Step }) {
         { label: 'Region', value: d.region ?? 'not named' },
       ]} />;
     case 'retrieve': return <Retrieve d={d} />;
+    case 'applies': return <Applies d={d} />;
     case 'resolve': return <Resolve d={d} />;
     case 'critic': return <Critic d={d} />;
     case 'critic_citation_check':
@@ -94,7 +97,8 @@ function Record({ step }: { step: Step }) {
     case 'route':
       return <KeyValue items={[{ label: 'Route', value: String(d.route).replace('_', ' ') }, { label: 'Goes to', value: d.goes_to ?? 'Resolver' }, { label: 'Sent back with', value: d.issues?.length ? d.issues.join(' | ') : 'nothing to fix' }, { label: 'Action', value: d.action ? `Resolve again: ${d.action.type}` : 'none' }]} />;
     case 'finalize':
-      return <KeyValue items={[{ label: 'Status', value: d.status }, { label: 'Outcome', value: d.outcome }, { label: 'Escalated to a person', value: d.escalated ? 'yes' : 'no' }, { label: 'Sources cited', value: String(d.cited) }]} />;
+      return <KeyValue items={[{ label: 'Status', value: d.status }, { label: 'Outcome', value: d.outcome }, { label: 'Escalated to a person', value: d.escalated ? 'yes' : 'no' }, { label: 'Sources cited', value: String(d.cited) },
+        ...(d.checked_numbers ? [{ label: 'Numbers in the answer', value: String(d.checked_numbers) }] : []), ...(d.calculation ? [{ label: 'Computed', value: String(d.calculation) }] : [])]} />;
     case 'synthesize':
       if (d.claims) return (
         <div className={s.stack}>
@@ -160,6 +164,24 @@ function Retrieve({ d }: { d: Record<string, any> }) {
   );
 }
 
+/** Every rule on the topic against the facts the person gave: which one is written for them. */
+function Applies({ d }: { d: Record<string, any> }) {
+  const rules: any[] = d.rules ?? [];
+  const tone = (x: string) => (x === 'yes' ? 'ok' : x === 'no' ? 'neutral' : 'warn') as 'ok' | 'neutral' | 'warn';
+  const word = (x: string) => (x === 'yes' ? 'Applies' : x === 'no' ? 'Does not apply' : 'Cannot tell');
+  const cols: Column<any>[] = [
+    { key: 'r', header: 'Rule', cell: (x) => <><strong>{x.value ?? '—'}</strong><span className={s.sub}>{x.rule}</span></> },
+    { key: 'c', header: 'When', cell: (x) => (x.conditions ?? []).map((c: any) => `${c.attribute} ${c.relation} ${c.value}`).join('; ') || 'always', hideBelow: 'sm' },
+    { key: 's', header: 'For this person', cell: (x) => <Badge size="sm" tone={tone(x.state)}>{word(x.state)}</Badge> },
+  ];
+  return (
+    <div className={s.stack}>
+      {d.facts?.length ? <p>Facts the person gave: {d.facts.map((f: any) => `${String(f.name).replace(/_/g, ' ')} ${f.value}`).join('; ')}.</p> : null}
+      {rules.length ? <Table caption="Rules on this topic" columns={cols} rows={rules} rowKey={(x) => `${x.rule}|${x.value}`} /> : null}
+      {d.caveats?.length ? <><p className={s.lead}>Also said about it</p><ol className={s.rules}>{d.caveats.map((c: any, i: number) => <li key={i}>{typeof c === 'string' ? c : c.text ?? JSON.stringify(c)}</li>)}</ol></> : null}
+    </div>
+  );
+}
 function Resolve({ d }: { d: Record<string, any> }) {
   const rows = [...(d.winners ?? []).map((w: any) => ({ ...w, applies: true })), ...(d.not_used ?? []).map((w: any) => ({ ...w, applies: false }))];
   const cols: Column<any>[] = [

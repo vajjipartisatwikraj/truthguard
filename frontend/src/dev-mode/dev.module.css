@@ -23,12 +23,30 @@
   .runRow .runTitle { grid-column: 1 / -1; white-space: normal; }
   .runMeta.hideSm { display: none; }
 }
-.pipeGrid { display: grid; gap: var(--s-6); }
-.compGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s-3); }
-.comp { padding: var(--s-4); background: var(--c-surface-2); border-radius: var(--r-3); display: grid; gap: var(--s-1); }
+.filterBar { padding: var(--s-4); border-bottom: var(--bw) solid var(--c-border); }
+.runValue { display: block; font-size: var(--t-xs); font-weight: var(--w-semibold); color: var(--c-text-2); overflow: hidden; text-overflow: ellipsis; }
+/* the components, one row each: name, what it does, where it lives */
+.compList { margin: 0; display: grid; }
+.compRow { display: grid; grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr); gap: var(--s-1) var(--s-5); padding: var(--s-3) 0; border-top: var(--bw) solid var(--c-border); }
+.compRow:first-child { border-top: 0; padding-top: 0; }
 .compName { font-weight: var(--w-semibold); }
-.compWhere { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--c-text-3); }
-.stepInfo { display: grid; gap: var(--s-3); font-size: var(--t-sm); color: var(--c-text-2); }
+.compDoes { margin: 0; display: grid; gap: 2px; color: var(--c-text-2); max-width: var(--measure); }
+.compWhere { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--c-text-3); overflow-wrap: anywhere; }
+@media (max-width: 40rem) { .compRow { grid-template-columns: minmax(0, 1fr); } }
+/* who does the work: four tags, each with one line */
+.legend { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--s-2) var(--s-5); padding: var(--s-3) var(--s-4); background: var(--c-surface-2); border-radius: var(--r-2); }
+.legendRow { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: start; gap: var(--s-3); font-size: var(--t-xs); }
+.legendRow dt { padding-top: 1px; }
+.legendRow dd { margin: 0; color: var(--c-text-2); line-height: var(--lh-snug); }
+/* the sample question, and the result of a run */
+.sampleQ { margin: 0; display: grid; gap: var(--s-2); padding: var(--s-4); background: var(--c-surface-2); border-radius: var(--r-2); }
+.sampleText { margin: 0; font-size: var(--t-md); font-weight: var(--w-semibold); line-height: var(--lh-snug); color: var(--c-text); max-width: var(--measure); }
+.sampleResult { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); font-size: var(--t-sm); }
+.intro { margin: 0; max-width: var(--measure); color: var(--c-text-2); }
+.result { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+.resultValue { font-size: var(--t-lg); font-weight: var(--w-bold); line-height: var(--lh-tight); }
+.resultMeta { font-size: var(--t-sm); color: var(--c-text-3); font-variant-numeric: tabular-nums; }
+.stepInfo { display: grid; gap: var(--s-3); justify-items: start; font-size: var(--t-sm); color: var(--c-text-2); }
 
 /* the controls and the workspace, which can go full screen together */
 .fsFrame { display: grid; gap: var(--s-5); }

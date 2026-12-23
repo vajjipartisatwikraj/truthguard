@@ -14,5 +14,6 @@ Each document follows `templates/component.md` (purpose, variants, states, behav
 | [status-badge.md](status-badge.md) | StatusBadge, Badge | `ui/StatusBadge.tsx` |
 | [domain-components.md](domain-components.md) | AnswerCard, SourceCitation, ConflictComparison, EscalationCard, PassportViewer | `domain/` |
 | [pipeline-flow.md](pipeline-flow.md) | PipelineFlow, useReplay, StepDetail (Dev Mode) | `dev-mode/` |
+| [run-story.md](run-story.md) | RunStory, StageGuide, WorkTag (Dev Mode) | `dev-mode/` |
 
 Rules for every component: tokens only, a visible focus state, a disabled and a loading state where relevant, keyboard operable, no nested bordered panels.

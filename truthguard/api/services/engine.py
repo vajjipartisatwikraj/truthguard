@@ -17,8 +17,6 @@ from ...audit import AuditLog
 from ...answering.chain import TruthGuard
 from ...config import REFERENCE_DATE
 from ...ingestion.delete import delete_document
-from ...ingestion.delete import delete_document
-from ...ingestion.delete import delete_document
 from ...ingestion.pipeline import ingest_paths
 from ...resolver import Resolver
 from ...answering.workflow import AnswerWorkflow
@@ -203,33 +201,47 @@ class EngineService:
                 status=status, summary=dict(total_seconds=round(time.perf_counter() - t_start, 1)))
         return dict(summary, doc_uid=self._doc_uid(sha256))
 
-    def delete_document(self, uid: str) -> Optional[dict]:
+    def delete_document(self, uid: str, by: str = "admin") -> Optional[dict]:
         """Runs on the engine thread: closes the engine, removes the document and everything made from it, loads the index again."""
+        out, status, t_reload = None, "ok", 0.0
         try:
             self._close()
-            return delete_document(self.settings.engine, uid)
+            out = delete_document(self.settings.engine, uid)
+            return out
+        except Exception as e:
+            status = "fail"
+            log.exception("deletion failed")
+            out = dict(error=type(e).__name__)
+            raise
         finally:
+            t = time.perf_counter()
             self._boot()
-
-    def delete_document(self, uid: str) -> Optional[dict]:
-        """Runs on the engine thread: closes the engine, removes the document and everything made from it, loads the index again."""
-        try:
-            self._close()
-            return delete_document(self.settings.engine, uid)
-        finally:
-            self._boot()
-
-    def delete_document(self, uid: str) -> Optional[dict]:
-        """Runs on the engine thread: closes the engine, removes the document and everything made from it, loads the index again."""
-        try:
-            self._close()
-            return delete_document(self.settings.engine, uid)
-        finally:
-            self._boot()
+            t_reload = (time.perf_counter() - t) * 1000
+            if out is not None:                      # nothing is recorded for a document that did not exist
+                self.tracer.record("delete", f"del-{uid}-{time.time():.0f}", f"Delete {out.get('doc_id') or uid}",
+                                   _delete_steps(out, by, t_reload), status=status,
+                                   summary=None if out.get("error") else dict(document=out.get("doc_id"), rules_removed=out.get("rules_removed"), rules_left=out.get("rules_left")))
 
     def _doc_uid(self, sha256: str) -> Optional[str]:
         row = self._tg.resolver.db.execute("SELECT doc_uid FROM aliases WHERE sha256=? LIMIT 1", (sha256,)).fetchone() if self._tg else None
         return row["doc_uid"] if row else None
+
+
+def _delete_steps(out: dict, by: str, reload_ms: float) -> list:
+    """The deletion as Dev Mode steps, from what `ingestion.delete.delete_document` reports."""
+    if out.get("error"):
+        return [step("request", "Delete requested", dict(by=by)), step("error", "Deletion stopped", out, status="fail"),
+                step("reload", "Engine reloads the index", ms=reload_ms)]
+    ms = out.get("ms") or {}
+    gone = {k: out.get(k, 0) for k in ("chunks", "links", "raw_links", "review_items", "private_data_entries", "ingest_log", "file_hashes", "documents")}
+    return [
+        step("request", "Delete requested", dict(by=by, document=out.get("doc_id"), title=out.get("title"), copies=out.get("n_documents")), ms=ms.get("find")),
+        step("remove_vectors", "Remove from the meaning search", dict(vectors=out.get("vectors")), ms=ms.get("vectors")),
+        step("remove_records", "Remove clauses, links and records", gone, ms=ms.get("records")),
+        step("remove_files", "Remove the stored files", dict(files=out.get("files")), ms=ms.get("files")),
+        step("rebuild", "Rebuild the rule index and graph", dict(rules_removed=out.get("rules_removed"), rules_left=out.get("rules_left"), index=out.get("index")), ms=ms.get("rebuild")),
+        step("reload", "Engine reloads the index", ms=reload_ms),
+    ]
 
 
 _INGEST_TITLES = {

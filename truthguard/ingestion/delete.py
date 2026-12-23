@@ -13,6 +13,7 @@ The caller must hold the engine (Retriever and Resolver closed): this opens the 
 """
 from __future__ import annotations
 
+import time
 from pathlib import Path
 from typing import Optional
 
@@ -24,6 +25,14 @@ from .store import Store
 def delete_document(cfg: Config, uid: str, embed: bool = True) -> Optional[dict]:
     """Delete `uid`. Returns what was removed, or None if there is no such document."""
     store = Store(cfg)
+    ms, t = {}, time.perf_counter()
+
+    def lap(name: str) -> None:                     # how long each phase took, for the Dev Mode trace
+        nonlocal t
+        now = time.perf_counter()
+        ms[name] = round((now - t) * 1000, 1)
+        t = now
+
     try:
         db = store.db
         row = db.execute("SELECT doc_uid, doc_id, title, sha256, near_dup_of FROM documents WHERE doc_uid=?", (uid,)).fetchone()
@@ -37,6 +46,7 @@ def delete_document(cfg: Config, uid: str, embed: bool = True) -> Optional[dict]
         shas |= {r[0] for r in db.execute(f"SELECT sha256 FROM aliases WHERE doc_uid IN ({marks})", uids) if r[0]} if not row["near_dup_of"] else set()
         review_ids = [r[0] for r in db.execute(f"SELECT id FROM review_queue WHERE doc_uid IN ({marks})", uids)]
         rules_before = db.execute("SELECT COUNT(DISTINCT rule_key) FROM chunks WHERE rule_key IS NOT NULL").fetchone()[0]
+        lap("find")
 
         # ---- vectors first: they are the one store that is not in the SQL database
         n_vectors = 0
@@ -47,6 +57,7 @@ def delete_document(cfg: Config, uid: str, embed: bool = True) -> Optional[dict]
                 for i in range(0, len(chunk_ids), 256):
                     client.delete("chunks", points_selector=PointIdsList(points=[store.point_id(c) for c in chunk_ids[i:i + 256]]))
                 n_vectors = len(chunk_ids)
+        lap("vectors")
 
         counts = {}
         for i in range(0, len(chunk_ids), 500):
@@ -64,6 +75,7 @@ def delete_document(cfg: Config, uid: str, embed: bool = True) -> Optional[dict]
         ):
             counts[name] = db.execute(sql, args).rowcount
         db.commit()
+        lap("records")
 
         # ---- stored copies of the files
         removed_files = 0
@@ -71,14 +83,16 @@ def delete_document(cfg: Config, uid: str, embed: bool = True) -> Optional[dict]
             for f in Path(cfg.originals_dir).glob(f"{sha}*"):
                 f.unlink(missing_ok=True)
                 removed_files += 1
+        lap("files")
 
         # ---- what was derived from all documents together
         index = build_rule_index(store, embed=embed)
         store.write_graph()
         rules_after = db.execute("SELECT COUNT(DISTINCT rule_key) FROM chunks WHERE rule_key IS NOT NULL").fetchone()[0]
         db.commit()
+        lap("rebuild")
         return dict(doc_uid=uid, doc_id=row["doc_id"], title=row["title"], n_documents=len(uids), vectors=n_vectors, files=removed_files,
                     rules_removed=max(0, rules_before - rules_after), rules_left=rules_after, sha256=sorted(shas), review_ids=review_ids,
-                    index=index, **counts)
+                    index=index, ms=ms, **counts)
     finally:
         store.close()

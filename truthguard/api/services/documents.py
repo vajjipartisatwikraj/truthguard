@@ -129,7 +129,7 @@ class DocumentService:
     # ---- delete
     async def delete(self, user: User, uid: str) -> dict:
         """Remove a document and everything made from it, in one step. The answers already given keep their signed audit record."""
-        removed = await self.engine.call(self.engine.delete_document, uid)
+        removed = await self.engine.call(self.engine.delete_document, uid, user.name)
         if removed is None:
             raise not_found("Document")
         for rid in removed.pop("review_ids"):
@@ -137,21 +137,6 @@ class DocumentService:
         for sha in removed["sha256"]:
             self.db.run("DELETE FROM upload_jobs WHERE sha256=?", (sha,))
             shutil.rmtree(self.s.uploads_dir / sha[:24], ignore_errors=True)         # the copy kept for a retry
-        self.db.run("INSERT INTO document_deletions(doc_uid,doc_id,title,deleted_by,deleted_at,removed_json) VALUES (?,?,?,?,?,?)",
-                    (uid, removed["doc_id"], removed["title"], user.name, now(), json.dumps(removed, default=str)))
-        return removed
-
-    # ---- delete
-    async def delete(self, user: User, uid: str) -> dict:
-        """Remove a document and everything made from it, in one step. The answers already given keep their signed audit record."""
-        removed = await self.engine.call(self.engine.delete_document, uid)
-        if removed is None:
-            raise not_found("Document")
-        for rid in removed.pop("review_ids"):
-            self.db.run("DELETE FROM review_actions WHERE review_id=?", (rid,))
-        for sha in removed["sha256"]:
-            self.db.run("DELETE FROM upload_jobs WHERE sha256=?", (sha,))
-            shutil.rmtree(self.s.uploads_dir / sha[:24], ignore_errors=True)
         self.db.run("INSERT INTO document_deletions(doc_uid,doc_id,title,deleted_by,deleted_at,removed_json) VALUES (?,?,?,?,?,?)",
                     (uid, removed["doc_id"], removed["title"], user.name, now(), json.dumps(removed, default=str)))
         return removed

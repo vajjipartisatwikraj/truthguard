@@ -1,0 +1,4 @@
+.tag { display: inline-flex; align-items: center; min-height: 1.25rem; padding: 0 var(--s-2); border-radius: var(--r-1); font-size: var(--t-xs); font-weight: var(--w-semibold); line-height: 1; white-space: nowrap; background: var(--c-surface-2); color: var(--c-text-2); border: var(--bw) solid var(--c-border); }
+.tag[data-by='llm'] { background: var(--c-accent-soft); color: var(--c-accent); border-color: var(--c-border-strong); }
+.tag[data-by='model'] { background: var(--c-resolved-bg); color: var(--c-resolved); border-color: var(--c-resolved-line); }
+.tag[data-by='search'] { background: var(--c-neutral-bg); color: var(--c-neutral); border-color: var(--c-neutral-line); }

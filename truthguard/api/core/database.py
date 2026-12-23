@@ -30,12 +30,6 @@ CREATE TABLE IF NOT EXISTS review_actions(
 CREATE TABLE IF NOT EXISTS document_deletions(
   id INTEGER PRIMARY KEY AUTOINCREMENT, doc_uid TEXT NOT NULL, doc_id TEXT, title TEXT, deleted_by TEXT NOT NULL, deleted_at TEXT NOT NULL,
   removed_json TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS document_deletions(
-  id INTEGER PRIMARY KEY AUTOINCREMENT, doc_uid TEXT NOT NULL, doc_id TEXT, title TEXT, deleted_by TEXT NOT NULL, deleted_at TEXT NOT NULL,
-  removed_json TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS document_deletions(
-  id INTEGER PRIMARY KEY AUTOINCREMENT, doc_uid TEXT NOT NULL, doc_id TEXT, title TEXT, deleted_by TEXT NOT NULL, deleted_at TEXT NOT NULL,
-  removed_json TEXT NOT NULL);
 """
 
 

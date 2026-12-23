@@ -29,8 +29,8 @@ TABLE_TOPIC = re.compile(r"^(?P<ph>.+?) - (?P<sb>.+?)(?: \((?P<rg>[^)]+)\))?$")
 CURRENCY = {"usd": "usd", "us$": "usd", "$": "usd", "eur": "eur", "€": "eur", "gbp": "gbp", "£": "gbp", "inr": "inr", "₹": "inr"}
 VAL_RE = re.compile(
     r"(?:(?P<cur>USD|EUR|GBP|INR|US\$|\$|€|£|₹)\s?(?P<amt>\d[\d,]*(?:\.\d+)?))|"
-    r"(?:(?P<num>\d[\d,]*(?:\.\d+)?)\s?-?\s?"
-    r"(?P<unit>%|(?:calendar|business|working)\s+days?|hours?|hrs?|kg|months?|weeks?|minutes?|mins?|days?|years?)(?![A-Za-z]))",
+    r"(?:(?P<num>\d[\d,]*(?:\.\d+)?)\s*[-\s]?"
+    r"(?P<unit>%|(?:calendar|business|working)[-\s]+days?|hours?|hrs?|kg|months?|weeks?|minutes?|mins?|days?|years?)(?![A-Za-z]))",
     re.I)
 
 

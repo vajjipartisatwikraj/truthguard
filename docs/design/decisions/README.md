@@ -11,3 +11,4 @@ One short record per decision, so the reason survives. Copy [`../templates/decis
 | [0005](0005-visual-direction.md) | Visual direction (Plus Jakarta Sans, restrained palette) and own graph layout | Accepted |
 | [0006](0006-engine-thread-and-reload.md) | One engine thread; ingestion restarts the engine | Accepted |
 | [0007](0007-relevance-gate.md) | Relevance gate: do not answer from a rule about another topic | Accepted |
+| [0009](0009-dev-mode-story-view.md) | Dev Mode opens a run as a story, and ships a sample run | Accepted |

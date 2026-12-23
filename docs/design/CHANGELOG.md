@@ -27,3 +27,5 @@ Newest first. One line per meaningful change.
 ## 2026-12-22
 - Dev Mode, Analyze step detail: three read-only rows added (policy question, facts the person states, how the question was read). They reuse the existing key-value list, so no new component, token or layout. Trust rules page: Directive added to the document types, with levels 0 to 9. Documents and Graph pages: Directive added to the type filters and labels.
 - Answer card: a third clarification form asks for a missing fact (single-line text field plus Ask again). Reuses TextField, Button and the existing row layout.
+## 2026-12-23
+- Dev Mode redesign (decision 0009): replays open in a Story view (one entry per stage visit, in plain words; Diagram one click away); How it works shows each stage's question, Takes / Gives and who does the work (Code, Language model, Local model, Search index); a real sample run ships at /dev/sample; document deletion is traced. 'Who the rule applies to' sits in the Retriever stage. New components: RunStory, StageGuide, WorkTag (components/run-story.md). Review: reviews/2026-12-23-dev-mode-redesign.md.

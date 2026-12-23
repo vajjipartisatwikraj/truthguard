@@ -6,7 +6,7 @@
 import { NavLink, Route, Routes } from 'react-router-dom';
 import { Icon } from '@/ui';
 import { WorkflowsPage } from './WorkflowsPage';
-import { WorkflowPage } from './WorkflowPage';
+import { SampleWorkflowPage, WorkflowPage } from './WorkflowPage';
 import { PipelinesPage } from './PipelinesPage';
 import { GraphPage } from './GraphPage';
 import s from './dev.module.css';
@@ -21,12 +21,13 @@ export default function DevMode() {
       </div>
       <nav className={s.subnav} aria-label="Dev Mode">
         <NavLink to="/dev" end className={link}><Icon name="activity" size={16} />Workflows</NavLink>
-        <NavLink to="/dev/graph" className={link}><Icon name="network" size={16} />Knowledge graph</NavLink>
         <NavLink to="/dev/pipelines" className={link}><Icon name="layers" size={16} />How it works</NavLink>
+        <NavLink to="/dev/graph" className={link}><Icon name="network" size={16} />Knowledge graph</NavLink>
       </nav>
       <Routes>
         <Route index element={<WorkflowsPage />} />
         <Route path="workflows/:id" element={<WorkflowPage />} />
+        <Route path="sample" element={<SampleWorkflowPage />} />
         <Route path="graph" element={<GraphPage />} />
         <Route path="pipelines" element={<PipelinesPage />} />
       </Routes>
