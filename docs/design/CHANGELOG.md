@@ -23,3 +23,7 @@ Newest first. One line per meaningful change.
 - Ask page: added an example question whose first draft is wrong and is corrected in round 2 (hotel expense cap, Finance staff at regional offices).
 - Dev Mode: the Cross-check details show the conflicting pairs with the text of both passages and the NLI confidence, and the list of passages retrieved. Arrows that skip a frame go around it.
 - Dev Mode: every step's details open with What happened / What it did / Passed on in plain words (including why a Route sent the draft back); the old data moved under Full record.
+
+## 2026-12-22
+- Dev Mode, Analyze step detail: three read-only rows added (policy question, facts the person states, how the question was read). They reuse the existing key-value list, so no new component, token or layout. Trust rules page: Directive added to the document types, with levels 0 to 9. Documents and Graph pages: Directive added to the type filters and labels.
+- Answer card: a third clarification form asks for a missing fact (single-line text field plus Ask again). Reuses TextField, Button and the existing row layout.

@@ -5,7 +5,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-DOC_TYPES = ("POLICY", "AMENDMENT", "CIRCULAR", "NOTICE", "FAQ")
+DOC_TYPES = ("DIRECTIVE", "POLICY", "AMENDMENT", "CIRCULAR", "NOTICE", "FAQ")
 LINK_TYPES = ("replaces", "amends", "withdraws", "temporarily_overrides")
 
 
@@ -20,7 +20,11 @@ class DemoLogin(Strict):
 class AskRequest(Strict):
     question: str = Field(min_length=3, max_length=500)
     region: Optional[str] = Field(default=None, max_length=20, pattern=r"^[A-Za-z0-9 _-]+$")
-    subject: Optional[str] = Field(default=None, max_length=120, pattern=r"^[A-Za-z0-9 ,_().-]+$")
+    # the subject is one of the groups the documents themselves name ("Band 5+ (Principal / Director)", "AI/ML & Data staff"), so any
+    # printable text is fine; control characters, angle brackets, braces, backslashes, backticks and double quotes are not
+    subject: Optional[str] = Field(default=None, max_length=160, pattern=r"^[^\x00-\x1f\x7f<>{}\\`\"]+$")
+    # what the person adds when asked for a missing fact ("I was hired in March 2025"): added to the question as one more sentence
+    facts: Optional[str] = Field(default=None, max_length=200, pattern=r"^[^\x00-\x1f\x7f<>{}\\`\"]+$")
 
 
 class EscalateRequest(Strict):
@@ -54,8 +58,8 @@ class TrustConfigBody(Strict):
     def _authority(cls, v: dict) -> dict:
         if set(v) != set(DOC_TYPES):
             raise ValueError(f"must give a level for exactly: {', '.join(DOC_TYPES)}")
-        if any(not 1 <= n <= 9 for n in v.values()):
-            raise ValueError("levels run from 1 (highest) to 9")
+        if any(not 0 <= n <= 9 for n in v.values()):
+            raise ValueError("levels run from 0 (highest, for directives) to 9")
         return v
 
 

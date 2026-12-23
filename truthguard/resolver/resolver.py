@@ -14,12 +14,14 @@ Scope: rules that differ only by region are different rules; a missing region tr
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 from collections import defaultdict
 from datetime import date
 from typing import Optional
 
 from ..config import Config
+from ..core.values import value_key
 from ..ingestion.metadata import parse_date
 
 LINK_TYPES = ("replaces", "amends", "withdraws", "temporarily_overrides")
@@ -67,7 +69,15 @@ class Resolver:
             c["authority"] = self.authority_by_type[c["doc_type"]]
 
     def _clauses(self, rule_key: str) -> list:
-        rows = self.db.execute(
+        only = getattr(self, "_only", None)
+        if only is not None:
+            ids = sorted(only)
+            rows = self.db.execute(
+                "SELECT c.chunk_id, c.doc_uid, c.clause_no, c.text, c.value_text, c.exception, c.rule_key, d.doc_id, d.title, d.doc_type, "
+                "d.authority, d.status, d.effective_date, d.expiry_date FROM chunks c JOIN documents d ON c.doc_uid=d.doc_uid "
+                f"WHERE c.chunk_id IN ({','.join('?' * len(ids))}) AND c.kind='clause' AND d.near_dup_of IS NULL", ids).fetchall()
+        else:
+            rows = self.db.execute(
             "SELECT c.chunk_id, c.doc_uid, c.clause_no, c.text, c.value_text, c.exception, c.rule_key, d.doc_id, d.title, d.doc_type, "
             "d.authority, d.status, d.effective_date, d.expiry_date FROM chunks c JOIN documents d ON c.doc_uid=d.doc_uid "
             "WHERE c.rule_key=? AND c.kind='clause' AND d.near_dup_of IS NULL", (rule_key,)).fetchall()
@@ -79,6 +89,77 @@ class Resolver:
             self._apply_authority(c)
             out.append(c)
         return out
+
+    def live_rules(self, as_of=None) -> set:
+        """Rule keys that at least one document outside drafts states and that is in force on the date (not yet effective or expired
+        documents do not count). A rule that only such documents state cannot be the answer to anything."""
+        day = (as_of or date.today()).isoformat()
+        return {r[0] for r in self.db.execute(
+            "SELECT DISTINCT c.rule_key FROM chunks c JOIN documents d ON d.doc_uid=c.doc_uid WHERE c.rule_key IS NOT NULL AND d.status != 'DRAFT' "
+            "AND d.near_dup_of IS NULL AND (d.effective_date IS NULL OR d.effective_date <= ?) AND (d.expiry_date IS NULL OR d.expiry_date >= ?)", (day, day))}
+
+    def family(self, rule_keys, as_of=None, limit: int = 40) -> list:
+        """Every clause, in documents that are in force on the date, of the given rules and of every other rule on the same topics, with
+        its group, value, kind and conditions. Which of them applies to a given person depends on the group and the conditions each one names
+        (answering/applicability.py). One entry per clause: a document often gives several values for one rule under different conditions."""
+        if isinstance(rule_keys, str):
+            rule_keys = [rule_keys]
+        topics = {(self.rules[k]["topic"] or "").strip().lower() for k in rule_keys if k in self.rules}
+        keys = [k for k, r in self.rules.items() if (r["topic"] or "").strip().lower() in topics]
+        if not keys:
+            return []
+        has_cond = "conditions" in {r[1] for r in self.db.execute("PRAGMA table_info(chunks)")}
+        sel = "c.value_kind, c.conditions" if has_cond else "'number' AS value_kind, NULL AS conditions"
+        day = (as_of or date.today()).isoformat()
+        marks = ",".join("?" * len(keys))
+        rows = self.db.execute(
+            f"SELECT c.chunk_id, c.rule_key, c.text, c.value_text, {sel}, d.doc_id, d.effective_date FROM chunks c JOIN documents d ON d.doc_uid=c.doc_uid "
+            f"WHERE c.rule_key IN ({marks}) AND d.status != 'DRAFT' AND d.near_dup_of IS NULL AND c.value_text IS NOT NULL AND c.kind='clause' "
+            "AND (d.effective_date IS NULL OR d.effective_date <= ?) AND (d.expiry_date IS NULL OR d.expiry_date >= ?) "
+            "ORDER BY d.effective_date DESC, c.ord LIMIT ?", (*keys, day, day, limit)).fetchall()
+        out = []
+        for row in rows:
+            r = self.rules[row["rule_key"]]
+            out.append(dict(rule_key=row["rule_key"], chunk_id=row["chunk_id"], subject=r["subject"], region=r["region"], value=row["value_text"],
+                            kind=row["value_kind"] or "number", conditions=json.loads(row["conditions"]) if row["conditions"] else [],
+                            evidence=re.sub(r"\s+", " ", row["text"] or "")[:220], doc_id=row["doc_id"], effective_date=row["effective_date"]))
+        return out
+
+    def use_only(self, chunk_ids, special=None) -> None:
+        """Limit every later clause lookup (scope, resolve, the Critic's staleness check) to these clauses, or lift the limit with None.
+        Used after the applicability step has decided which clauses are written for the person asking."""
+        self._only = set(chunk_ids) if chunk_ids is not None else None
+        self._special = set(special or [])             # clauses written for a particular group, place or role (the model's reading)
+
+    _CONDITION = re.compile(r"\b(except\w*|carve[- ]?out|unless|provided|subject to|approval|waiver|exempt\w*|may retain|only if|if)\b", re.I)
+    _GENERIC = {"requirement", "policy", "rule", "limit", "entitlement", "allowance", "period"}
+
+    def conditions(self, doc_uids: list, skip_ids: list, rule_key: str, limit: int = 3) -> list:
+        """Other passages of the winning document(s) that limit or make an exception to the rule: a carve-out for a named group,
+        an approval it needs, a distance it applies within. The rule's own clause states the general value; these say when it changes."""
+        if not doc_uids:
+            return []
+        toks = {w for w in re.findall(r"[a-z]{4,}", self.rules[rule_key]["topic"].lower()) if w not in self._GENERIC}
+        marks = ",".join("?" * len(doc_uids))
+        rows = self.db.execute(
+            "SELECT c.chunk_id, c.doc_uid, c.clause_no, c.text, c.value_text, c.exception, c.rule_key, d.doc_id, d.title, d.doc_type, "
+            f"d.authority, d.status, d.effective_date, d.expiry_date FROM chunks c JOIN documents d ON c.doc_uid=d.doc_uid WHERE c.doc_uid IN ({marks}) "
+            "ORDER BY c.chunk_id", list(doc_uids)).fetchall()
+        seen, hits = set(skip_ids), []
+        for r in rows:
+            low = (r["text"] or "").lower()
+            key = re.sub(r"\W+", " ", low)[:80]
+            if r["chunk_id"] in seen or key in seen or len(low) < 40:
+                continue
+            if not toks or sum(t in low for t in toks) < max(1, (len(toks) + 1) // 2) or not self._CONDITION.search(r["text"] or ""):
+                continue                              # about the same thing (at least half of the topic's words) and states a condition
+            seen.add(key)
+            hits.append(dict(r, text=(r["text"] or "")[:500]))
+        for c in hits:
+            c["eff"] = parse_date(c["effective_date"]) if c["effective_date"] else None
+            c["exp"] = parse_date(c["expiry_date"]) if c["expiry_date"] else None
+            self._apply_authority(c)
+        return [self._brief(c) for c in hits[:limit]]
 
     @staticmethod
     def _brief(c: dict, why: str = "") -> dict:
@@ -157,7 +238,7 @@ class Resolver:
         if early is not None:
             return early
         top, top_score = routed[0]
-        all_values = {c["value_text"] for c in clauses}
+        all_values = {value_key(c["value_text"]) for c in clauses}
         others: list = []
 
         # ---- 0. filter
@@ -174,6 +255,24 @@ class Resolver:
         if not keep:
             return self._result("NOT_COVERED", rule="not_in_force", top_rule=rule_key, others=others, steps=steps,
                                 reason=f"No version of the rule is in force on {as_of}.")
+        # ---- 0b. one document, several values: they complement each other (a general rule and its exception, a rule and its threshold),
+        # so they are not versions competing for the same place. One clause represents the document in the comparison (a clause written for a
+        # particular group first, then one of the rule the question was matched to); the others are shown with it if the document wins.
+        special = getattr(self, "_special", set())
+        by_doc: dict = {}
+        for c in keep:
+            by_doc.setdefault(c["doc_uid"], []).append(c)
+        extras, keep = [], []
+        for cs in by_doc.values():
+            if len({value_key(c["value_text"]) for c in cs}) > 1:
+                cs = sorted(cs, key=lambda c: (c["chunk_id"] not in special, c.get("rule_key") != rule_key))
+                keep.append(cs[0])
+                extras += [e for e in cs[1:] if value_key(e["value_text"]) != value_key(cs[0]["value_text"])]
+            else:
+                keep += cs
+        if extras:
+            all_values = {value_key(c["value_text"]) for c in clauses if c["chunk_id"] not in {e["chunk_id"] for e in extras}}
+            steps.append("one document gives several values: " + ", ".join(sorted({e["doc_id"] or e["title"] for e in extras})) + " (they complement each other)")
         # ---- 1. explicit links
         uids = {c["doc_uid"] for c in keep}
         beaten_by: dict = defaultdict(set)
@@ -203,11 +302,11 @@ class Resolver:
             return self._result("CONFLICT_RESOLVED" if len(all_values) > 1 else "CONSISTENT", NONE_IN_FORCE, "withdrawal",
                                 "The clause was withdrawn and no replacement applies.", winners=[self._brief(c, "withdrawal") for c in w],
                                 others=others, steps=steps, top_rule=rule_key)
-        distinct = {c["value_text"] for c in rem}
+        distinct = {value_key(c["value_text"]) for c in rem}
         decided_by = "explicit_supersession" if explicit_used else ""
         # ---- 2. authority gate / 3. date
         def auth(c):
-            return c["authority"] if c["authority"] else 99
+            return c["authority"] if c["authority"] is not None else 99
         if len(distinct) > 1 and self.policy == "authority_gate":
             best = min(auth(c) for c in rem)
             gated = [c for c in rem if auth(c) == best]
@@ -218,7 +317,7 @@ class Resolver:
             if len(gated) < len(rem):
                 decided_by = "authority_gate"
             rem = gated
-            distinct = {c["value_text"] for c in rem}
+            distinct = {value_key(c["value_text"]) for c in rem}
         if len(distinct) > 1:
             unknown = [c for c in rem if c["eff"] is None]
             if unknown:
@@ -228,11 +327,11 @@ class Resolver:
                                     reason="Sources of the same authority disagree and at least one has no date.")
             latest = max(c["eff"] for c in rem)
             top_c = [c for c in rem if c["eff"] == latest]
-            if len({c["value_text"] for c in top_c}) > 1:
+            if len({value_key(c["value_text"]) for c in top_c}) > 1:
                 if self.policy == "date_first":
                     best = min(auth(c) for c in top_c)
                     top_c = [c for c in top_c if auth(c) == best]
-                if len({c["value_text"] for c in top_c}) > 1:
+                if len({value_key(c["value_text"]) for c in top_c}) > 1:
                     steps.append(f"date: sources of equal authority share the date {latest} and disagree")
                     return self._result("UNRESOLVED", rule="tie", top_rule=rule_key, winners=[],
                                         others=others + [self._brief(c, "in conflict") for c in top_c], steps=steps,
@@ -243,7 +342,7 @@ class Resolver:
                     steps.append(f"date: {c['doc_id']} (effective {c['eff']}) is older than {latest}")
             rem = top_c
             decided_by = decided_by or "effective_date"
-        winners = rem
+        winners = rem + [e for e in extras if e["doc_uid"] in {w["doc_uid"] for w in rem}]
         value = winners[0]["value_text"]
         # an exception clause: use the exception value when the question names the exception group
         exc = json.loads(winners[0]["exception"]) if winners[0].get("exception") else None

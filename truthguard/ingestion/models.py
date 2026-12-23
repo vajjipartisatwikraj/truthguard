@@ -40,6 +40,8 @@ class RuleInfo:
     unit: Optional[str] = None
     exception: Optional[dict] = None
     withdrawn: bool = False
+    value_kind: str = "number"          # number | boolean (allowed / not allowed / required ...) | text (a tier, an approver, a condition in words)
+    conditions: list = field(default_factory=list)    # [{attribute, relation, value}]: when the rule applies (distance, level, role, date ...)
     amends_doc: Optional[str] = None
     amends_clause: Optional[str] = None
 

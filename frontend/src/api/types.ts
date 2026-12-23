@@ -27,7 +27,7 @@ export interface Contradiction { a: { doc_id: string | null; clause_no: string |
 export interface Answer {
   id: string; text: string; asked?: string; region: string | null; as_of: string; status: AnswerStatus; final_value: string | null; answer: string;
   rule_applied: string; reason: string; resolution_steps: string[]; sources: Source[];
-  clarification: { field: 'region' | 'subject'; options: string[]; topic?: string } | null;
+  clarification: { field: 'region' | 'subject' | 'facts'; options: string[]; topic?: string; attribute?: string; prompt?: string } | null;
   outcome?: 'verified' | 'unverified' | 'unavailable' | 'unchecked' | 'not_needed'; writer?: string; error?: string | null;
   claims?: Claim[]; rounds?: { round: number; route: string; issues: string[] }[]; contradictions?: Contradiction[];
   checks?: { nli_model: string; nli_pairs: number | null; critic_seconds: number | null };

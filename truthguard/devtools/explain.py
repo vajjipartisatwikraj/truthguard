@@ -41,7 +41,11 @@ def _explain(step: dict, before: list) -> dict | None:
         happened = f"As-of date {d.get('as_of')} ({date}). Region: {d.get('region') or 'not named'}. The question asks for: {d.get('asks_for')}."
         if d.get("supported") is False:
             return dict(did="Read the question for its date, its region and the kind of answer it wants.", happened=happened + " That kind of question is not supported.", passes="Nothing. The answer is Not covered.")
-        return dict(did="Read the question for its date, its region and the kind of answer it wants.", happened=happened, passes="The cleaned search text, the date and the region, to the Retriever.")
+        if d.get("parts"):
+            what = "; ".join(f"{p['question']} ({p['answer']})" for p in d["parts"])
+            who = ", ".join(f"{f['name']}: {f['value']}" for f in (d.get("facts") or [])) or "none"
+            happened += f" The language model separated what is asked from what the person says about themselves. Asked: {what}. About the person: {who}."
+        return dict(did="Read the question for its date, its region, the policy question it asks and the facts the person states about themselves.", happened=happened, passes="The policy question (without the personal details), the date and the region, to the Retriever.")
 
     if k == "synthesize":
         if d.get("skipped"):

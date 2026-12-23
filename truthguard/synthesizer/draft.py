@@ -15,7 +15,7 @@ from __future__ import annotations
 import json
 from typing import Optional
 
-from ..core.values import NONE
+from ..core.values import NONE, value_key
 
 ANSWERED = ("CONSISTENT", "CONFLICT_RESOLVED")
 DRAFTED = ANSWERED + ("UNRESOLVED",)
@@ -24,12 +24,16 @@ DRAFTED = ANSWERED + ("UNRESOLVED",)
 def label_sources(res: dict, limit: int = 5) -> dict:
     """S1.. for the sources that apply first, then the ones that were set aside (or are in conflict)."""
     out, n = {}, 0
+    first = value_key(res["winners"][0]["value"]) if res["winners"] else None
     for role, items in (("applies", res["winners"]), ("other", res["others"])):
         for c in items:
+            if role == "other" and basis_of(c.get("why")) == "not_in_force":
+                continue                   # a draft or a document not yet in force is not part of the answer
             if n >= limit:
                 break
             n += 1
-            out[f"S{n}"] = dict(c, role=role, label=f"S{n}")
+            kind = "condition" if role == "applies" and value_key(c["value"]) != first else role     # a complement in the same document
+            out[f"S{n}"] = dict(c, role=kind, label=f"S{n}")
     return out
 
 

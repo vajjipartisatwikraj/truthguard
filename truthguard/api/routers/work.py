@@ -28,7 +28,7 @@ def svc(request: Request):
 # ---------------------------------------------------------------- questions
 @router.post("/questions", tags=["questions"], dependencies=[Depends(rate_limited("ask", 30))])
 async def ask(body: AskRequest, request: Request, user: User = Depends(require_roles(END_USER, ADMIN))):
-    return await svc(request).questions.ask(user, body.question, body.region, body.subject)
+    return await svc(request).questions.ask(user, body.question, body.region, body.subject, body.facts)
 
 
 @router.get("/questions", tags=["questions"])
@@ -69,7 +69,7 @@ def update_escalation(body: EscalationUpdate, request: Request, eid: str = E_ID,
 
 # ---------------------------------------------------------------- documents
 @router.get("/documents", tags=["documents"])
-def list_documents(request: Request, q: str = Query("", max_length=100), doc_type: str = Query("", pattern=r"^(|POLICY|AMENDMENT|CIRCULAR|NOTICE|FAQ)$"),
+def list_documents(request: Request, q: str = Query("", max_length=100), doc_type: str = Query("", pattern=r"^(|DIRECTIVE|POLICY|AMENDMENT|CIRCULAR|NOTICE|FAQ)$"),
                    status: str = Query("", pattern=r"^(|APPROVED|DRAFT)$"), limit: int = Query(25, ge=1, le=100), offset: int = Query(0, ge=0),
                    user: User = Depends(require_roles(ADMIN, AUDITOR))):
     return svc(request).documents.list(q.strip(), doc_type, status, limit, offset)
@@ -95,6 +95,9 @@ def get_document(request: Request, uid: str = DOC_UID, user: User = Depends(requ
     return svc(request).documents.detail(uid)
 
 
+@router.delete("/documents/{uid}", tags=["documents"], dependencies=[Depends(rate_limited("delete", 20))])
+async def delete_document(request: Request, uid: str = DOC_UID, user: User = Depends(require_roles(ADMIN))):
+    return await svc(request).documents.delete(user, uid)
 @router.get("/review-queue", tags=["documents"])
 def review_queue(request: Request, state: Optional[str] = Query(None, pattern=r"^(open|reviewed)$"), user: User = Depends(require_roles(ADMIN))):
     return dict(items=svc(request).documents.review_queue(state))

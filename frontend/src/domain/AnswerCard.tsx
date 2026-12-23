@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Answer } from '@/api/types';
-import { Button, Dialog, Disclosure, Field, Panel, Select, Stack, StatusBadge, STATUS_META, TextArea } from '@/ui';
+import { Button, Dialog, Disclosure, Field, Panel, Select, Stack, StatusBadge, STATUS_META, TextArea, TextField } from '@/ui';
 import { fmtDate, ruleLabel, shortHash } from '@/lib/format';
 import { ConflictComparison, SourceCitation } from './Sources';
 import { Verification } from './Verification';
@@ -10,7 +10,7 @@ import s from './AnswerCard.module.css';
 
 interface Props {
   answer: Answer;
-  onClarify?: (choice: { field: 'region' | 'subject'; value: string }) => void;
+  onClarify?: (choice: { field: 'region' | 'subject' | 'facts'; value: string }) => void;
   onEscalate?: (reason: string) => Promise<unknown>;
   showPassportLink?: boolean;
 }
@@ -26,6 +26,7 @@ export function AnswerCard({ answer: a, onClarify, onEscalate, showPassportLink 
 
   const answered = ANSWERED.includes(a.status) && a.outcome !== 'unavailable';
   const [pick, setPick] = useState('');
+  const [fact, setFact] = useState('');
   const applied = a.sources.filter((x) => x.used);
   // The template sentence already contains the reason and source labels; show it without the [S1] markers and do not repeat the reason.
   const sentence = a.answer.replace(/\s*\[S\d+\]/g, '');
@@ -55,11 +56,16 @@ export function AnswerCard({ answer: a, onClarify, onEscalate, showPassportLink 
         </div>
 
         {a.clarification && onClarify ? (
-          <div className={s.clarify} role="group" aria-label={`Choose a ${a.clarification.field}`}>
-            <p className={s.clarifyLabel}>Which {a.clarification.field === 'subject' ? 'staff group or product' : a.clarification.field} do you mean?</p>
+          <div className={s.clarify} role="group" aria-label={a.clarification.field === 'facts' ? 'Add a fact' : `Choose a ${a.clarification.field}`}>
+            <p className={s.clarifyLabel}>{a.clarification.field === 'facts' ? (a.clarification.prompt ?? 'One more fact is needed.') : <>Which {a.clarification.field === 'subject' ? 'staff group or product' : a.clarification.field} do you mean?</>}</p>
             {a.clarification.field === 'region' ? (
               <div className={s.options}>
                 {a.clarification.options.map((o) => <Button key={o} size="sm" onClick={() => onClarify({ field: 'region', value: o })}>{o}</Button>)}
+              </div>
+            ) : a.clarification.field === 'facts' ? (
+              <div className={s.pick}>
+                <TextField aria-label={a.clarification.attribute ?? 'Fact'} value={fact} maxLength={200} onChange={(e) => setFact(e.target.value)} placeholder="Say it in a sentence, for example: I was hired in March 2025." />
+                <Button size="sm" variant="primary" disabled={!fact.trim()} onClick={() => onClarify({ field: 'facts', value: fact.trim() })}>Ask again</Button>
               </div>
             ) : (
               <div className={s.pick}>

@@ -9,7 +9,7 @@ PIPELINES = {
         title="Answering a question",
         summary="Retrieve, then the Synthesizer drafts from the passages, the NLI Critic checks every claim, and only then do the trust rules (the Resolver) decide. If the draft and the decision disagree, the draft is rewritten with the decision.",
         agents=[
-            dict(key="analyzer", title="Analyzer", note="reads the question: date, region, staff group", icon="help"),
+            dict(key="analyzer", title="Analyzer", note="reads the question: what is asked, what the person says about themselves, date, region", icon="help"),
             dict(key="retriever", title="Retriever", note="hybrid search, every version of the rule", icon="search", row=True),
             dict(key="synthesizer", title="Synthesizer", note="drafts a cited answer from the passages", icon="edit"),
             dict(key="critic", title="Critic", note="NLI: contradiction, staleness, unsupported claims", icon="shield", row=True),

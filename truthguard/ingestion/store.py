@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS aliases(
 CREATE TABLE IF NOT EXISTS chunks(
   chunk_id TEXT PRIMARY KEY, doc_uid TEXT, kind TEXT, clause_no TEXT, section TEXT, page INTEGER,
   ord INTEGER, text TEXT, rule_key TEXT, topic TEXT, subject TEXT, region TEXT, value_text TEXT,
-  value_num REAL, unit TEXT, exception TEXT, withdrawn INTEGER, flags TEXT);
+  value_num REAL, unit TEXT, exception TEXT, withdrawn INTEGER, flags TEXT, value_kind TEXT DEFAULT 'number', conditions TEXT);
 CREATE INDEX IF NOT EXISTS idx_chunks_doc ON chunks(doc_uid);
 CREATE INDEX IF NOT EXISTS idx_chunks_rule ON chunks(rule_key);
 CREATE TABLE IF NOT EXISTS raw_links(
@@ -61,6 +61,10 @@ class Store:
         self.db = sqlite3.connect(str(cfg.db_path))
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
+        have = {r["name"] for r in self.db.execute("PRAGMA table_info(chunks)")}
+        for col, ddl in (("value_kind", "TEXT DEFAULT 'number'"), ("conditions", "TEXT")):      # databases made before the rule model had them
+            if col not in have:
+                self.db.execute(f"ALTER TABLE chunks ADD COLUMN {col} {ddl}")
         self._qdrant = None
         self._embedder = None
 

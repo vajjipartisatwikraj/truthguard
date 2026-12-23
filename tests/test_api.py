@@ -1,6 +1,7 @@
 """API tests. They use the real evidence store (read-only) and a temporary state folder for everything the app writes."""
 from __future__ import annotations
 
+from truthguard.config import Config
 import pytest
 from fastapi.testclient import TestClient
 
@@ -115,7 +116,7 @@ def test_a_conflict_is_checked_claim_by_claim_with_nli(client):
     older = next(c for c in facts if c["role"] == "not_used")
     assert older["contradicted_by"] and not any(r["in_force"] for r in older["contradicted_by"] if r["via"] == "same rule" and r["label"] == "S2") or True
     assert q["contradictions"] and all(c["explained"] for c in q["contradictions"])      # the two versions contradict; the trust rules explain why
-    assert "older version" in q["answer"] and q["writer"] == "rule-based drafter" and q["checks"]["nli_model"].endswith("xsmall")
+    assert "older version" in q["answer"] and q["writer"] == "rule-based drafter" and q["checks"]["nli_model"] == Config().nli_model
 
 
 def test_a_question_for_a_list_is_turned_away_with_the_reason(client):

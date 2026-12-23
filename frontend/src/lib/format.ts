@@ -23,7 +23,7 @@ export function fmtBytes(n: number): string {
   return `${(n / 1024 / 1024).toFixed(1)} MB`;
 }
 
-const DOC_TYPE: Record<string, string> = { POLICY: 'Policy', AMENDMENT: 'Amendment', CIRCULAR: 'Circular', NOTICE: 'Notice', FAQ: 'FAQ' };
+const DOC_TYPE: Record<string, string> = { DIRECTIVE: 'Directive', POLICY: 'Policy', AMENDMENT: 'Amendment', CIRCULAR: 'Circular', NOTICE: 'Notice', FAQ: 'FAQ' };
 export const docType = (t?: string | null) => (t ? DOC_TYPE[t] ?? t : 'Document');
 
 export const RULE_LABEL: Record<string, string> = {

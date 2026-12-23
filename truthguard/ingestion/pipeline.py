@@ -18,6 +18,8 @@ from typing import Optional
 
 from ..config import Config
 from .chunk import chunk_document
+from .canonical import canonicalize
+from .classify import refine
 from .extract_llm import enrich_rules
 from ..retrieval.rules_index import build_rule_index
 from .links import extract_raw_links, resolve_links
@@ -68,7 +70,8 @@ def chunk_row(ch) -> dict:
         region=r.region if r else None, value_text=r.value_text if r else None,
         value_num=r.value_num if r else None, unit=r.unit if r else None,
         exception=json.dumps(r.exception) if r and r.exception else None,
-        withdrawn=int(r.withdrawn) if r else 0, flags=json.dumps(ch.flags))
+        withdrawn=int(r.withdrawn) if r else 0, flags=json.dumps(ch.flags),
+        value_kind=r.value_kind if r else "number", conditions=json.dumps(r.conditions) if r and r.conditions else None)
 
 
 def environment_info() -> dict:
@@ -120,10 +123,18 @@ def ingest_one(store: Store, path: Path, cfg: Config, reader, gemma, run_id: str
     for page, event, detail in parsed.notes:
         store.log(run_id, uid, path.name, "ocr", event, f"page {page}: {detail}"[:300])
     title, header, chunks = chunk_document(uid, parsed)
-    llm_stats = enrich_rules(chunks, title, cfg, emit=emit)         # clauses worded in the document's own way
+    llm_stats = enrich_rules(chunks, title, cfg, emit=emit)                 # clauses worded in the document's own way
+    try:                                                                     # the same policy under the library's names
+        canon = canonicalize(chunks, store.db, cfg, store._embed, emit=emit)
+    except Exception as e:                                                   # never lose a document over this step
+        canon = dict(note=f"rule names were not matched ({type(e).__name__})", failed=True)
     non_clause_paras = [b.text for b in prepare_blocks(parsed.blocks)
                         if b.kind == "para" and not parse_marker(b.text.strip())]
     meta = extract_metadata(title, header, non_clause_paras, path.name, cfg)
+    try:
+        cls = refine(meta, title, header, non_clause_paras, cfg)            # type and authority as the document states them in words
+    except Exception as e:
+        cls = dict(used=False, changed=None, note=f"not read ({type(e).__name__})")
     t3 = time.perf_counter()
     kinds: dict = {}
     for c in chunks:
@@ -164,7 +175,7 @@ def ingest_one(store: Store, path: Path, cfg: Config, reader, gemma, run_id: str
     store.add_document(row)
     m.update(parse_method=parsed.method, pages=parsed.n_pages, parse_conf=round(parsed.conf, 4),
              parse_s=round(t2 - t1, 4), chunk_meta_s=round(t3 - t2, 4), mask_s=round(t4 - t3, 4),
-             ocr=parsed.stats, chunks=len(chunks), llm_extraction=llm_stats)
+             ocr=parsed.stats, chunks=len(chunks), llm_extraction=llm_stats, canonical=canon, classification=cls)
 
     emit("dedup", dict(near_duplicate_of=dup_of))
     if dup_of:
@@ -184,10 +195,16 @@ def ingest_one(store: Store, path: Path, cfg: Config, reader, gemma, run_id: str
         store.add_review(uid, p, "low_ocr_confidence", f"page confidence {parsed.page_conf[p - 1]:.2f}")
     if not chunks:
         store.add_review(uid, None, "no_content", "no chunks extracted")
+    if llm_stats.get("capped"):
+        store.add_review(uid, None, "clauses_not_read", f"{llm_stats['capped']} clauses were not sent to the language model (limit {cfg.llm_extract_max} per document)")
     if llm_stats.get("unextracted"):
         store.add_review(uid, None, "clauses_without_rule",
                          f"{llm_stats['unextracted']} clauses state a value but no rule could be read from them"
                          + (f" ({llm_stats['note']})" if llm_stats.get("note") else ""))
+    if canon.get("failed"):
+        store.add_review(uid, None, "rule_names_unchecked", canon["note"])
+    if cls.get("changed"):
+        store.add_review(uid, None, "classification_differs", cls["changed"][:200])
     if flat_meta["effective_date"] is None:
         store.add_review(uid, None, "missing_effective_date", "no effective date found anywhere")
     if flat_meta["doc_type"] is None:

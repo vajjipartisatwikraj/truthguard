@@ -26,7 +26,6 @@ UNSUPPORTED = [
     (r"^\s*why\b", "a reason"),
     (r"^\s*how\s+(do|can|should|would)\s+(i|we|you)\b", "a procedure"),
     (r"\bwhat\s+(are|is)\s+the\s+(steps|process|procedure)\b", "a procedure"),
-    (r"^\s*(is|are|can|may|does|do|will)\b.*\b(allowed|permitted|eligible|possible)\b", "a yes or no"),
 ]
 VALUE_WORDS = re.compile(r"\b(how much|how many|how long|how soon|how often|how far|what is|what's|what was|what are|what's the|what deposit|what fee|when|by when|deadline)\b", re.I)
 
@@ -65,7 +64,8 @@ def subject_options(resolver, top_rule: str, question: str) -> Optional[dict]:
     top = rules.get(top_rule)
     if not top:
         return None
-    siblings = sorted({r["subject"] for r in rules.values() if r["topic"] == top["topic"] and r["subject"]})
+    live = {x[0] for x in resolver.db.execute("SELECT DISTINCT c.rule_key FROM chunks c JOIN documents d ON d.doc_uid=c.doc_uid WHERE d.status != 'DRAFT' AND c.rule_key IS NOT NULL")}   # a group that only a draft mentions is not an answer
+    siblings = sorted({r["subject"] for k, r in rules.items() if r["topic"] == top["topic"] and r["subject"] and k in live})
     if len(siblings) < 2:
         return None
     qt = {_tok(w) for w in re.findall(r"[a-z0-9]+", question.lower())}

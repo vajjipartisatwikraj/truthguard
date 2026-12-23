@@ -4,50 +4,32 @@
  "graph": {},
  "nodes": [
   {
-   "doc_id": "HR-POL-2024-001",
-   "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
+   "doc_id": "AHS-POL-2025-010",
+   "title": "Apex Horizon Systems: Global Workplace, Benefits & Travel Policy Handbook",
    "doc_type": "POLICY",
-   "effective_date": "2024-01-15",
+   "effective_date": null,
    "authority": 1,
    "status": "APPROVED",
-   "id": "D-54777f65cd29"
+   "id": "D-945357606dc7"
   },
   {
-   "doc_id": "HR-POL-2026-DRAFT",
-   "title": "Vanguard Global Technologies: Proposed HR Handbook v4.0 (2027 Preview)",
+   "doc_id": "ED-2026-14",
+   "title": "CONFIDENTIAL \u2022 EXECUTIVE DIRECTIVE NO. ED-2026-14 \u2022 IMMEDIATE EFFECT",
+   "doc_type": "DIRECTIVE",
+   "effective_date": null,
+   "authority": 0,
+   "status": "APPROVED",
+   "id": "D-36f188fc76c1"
+  },
+  {
+   "doc_id": "AHS-POL-2027-DRAFT",
+   "title": "Apex Horizon Systems: Proposed Global HR Handbook v3.0 (2027 Preview)",
    "doc_type": "POLICY",
-   "effective_date": "2027-01-01",
+   "effective_date": null,
    "authority": 1,
    "status": "DRAFT",
-   "id": "D-7f5247a778ee"
-  },
-  {
-   "doc_id": null,
-   "title": "CONFIDENTIAL \u2022 EXECUTIVE DIRECTIVE NO. ED-2026-07 \u2022 IMMEDIATE EFFECT",
-   "doc_type": null,
-   "effective_date": null,
-   "authority": null,
-   "status": "APPROVED",
-   "id": "D-5c43592d252a"
-  },
-  {
-   "doc_id": "HR-POL-2025-004",
-   "title": "Vanguard Global Technologies: Human Resources & Hiring Policy Handbook",
-   "doc_type": "POLICY",
-   "effective_date": "2025-02-01",
-   "authority": 1,
-   "status": "APPROVED",
-   "id": "D-c944464f3c70"
+   "id": "D-0c4da722d611"
   }
  ],
- "edges": [
-  {
-   "type": "inferred_next_version",
-   "explicit": false,
-   "confidence": 0.5,
-   "clauses": "[]",
-   "source": "D-c944464f3c70",
-   "target": "D-54777f65cd29"
-  }
- ]
+ "edges": []
 }

@@ -9,8 +9,8 @@ import { layoutGraph } from './graphLayout';
 import type { Graph, GraphEdge, GraphNode } from './types';
 import s from './GraphPage.module.css';
 
-const TYPES = ['POLICY', 'AMENDMENT', 'CIRCULAR', 'NOTICE', 'FAQ'];
-const LETTER: Record<string, string> = { POLICY: 'P', AMENDMENT: 'A', CIRCULAR: 'C', NOTICE: 'N', FAQ: 'F' };
+const TYPES = ['DIRECTIVE', 'POLICY', 'AMENDMENT', 'CIRCULAR', 'NOTICE', 'FAQ'];
+const LETTER: Record<string, string> = { DIRECTIVE: 'D', POLICY: 'P', AMENDMENT: 'A', CIRCULAR: 'C', NOTICE: 'N', FAQ: 'F' };
 const LINKS: { id: string; label: string; verb: string; meaning: string }[] = [
   { id: 'replaces', label: 'Replaces', verb: 'replaces', meaning: 'The newer document replaces the older one.' },
   { id: 'amends', label: 'Amends', verb: 'amends', meaning: 'Changes one clause of the other document.' },

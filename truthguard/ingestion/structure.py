@@ -34,7 +34,7 @@ HEADER_ALIASES = {
     "version": ["version", "revision", "rev", "ver"],
     "authority": ["approval authority", "approved by", "authority"],
     "status": ["document status", "status"],
-    "issue date": ["date issued", "issue date", "issued on", "publication date", "published", "release date"],
+    "issue date": ["date issued", "issue date", "issued on", "publication date", "published", "release date", "date"],
     "effective date": ["effective from", "effective date", "date effective", "in force from", "commencement date", "effective"],
     "expiry date": ["expiry date", "expiration date", "expires", "valid until", "expiry"],
     "issued by": ["issued by", "policy owner", "prepared by", "author", "owner"],
@@ -107,6 +107,8 @@ def drop_boilerplate(blocks: list) -> list:
 
 def _continues(prev: str, nxt: str) -> bool:
     """Does `nxt` carry on the sentence that `prev` left unfinished?"""
+    if prev.rstrip().endswith(":") and split_header_pairs(prev) and not split_header_pairs(nxt):
+        return True                                  # a header value that wrapped onto the next line ("AUTHORITY:" / "SUPREME / BINDING")
     if parse_marker(nxt) or BULLET.match(nxt) or split_header_pairs(nxt):
         return False
     if split_header_pairs(prev) or is_numbered_heading(prev):

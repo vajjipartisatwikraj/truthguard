@@ -23,12 +23,49 @@ import re
 import time
 from typing import Optional
 
-from ..core.values import normalize, values_in
+from ..core.values import n_values, normalize, values_in
 from ..retrieval.relevance import words
 from ..synthesizer.propose import names_group
 
 
-BAD_CITE = ("uncited", "fake_citation", "value_not_in_source", "not_atomic")
+BAD_CITE = ("uncited", "fake_citation", "value_not_in_source")      # "not_atomic" is advisory: a claim a cited passage entails is supported, whatever it contains
+
+
+def _flatten(text: str) -> str:
+    """Letters and digits only, lower case: what two copies of one sentence share however the spaces, dashes and quotes differ."""
+    return re.sub(r"[\W_]+", " ", (text or "").lower()).strip()
+
+
+def _premises(text: str) -> list:
+    """The passage as a whole and, when it has several sentences, each sentence on its own. An entailment model reads a claim against ONE
+    sentence far better than against a paragraph: a sentence quoted word for word scored 0.52 against the paragraph it came from."""
+    whole = _sentence(text)
+    parts = [s.strip() for s in re.split(r"(?<=[.!?])\s+", whole) if len(s.strip()) >= 12]
+    return [whole] + (parts if len(parts) > 1 else [])
+
+
+def closest_sentence(claim: str, texts: list) -> Optional[str]:
+    """The sentence of the cited passages that shares most words with the claim, so that a rejected claim can be restated in the source's own
+    words. None when nothing is close."""
+    words = lambda s: set(re.findall(r"[a-z0-9]+", (s or "").lower()))
+    want, best, score = words(claim), None, 0.0
+    for t in texts:
+        for s in re.split(r"(?<=[.!?])\s+|\s*\|\s*|\n", _sentence(t or "")):
+            have = words(s)
+            if len(s.strip()) < 12 or not have:
+                continue
+            j = len(want & have) / len(want | have)
+            if j > score:
+                best, score = s.strip(), j
+    return best if score >= 0.25 else None
+
+
+def _sentence(text: str) -> str:
+    """A table row "Item | value | value" read as one sentence ("Item: value; value."): the entailment model reads sentences far better than cells."""
+    if " | " not in (text or ""):
+        return text
+    cells = [c.strip() for c in text.split(" | ") if c.strip()]
+    return f"{cells[0]}: " + "; ".join(cells[1:]) + "." if len(cells) > 1 else text
 
 
 class NLICritic:
@@ -151,7 +188,7 @@ class NLICritic:
                 ev[cid] = self.passage(cid)
         plist = list(ev.values())
         pairs = [(a, b) for i, a in enumerate(plist) for b in plist[i + 1:] if self._related(a, b, rule)]
-        scores = self.nli.predict([x for a, b in pairs for x in ((a["text"], b["text"]), (b["text"], a["text"]))]) if pairs else []
+        scores = self.nli.predict([x for a, b in pairs for x in ((_sentence(a["text"]), _sentence(b["text"])), (_sentence(b["text"]), _sentence(a["text"])))]) if pairs else []
         contradictions = []
         for i, (a, b) in enumerate(pairs):
             s1, s2 = scores[2 * i], scores[2 * i + 1]
@@ -173,7 +210,7 @@ class NLICritic:
         # ---- C3 split claims
         t = time.perf_counter()
         for c in claims:
-            if c["kind"] == "fact" and len(set(values_in(c["text"]))) > 1:
+            if c["kind"] == "fact" and n_values(c["text"]) > 1:
                 per[c["id"]]["reasons"].append(("not_atomic", "The claim states more than one value; one fact per claim."))
         facts = [c for c in claims if c["kind"] == "fact"]
         steps.append(dict(key="split_claims", title="Split into claims", ms=(time.perf_counter() - t) * 1000, status="ok",
@@ -201,7 +238,17 @@ class NLICritic:
                     break
             cand = {k: v for k, v in cand.items() if v[0]}
             ids = list(cand)
-            sc = self.nli.predict([(cand[i][0]["text"], c["text"]) for i in ids]) if ids else []
+            quoted = {i for i in ids if _flatten(c["text"]) and _flatten(c["text"]) in _flatten(cand[i][0]["text"])}      # the claim is in the passage word for word
+            flat = [(pr, c["text"]) for i in ids if i not in quoted for pr in _premises(cand[i][0]["text"])]
+            raw = iter(self.nli.predict(flat) if flat else [])
+            sc = []
+            for i in ids:                                  # the best sentence of each passage speaks for it
+                if i in quoted:
+                    sc.append(dict(entailment=1.0, contradiction=0.0, neutral=0.0, label="entailment", exact_quote=True))
+                    continue
+                own = [next(raw) for _ in _premises(cand[i][0]["text"])]
+                best = max(own, key=lambda s: s["entailment"])
+                sc.append(dict(best, contradiction=max(s["contradiction"] for s in own)))
             pro, con = [], []
             for i, s in zip(ids, sc):
                 p, how = cand[i]
@@ -256,10 +303,14 @@ class NLICritic:
                 p["verdict"] = "UNSUPPORTED"
             elif not cited_pro:
                 p["verdict"] = "UNSUPPORTED"
-                p["reasons"].append(("not_entailed", "No cited passage entails the claim." + (" A cited passage contradicts it." if cited_con else "")))
+                near = closest_sentence(c["text"], [(self.passage(i) or {}).get("text", "") for i in a["cited"]])
+                p["reasons"].append(("not_entailed", "No cited passage entails the claim." + (" A cited passage contradicts it." if cited_con else "")
+                                     + (f' State it in the source\'s own words, for example: "{near}"' if near else "")))
             elif c.get("role") == "applies" and not any(r["in_force"] for r in cited_pro):
                 p["verdict"] = "STALE"
                 p["reasons"].append(("stale", f"The cited passage is out of date: {cited_pro[0]['why']}."))
+            if p["verdict"] == "SUPPORTED":
+                p["reasons"] = [r for r in p["reasons"] if r[0] != "not_atomic"]
             if c.get("role") == "applies" and p["verdict"] == "SUPPORTED":
                 for r in a["con"]:        # passages outside this rule's own versions that are current and disagree: the Resolver weighs them by authority
                     if r["via"] == "search" and r["in_force"] and r["chunk_id"] not in a["cited"]:

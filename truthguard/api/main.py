@@ -61,7 +61,7 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
     install_error_handlers(app)
     install_middleware(app)
     app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True,
-                       allow_methods=["GET", "POST", "PUT", "PATCH"], allow_headers=["Content-Type", "X-TruthGuard-CSRF"])
+                       allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"], allow_headers=["Content-Type", "X-TruthGuard-CSRF"])
     app.include_router(auth.router)
     app.include_router(work.router)
     if dev_router is not None:

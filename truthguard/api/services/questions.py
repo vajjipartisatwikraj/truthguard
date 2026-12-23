@@ -88,8 +88,8 @@ class QuestionService:
     def __init__(self, db: AppDb, engine: EngineService, escalations: EscalationService, tracer=None):
         self.db, self.engine, self.escalations, self.tracer = db, engine, escalations, tracer or NullTracer()
 
-    async def ask(self, user: User, question: str, region: Optional[str], subject: Optional[str] = None) -> dict:
-        result = await self.engine.call(self.engine.ask, question, region, subject)
+    async def ask(self, user: User, question: str, region: Optional[str], subject: Optional[str] = None, facts: Optional[str] = None) -> dict:
+        result = await self.engine.call(self.engine.ask, question, region, subject, facts)
         trace = result.pop("_trace")
         qid = _new_id("Q")
         result = jsonable_encoder(result)

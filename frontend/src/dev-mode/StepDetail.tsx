@@ -56,6 +56,9 @@ function Record({ step }: { step: Step }) {
         { label: 'Question', value: d.question }, { label: 'Search text', value: d.search_text },
         { label: 'As-of date', value: `${d.as_of} (${d.date_in_question ? 'taken from the question' : 'the reference date, because the question names no date'})` },
         { label: 'Region', value: d.region ?? 'not named' }, { label: 'Asks for', value: d.asks_for + (d.supported ? '' : ' (not supported, so the question is turned away)') },
+        ...(d.parts ? [{ label: 'Policy question', value: d.parts.map((p: any) => p.question + ' (' + p.answer + ')').join(' | ') }] : []),
+        ...(d.facts?.length ? [{ label: 'About the person', value: d.facts.map((f: any) => f.name + ': ' + f.value).join(', ') }] : []),
+        ...(d.understood_by ? [{ label: 'Read by', value: d.understood_by + (d.note ? ' (' + d.note + ')' : '') }] : []),
       ]} />;
     case 'understand':
       return <KeyValue items={[

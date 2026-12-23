@@ -8,7 +8,7 @@ import { docType, fmtDateTime, shortHash } from '@/lib/format';
 import c from '../common.module.css';
 import s from './TrustPage.module.css';
 
-const DOC_TYPES = ['POLICY', 'AMENDMENT', 'CIRCULAR', 'NOTICE', 'FAQ'];
+const DOC_TYPES = ['DIRECTIVE', 'POLICY', 'AMENDMENT', 'CIRCULAR', 'NOTICE', 'FAQ'];
 const LINKS: { id: string; label: string; hint: string }[] = [
   { id: 'replaces', label: 'Replaces', hint: 'A newer document replaces an older one.' },
   { id: 'amends', label: 'Amends', hint: 'A document changes one clause of another.' },
@@ -57,10 +57,10 @@ export function TrustPage() {
               </p>
             </Stack>
           </Panel>
-          <Panel title="Authority by document type" description="1 is the highest authority, 9 the lowest.">
+          <Panel title="Authority by document type" description="0 is for directives and outranks everything. 1 is the next highest, 9 the lowest.">
             <div className={s.grid}>
               {DOC_TYPES.map((t) => (
-                <Field key={t} label={docType(t)}><TextField type="number" inputMode="numeric" min={1} max={9} value={draft.authority[t]} onChange={(e) => set({ authority: { ...draft.authority, [t]: Number(e.target.value) } })} /></Field>
+                <Field key={t} label={docType(t)}><TextField type="number" inputMode="numeric" min={0} max={9} value={draft.authority[t]} onChange={(e) => set({ authority: { ...draft.authority, [t]: Number(e.target.value) } })} /></Field>
               ))}
             </div>
           </Panel>

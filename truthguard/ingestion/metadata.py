@@ -29,11 +29,13 @@ EFFECTIVE_RES = [
     (re.compile(rf"with effect from ({DATE_ANY})", re.I), 0.7),
 ]
 EXPIRY_RE = re.compile(rf"(?:expires|valid until|expiry date:?) (?:on )?({DATE_ANY})", re.I)
+ID_IN_TEXT = re.compile(r"\b([A-Z]{1,6}-(?:\d{4}-\d{2,4}|[A-Z0-9]{2,8}-\d{2,4}))\b")      # ED-2026-07, HR-POL-2024-001
 DOC_ID_FILE = re.compile(r"^([A-Z]{2,6}(?:-[A-Z0-9]{2,8}){1,3})")
 TYPE_WORDS = {"policy": "POLICY", "amendment": "AMENDMENT", "circular": "CIRCULAR",
               "notice": "NOTICE", "faq": "FAQ", "handbook": "POLICY", "manual": "POLICY", "guideline": "POLICY",
-              "guidelines": "POLICY", "procedure": "POLICY", "standard": "POLICY", "memo": "CIRCULAR", "memorandum": "CIRCULAR"}
-ID_TYPE = {"POL": "POLICY", "AMD": "AMENDMENT", "CIR": "CIRCULAR", "NTC": "NOTICE", "NOT": "NOTICE", "FAQ": "FAQ"}
+              "guidelines": "POLICY", "procedure": "POLICY", "standard": "POLICY", "memo": "CIRCULAR", "memorandum": "CIRCULAR",
+              "directive": "DIRECTIVE", "executive directive": "DIRECTIVE"}
+ID_TYPE = {"POL": "POLICY", "AMD": "AMENDMENT", "CIR": "CIRCULAR", "NTC": "NOTICE", "NOT": "NOTICE", "FAQ": "FAQ", "ED": "DIRECTIVE"}
 DRAFT_WORDS = ("draft", "proposed", "pending", "under review", "not approved", "unapproved", "consultation")
 
 
@@ -74,6 +76,10 @@ def _type_from_title(title: str) -> Optional[str]:
         return "NOTICE"
     if "frequently asked questions" in t or t.endswith(" faq"):
         return "FAQ"
+    if re.search(r"\bdirective\b", t):
+        return "DIRECTIVE"          # an instruction from the top of the company: it outranks the handbooks
+    if re.search(r"\b(memo|memorandum)\b", t):
+        return "CIRCULAR"
     if re.search(r"\b(policy|policies|handbook|manual|guidelines?|procedures?|code of conduct|standards?)\b", t):
         return "POLICY"
     return None
@@ -89,7 +95,8 @@ def extract_metadata(title: str, header: dict, para_texts: list, filename: str, 
         m["doc_id"] = _f(header["document id"], "header", 0.99)
     else:
         fm = DOC_ID_FILE.match(filename)
-        m["doc_id"] = _f(fm.group(1), "filename", 0.9) if fm else _f(None, "not_found", 0.0)
+        im = next((mm for mm in (ID_IN_TEXT.search(s) for s in [title or ""] + list(para_texts[:3])) if mm), None)
+        m["doc_id"] = (_f(fm.group(1), "filename", 0.9) if fm else _f(im.group(1), "title_or_opening", 0.75) if im else _f(None, "not_found", 0.0))
 
     # doc type
     t = header.get("type", "").strip().lower()
@@ -107,13 +114,17 @@ def extract_metadata(title: str, header: dict, para_texts: list, filename: str, 
     # authority
     label = header.get("authority", "").lower()
     a = None
-    if label:
-        a = (1 if any(w in label for w in ("policy", "board", "executive", "ceo", "chief", "legal", "regulat"))
+    if m["doc_type"]["value"] == "DIRECTIVE":
+        m["authority"] = _f(cfg.authority_map["DIRECTIVE"], "inferred_from_doc_type", 0.9)
+    elif label:
+        a = (1 if any(w in label for w in ("policy", "board", "executive", "ceo", "chief", "legal", "regulat", "supreme", "binding", "override"))
              else 2 if any(w in label for w in ("circular", "management", "memo", "department", "manager"))
              else 3 if any(w in label for w in ("faq", "informational", "guidance", "non-binding", "advisory")) else None)
-    if a:
+    if "authority" in m:
+        pass
+    elif a:
         m["authority"] = _f(a, "header", 0.95)
-    elif m["doc_type"]["value"] and cfg.authority_map.get(m["doc_type"]["value"]):
+    elif m["doc_type"]["value"] and cfg.authority_map.get(m["doc_type"]["value"]) is not None:
         m["authority"] = _f(cfg.authority_map[m["doc_type"]["value"]], "inferred_from_doc_type", 0.7)
     else:
         m["authority"] = _f(None, "unrecognised_label" if label else "not_found", 0.0)
@@ -150,7 +161,12 @@ def extract_metadata(title: str, header: dict, para_texts: list, filename: str, 
                     break
             if found:
                 break
-        m["effective_date"] = _f(found[0], "body_sentence", found[1]) if found and found[0] else _f(None, "not_found", 0.0)
+        if found and found[0]:
+            m["effective_date"] = _f(found[0], "body_sentence", found[1])
+        elif m["issue_date"]["value"]:
+            m["effective_date"] = _f(m["issue_date"]["value"], "issue_date", 0.6)
+        else:
+            m["effective_date"] = _f(None, "not_found", 0.0)
     ex_hdr = header.get("expiry date")
     if ex_hdr is not None and ex_hdr != "":
         m["expiry_date"] = _f(parse_date(ex_hdr), "header", 0.99)   # 'none' parses to None, meaning no expiry

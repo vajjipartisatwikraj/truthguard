@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 from typing import Optional
 
-from ..core.values import NONE, normalize, values_in
+from ..core.values import NONE, normalize, value_key, values_in
 from .draft import ANSWERED, basis_of
 
 
@@ -33,7 +33,8 @@ def sort_candidates(cands: list) -> list:
 def label_candidates(cands: list, stale: dict, limit: int = 6) -> dict:
     """Every version found, newest first, with the Critic's staleness fact (if any) and no verdict."""
     out = {}
-    for i, c in enumerate(sort_candidates(cands)[:limit], 1):
+    shown = [c for c in sort_candidates(cands) if basis_of(stale.get(c["chunk_id"], "")) != "not_in_force"]    # drafts and not-yet-effective documents stay out
+    for i, c in enumerate(shown[:limit], 1):
         out[f"S{i}"] = dict(c, role="position", why=stale.get(c["chunk_id"], ""), label=f"S{i}")
     return out
 
@@ -44,8 +45,8 @@ def heuristic_resolution(cands: list, stale: dict, question: str, top_rule: str)
     if not live:
         return None
     set_aside = [dict(c, why=stale[c["chunk_id"]]) for c in cands if c["chunk_id"] in stale]
-    all_values = {c["value"] for c in cands}
-    live_values = {c["value"] for c in live}
+    all_values = {value_key(c["value"]) for c in cands}
+    live_values = {value_key(c["value"]) for c in live}
     linked = any("explicit link" in c["why"] for c in set_aside)
     undated = [c for c in live if not c.get("effective_date")]
     winners, others, status, rule = live, set_aside, None, None
@@ -55,7 +56,7 @@ def heuristic_resolution(cands: list, stale: dict, question: str, top_rule: str)
                            [], set_aside + [dict(c, why="in conflict") for c in live], top_rule)
         latest = max(_date_key(c) for c in live)
         top = [c for c in live if _date_key(c) == latest]
-        if len({c["value"] for c in top}) > 1:
+        if len({value_key(c["value"]) for c in top}) > 1:
             return _result("UNRESOLVED", None, "tie", f"Sources of equal authority with the same effective date ({latest}) give different values.",
                            [], set_aside + [dict(c, why="in conflict") for c in top], top_rule)
         winners = top
@@ -95,11 +96,16 @@ def check_rulings(draft: dict, labels: dict, res: dict) -> list:
     """Everything in the draft that disagrees with the Resolver's decision, as sentences a writer can act on."""
     win_ids = {w["chunk_id"] for w in res["winners"]}
     why = {o["chunk_id"]: o["why"] for o in res["others"]}
-    applies = {k for k, v in labels.items() if v["chunk_id"] in win_ids}
-    other = set(labels) - applies
+    applies = {k for k, v in labels.items() if v["chunk_id"] in win_ids and v.get("role") != "condition"}     # a complement in the winning document is not "the value"
+    other = set(labels) - applies - {k for k, v in labels.items() if v.get("role") == "condition"}      # a condition source is neither applied nor set aside
     issues = []
     final = normalize(res["final_value"]) if res["status"] in ANSWERED and res["final_value"] != NONE else None
+    cond = {k for k, v in labels.items() if v.get("role") == "condition"}
     for c in draft["claims"]:
+        if c["kind"] == "ruling" and cond:
+            c = dict(c, prevails=[s for s in c.get("prevails", []) if s not in cond], superseded=[s for s in c.get("superseded", []) if s not in cond])
+            if not c["superseded"] and not c["prevails"]:
+                continue                                  # a ruling only about exception sources: nothing for the trust rules to decide
         if c["kind"] == "ruling" and res["status"] == "CONSISTENT":
             # every source states the same value, so there is no winner to name; only setting a source aside would be wrong
             if set(c.get("superseded", [])) - other:
@@ -109,7 +115,7 @@ def check_rulings(draft: dict, labels: dict, res: dict) -> list:
                 issues.append(f"{c['id']}: the trust rules decided that {sorted(applies) or 'no source'} prevails, not {sorted(c.get('prevails', [])) or 'no source'}.")
             if not set(c.get("superseded", [])) <= other:
                 issues.append(f"{c['id']}: the trust rules kept a source that this ruling sets aside.")
-            expected = {basis_of(why.get(labels[s]["chunk_id"], "")) for s in c.get("superseded", []) if s in labels} or {res["rule_applied"]}
+            expected = {basis_of(why.get(labels[s]["chunk_id"], "")) for s in c.get("superseded", []) if s in labels and labels[s].get("role") != "condition"} or {res["rule_applied"]}
             if res["status"] == "UNRESOLVED":
                 expected = {res["rule_applied"]}
             if c.get("basis") not in expected:

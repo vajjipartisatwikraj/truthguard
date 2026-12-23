@@ -9,7 +9,7 @@ import { docType, fmtBytes, fmtDate } from '@/lib/format';
 import c from '../common.module.css';
 
 const LIMIT = 20;
-const TYPES = ['POLICY', 'AMENDMENT', 'CIRCULAR', 'NOTICE', 'FAQ'];
+const TYPES = ['DIRECTIVE', 'POLICY', 'AMENDMENT', 'CIRCULAR', 'NOTICE', 'FAQ'];
 
 export function DocumentsPage() {
   const { me } = useAuth();

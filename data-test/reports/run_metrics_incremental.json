@@ -1,7 +1,7 @@
 {
- "run_id": "7515c97d",
- "started_at": "2026-12-15T11:42:54+00:00",
- "finished_at": "2026-12-15T11:42:54+00:00",
+ "run_id": "0bca4f13",
+ "started_at": "2026-12-23T00:21:49+00:00",
+ "finished_at": "2026-12-23T00:21:49+00:00",
  "config": {
   "embed_model": "BAAI/bge-small-en-v1.5",
   "embed_dim": 384,
@@ -36,35 +36,30 @@
   "ram_total_gb": 16.8
  },
  "summary": {
-  "run_id": "7515c97d",
+  "run_id": "0bca4f13",
   "files": 1,
   "ingested": 0,
   "duplicate": 1,
   "near_duplicate": 0,
   "error": 0,
-  "chunks": 3391,
+  "chunks": 127,
   "chunks_by_kind": {
-   "clause": 973,
-   "paragraph": 2226,
-   "table_row": 192
+   "clause": 83,
+   "paragraph": 24,
+   "table_row": 20
   },
-  "fts_rows": 3391,
+  "fts_rows": 127,
   "vectors": 0,
   "links": {
-   "resolved": 102,
+   "resolved": 0,
    "unresolved": 0,
    "ambiguous": 0,
-   "cycles": 10,
-   "inferred": 30
+   "cycles": 0,
+   "inferred": 0
   },
-  "graph_nodes": 423,
-  "graph_edges": 131,
-  "review_queue": {
-   "low_ocr_confidence": 1,
-   "missing_effective_date": 10,
-   "possible_prompt_injection": 10,
-   "supersession_cycle": 20
-  },
+  "graph_nodes": 3,
+  "graph_edges": 0,
+  "review_queue": {},
   "ocr_events": {},
   "gemma_calls": 0,
   "seconds": {
@@ -74,12 +69,12 @@
   }
  },
  "stage_seconds": {
-  "parse_chunk_metadata_mask_store": 0.01,
-  "link_resolution": 0.044,
+  "parse_chunk_metadata_mask_store": 0.03,
+  "link_resolution": 0.013,
   "embed_model_load": 0.0,
   "embedding_and_vector_index": 0.0,
-  "graph_write": 0.008,
-  "total_wall": 0.09
+  "graph_write": 0.003,
+  "total_wall": 0.11
  },
  "rule_index": {},
  "embedding": {
@@ -92,20 +87,20 @@
   "attempts": [],
   "enabled": true
  },
- "peak_memory_mb": 1204.9,
+ "peak_memory_mb": 1070.6,
  "storage_bytes": {
-  "sqlite": 5419008,
-  "qdrant": 18662494,
-  "originals": 11260086,
-  "graph_json": 123973
+  "sqlite": 720896,
+  "qdrant": 1516638,
+  "originals": 645421,
+  "graph_json": 896
  },
  "per_document": [
   {
-   "filename": "AC-POL-7701_Compliance-Terms-Policy.txt",
-   "ext": "txt",
-   "bytes": 960,
+   "filename": "Executive_Directive_2026-07_CEO_Override_Memo_.pdf",
+   "ext": "pdf",
+   "bytes": 218333,
    "status": "duplicate",
-   "total_s": 0.0041
+   "total_s": 0.0248
   }
  ]
 }

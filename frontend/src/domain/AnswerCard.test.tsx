@@ -77,4 +77,14 @@ describe('AnswerCard verification', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Ask again' }));
     expect(onClarify).toHaveBeenCalledWith({ field: 'subject', value: 'HR staff at Headquarters' });
   });
+  it('asks for a missing fact and sends what the person types', async () => {
+    const onClarify = vi.fn();
+    renderCard(answer({ status: 'NEEDS_CLARIFICATION', final_value: null, sources: [], clarification: { field: 'facts', options: [], attribute: 'hire date', prompt: 'What is your hire date?' } }), { onClarify });
+    expect(screen.getByText('What is your hire date?')).toBeInTheDocument();
+    const ask = screen.getByRole('button', { name: 'Ask again' });
+    expect(ask).toBeDisabled();
+    await userEvent.type(screen.getByLabelText('hire date'), 'I was hired in March 2025.');
+    await userEvent.click(ask);
+    expect(onClarify).toHaveBeenCalledWith({ field: 'facts', value: 'I was hired in March 2025.' });
+  });
 });

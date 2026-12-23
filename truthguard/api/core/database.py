@@ -27,6 +27,15 @@ CREATE TABLE IF NOT EXISTS upload_jobs(
   result_json TEXT, error TEXT, created_by TEXT NOT NULL, created_at TEXT NOT NULL, finished_at TEXT);
 CREATE TABLE IF NOT EXISTS review_actions(
   review_id INTEGER PRIMARY KEY, state TEXT NOT NULL, note TEXT, acted_by TEXT NOT NULL, acted_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS document_deletions(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, doc_uid TEXT NOT NULL, doc_id TEXT, title TEXT, deleted_by TEXT NOT NULL, deleted_at TEXT NOT NULL,
+  removed_json TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS document_deletions(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, doc_uid TEXT NOT NULL, doc_id TEXT, title TEXT, deleted_by TEXT NOT NULL, deleted_at TEXT NOT NULL,
+  removed_json TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS document_deletions(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, doc_uid TEXT NOT NULL, doc_id TEXT, title TEXT, deleted_by TEXT NOT NULL, deleted_at TEXT NOT NULL,
+  removed_json TEXT NOT NULL);
 """
 
 

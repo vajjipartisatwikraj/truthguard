@@ -47,3 +47,21 @@ def distinct_values(answer: Optional[str]) -> set:
 
 def same(a, b) -> bool:
     return a is not None and b is not None and a == b
+
+
+def value_key(text: Optional[str]):
+    "What two spellings of one value share: '120 calendar days' and '120d', '$3,500 USD' and 'USD 3500'. Falls back to the lowercase text."
+    t = re.sub(r"(\d)\s*d\b", r"\1 days", text or "")
+    n = normalize(t)
+    return n if n is not None else (text or "").strip().lower()
+
+
+def n_values(text: Optional[str]) -> int:
+    "How many different values a sentence states. The same amount in two currencies ('$3,500 USD (INR 1,00,000)') counts once. A 'reduced from X to Y' or 'increased from X to Y' phrase counts as one value (the new one, Y)."
+    from ..ingestion.rules import CURRENCY
+    # strip the old baseline from comparative phrases: "reduced from 10 days to 7 calendar days" -> "7 calendar days"
+    cleaned = re.sub(r"\b(reduced|increased|changed|cut|raised|lowered|extended)\s+from\s+[\w\s,./$€£₹-]+?\s+to\s+", " ", text or "", flags=re.I)
+    vals = set(values_in(cleaned))
+    money = [v for v in vals if v[1] in set(CURRENCY.values())]
+    per_currency = [sum(1 for v in money if v[1] == cur) for cur in {v[1] for v in money}]
+    return len(vals) - len(money) + (max(per_currency) if per_currency else 0)

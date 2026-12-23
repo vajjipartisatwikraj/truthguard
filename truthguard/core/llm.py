@@ -7,6 +7,8 @@ testing, so it is not used for the 545-question runs.
 """
 from __future__ import annotations
 
+import contextlib
+import contextvars
 import json
 import os
 import re
@@ -16,6 +18,37 @@ import urllib.error
 import urllib.request
 
 DEFAULT_MODELS = ("gemini-3.5-flash-lite",)    # one pinned model for every call (no fallback), so both systems use the same LLM
+
+
+
+# ---- limits on how many calls one question may make (a counter, so nothing can loop without end)
+_BUDGET: contextvars.ContextVar = contextvars.ContextVar("llm_budget", default=None)
+_QUOTA_OFF_UNTIL = 0.0          # after a "daily quota exhausted" reply, no call is made until this time (seconds since the epoch)
+QUOTA_PAUSE_S = 600
+
+
+class CallBudget:
+    """How many model calls one question may make. Calls past the limit are refused, not queued."""
+
+    def __init__(self, limit: int):
+        self.limit, self.used, self.refused = int(limit), 0, 0
+
+    def take(self) -> bool:
+        if self.used >= self.limit:
+            self.refused += 1
+            return False
+        self.used += 1
+        return True
+
+
+@contextlib.contextmanager
+def call_budget(limit: int):
+    b = CallBudget(limit)
+    token = _BUDGET.set(b)
+    try:
+        yield b
+    finally:
+        _BUDGET.reset(token)
 
 
 class LLMClient:
@@ -57,7 +90,14 @@ class LLMClient:
         """Return (text or None, meta). Retries transient errors, then tries the fallback model."""
         t0 = time.perf_counter()
         err = None
+        b = _BUDGET.get()
+        if b is not None and not b.take():
+            return None, dict(model=None, seconds=0.0, ok=False, error="call budget for this question reached")
+        if time.time() < _QUOTA_OFF_UNTIL:
+            return None, dict(model=None, seconds=0.0, ok=False, error="daily quota exhausted")
         for model in self.models:
+            if time.time() < _QUOTA_OFF_UNTIL:
+                break
             for attempt in range(self.retries):
                 try:
                     text, usage, version = self._once(model, prompt, max_tokens)
@@ -73,6 +113,7 @@ class LLMClient:
                     err = f"HTTP {e.code}"
                     if e.code == 429 and "PerDay" in e.read().decode(errors="ignore"):
                         err = "daily quota exhausted"
+                        globals()["_QUOTA_OFF_UNTIL"] = time.time() + QUOTA_PAUSE_S
                         break
                     if e.code not in (429, 500, 502, 503, 504):
                         break

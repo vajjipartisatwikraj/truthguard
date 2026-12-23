@@ -44,7 +44,7 @@ def build(question: str, res: dict) -> dict:
         lab = f"S{i}"
         labels[lab] = dict(chunk_id=c["chunk_id"], doc_uid=c["doc_uid"], doc_id=c["doc_id"], clause_no=c["clause_no"], role=tag)
         lines.append(f"[{lab}] {tag} | {c['doc_type'] or 'document'} \"{c['title']}\" clause {c['clause_no']}, effective "
-                     f"{c['effective_date'] or 'unknown'}, authority level {c['authority'] or 'unknown'}: {c['text']}")
+                     f"{c['effective_date'] or 'unknown'}, authority level {'unknown' if c['authority'] is None else c['authority']}: {c['text']}")
     prompt = PROMPT.format(question=question, status=res["status"], final=res["final_value"] or "none",
                            rule=res["rule_applied"] or "n/a", reason=res["reason"], sources="\n".join(lines) or "(none)")
     return dict(prompt=prompt, labels=labels)

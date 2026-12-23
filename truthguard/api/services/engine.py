@@ -16,6 +16,9 @@ from typing import Callable, Optional
 from ...audit import AuditLog
 from ...answering.chain import TruthGuard
 from ...config import REFERENCE_DATE
+from ...ingestion.delete import delete_document
+from ...ingestion.delete import delete_document
+from ...ingestion.delete import delete_document
 from ...ingestion.pipeline import ingest_paths
 from ...resolver import Resolver
 from ...answering.workflow import AnswerWorkflow
@@ -106,14 +109,16 @@ class EngineService:
         self._apply_trust()
 
     # ---- asking
-    def ask(self, text: str, region: Optional[str] = None, subject: Optional[str] = None) -> dict:
+    def ask(self, text: str, region: Optional[str] = None, subject: Optional[str] = None, facts: Optional[str] = None) -> dict:
         self._ensure()
         q = text
+        if facts:
+            q = f"{q.rstrip()} {facts.strip()}"
         if subject:
             q = f"{q.rstrip(' ?.')} for {subject}?"
         if region:
             q = f"{q.rstrip(' ?.')} in {region}?"
-        out = self._wf.run(q)
+        out = self._wf.run(q, subject)
         res, ans, prep, review = out["resolution"], out["answer"], out["prep"], out["review"]
         result = dict(
             text=q, asked=text, region=prep["region"], as_of=str(prep["as_of"]), status=res["status"], final_value=res["final_value"],
@@ -123,7 +128,7 @@ class EngineService:
             claims=ans["claims"], rounds=out["rounds"],
             contradictions=[dict(a=c["a"], b=c["b"], contradiction=c["contradiction"], explained=c["explained"], how=c["how"]) for c in (review or {}).get("contradictions", [])],
             checks=dict(nli_model=self._nli.name, nli_pairs=(review or {}).get("nli_pairs"), critic_seconds=(review or {}).get("seconds")),
-            error=out["error"], passport_hash=out["passport_hash"], trust_version=self._tg.trust_version,
+            error=out["error"], understanding=out.get("understanding"), parts=out.get("parts"), calculation=out.get("calculation"), llm_calls=out.get("llm_calls"), passport_hash=out["passport_hash"], trust_version=self._tg.trust_version,
             timings_ms=dict(retrieval=prep["retrieval_ms"], resolve=prep["resolve_ms"], critic=round(((review or {}).get("seconds") or 0) * 1000, 1)))
         result["_trace"] = out["trace"]
         return result
@@ -197,6 +202,30 @@ class EngineService:
                 documents_visible=len(self._tg.resolver.rules) if self._tg else None), ms=(time.perf_counter() - last) * 1000)],
                 status=status, summary=dict(total_seconds=round(time.perf_counter() - t_start, 1)))
         return dict(summary, doc_uid=self._doc_uid(sha256))
+
+    def delete_document(self, uid: str) -> Optional[dict]:
+        """Runs on the engine thread: closes the engine, removes the document and everything made from it, loads the index again."""
+        try:
+            self._close()
+            return delete_document(self.settings.engine, uid)
+        finally:
+            self._boot()
+
+    def delete_document(self, uid: str) -> Optional[dict]:
+        """Runs on the engine thread: closes the engine, removes the document and everything made from it, loads the index again."""
+        try:
+            self._close()
+            return delete_document(self.settings.engine, uid)
+        finally:
+            self._boot()
+
+    def delete_document(self, uid: str) -> Optional[dict]:
+        """Runs on the engine thread: closes the engine, removes the document and everything made from it, loads the index again."""
+        try:
+            self._close()
+            return delete_document(self.settings.engine, uid)
+        finally:
+            self._boot()
 
     def _doc_uid(self, sha256: str) -> Optional[str]:
         row = self._tg.resolver.db.execute("SELECT doc_uid FROM aliases WHERE sha256=? LIMIT 1", (sha256,)).fetchone() if self._tg else None

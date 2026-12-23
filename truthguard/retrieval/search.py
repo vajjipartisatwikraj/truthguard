@@ -60,7 +60,14 @@ class Retriever:
             if rk and no:
                 self.rule_chunks[rk].append((uid, no, cid))
         self.cards = {r["rule_key"]: r["card"] for r in self.db.execute("SELECT rule_key, card FROM rules")}
+        try:                                   # the first words of the clause, for rules whose wording has no fixed shape
+            self.gloss = {r["rule_key"]: r["gloss"] for r in self.db.execute("SELECT rule_key, gloss FROM rules") if r["gloss"]}
+        except sqlite3.OperationalError:
+            self.gloss = {}
         self._ce = None
+
+    def card_for_search(self, key: str) -> str:
+        return self.cards.get(key, key) + (f". {self.gloss[key]}" if self.gloss.get(key) else "")
 
     def close(self):
         self.qc.close()
@@ -126,7 +133,7 @@ class Retriever:
         self._last_rankings["fused"] = list(fused)
         self._last_scores = {}
         if rc.rerank and fused:
-            scores = list(self._cross_encoder().rerank(text, [self.cards[k] for k in fused]))
+            scores = list(self._cross_encoder().rerank(text, [self.card_for_search(k) for k in fused]))
             self._last_scores = dict(zip(fused, [float(s) for s in scores]))
             fused = [k for _, k in sorted(zip(scores, fused), key=lambda x: -x[0])]
             self._last_rankings["ce"] = list(fused)

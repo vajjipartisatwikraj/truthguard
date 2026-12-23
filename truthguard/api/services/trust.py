@@ -46,7 +46,9 @@ class TrustService:
     def get(self, version: int | None = None) -> dict:
         row = (self.db.one("SELECT * FROM trust_config WHERE version=?", (version,)) if version
                else self.db.one("SELECT * FROM trust_config ORDER BY version DESC LIMIT 1"))
-        return dict(version=row["version"], config=json.loads(row["config_json"]), note=row["note"], created_by=row["created_by"],
+        cfg_json = json.loads(row["config_json"])
+        cfg_json["authority"] = dict(self.settings.engine.authority_map) | cfg_json.get("authority", {})    # versions saved before a document type existed
+        return dict(version=row["version"], config=cfg_json, note=row["note"], created_by=row["created_by"],
                     created_at=row["created_at"], audit_hash=row["audit_hash"])
 
     def history(self) -> list:
